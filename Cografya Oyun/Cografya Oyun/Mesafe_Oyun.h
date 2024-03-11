@@ -1,6 +1,8 @@
-using namespace std;
-
 void Mesafe() {
+	Music yasasinirkimiz; if (!yasasinirkimiz.openFromFile("dosyalar/sesler/yasasinirkimiz.ogg")) {};
+	Music dogru; if (!dogru.openFromFile("dosyalar/sesler/dogru.ogg")) {};
+	Music yanlis; if (!yanlis.openFromFile("dosyalar/sesler/yanlis.ogg")) {};
+	Music yenitur; if (!yenitur.openFromFile("dosyalar/sesler/yenitur.ogg")) {};
 	string komut;
 	clock_t start_time, end_time;
 	bool oyun = true, bitis = false;
@@ -9,9 +11,10 @@ void Mesafe() {
 	cout << yellow << "Mesafeden Ülke Bilme Oyunu\n";
 	cout << green << "Mesafeden ülke bilme oyununa hoþ geldiniz. \nAmacýnýz, 50 ülkeden rastgele seçilen bir ülkeyi bilmek.\nMesafeler +-100 Km fark olabilir. Konum olarak ülkelerin baþkentleri baz alýnmýþtýr."<<endl;
 	cout << green << "Önceki Sýralamalara bakmak için " << yellow << "\"Liste\"" << green << " yazabilirsiniz." << endl;
+	cout << yellow << "Joker Sistemi:" << endl << green << "3 tane baþkenti öðrenme joker hakkýnýz bulunmaktadýr. Joker kullanmak için" << yellow << " \"Joker\"" << green << " yazmanýz yeterlidir.\n";
 	cout << yellow << "Puan Sistemi:" << endl;
 	cout << green << "Her turda puanýnýz 100 den baþlar her yanlýþ tahminde 10 azarlýr.8 Tahminden sonra kazanýlan puan 25'e sabitlenir tur \nbitince tekrar 100'den baþlar. Joker 25 puan azaltýr. Ýlk tahmin puan eksiltmez" << endl;
-	cout << yellow << "Süre:" << endl << green << "Oyun süresi 5 dakikadýr. Ne kadar sürenin kaldýðýna bakmak için " << yellow << "\"Süre\"" << green << " yazmanýz yeterlidir." << endl;
+	cout << yellow << "Süre:" << endl << green << "Oyun süresi 5 dakikadýr. Ne kadar sürenin kaldýðýna bakmak için komut yazmadan önce süreye bakmanýz yeterlidir." << endl;
 	cout << blue << "---------------------------------------------------------" << endl;
 	cout << red << "Baþlamak için " << yellow << "\"Baþla\"" << red << " ülke isimlerini öðrenmek için " << yellow << "\"Ülkeler\"" << red << " oyunu bitirmek için " << yellow << "\"Bitir\"" << red << " yazýnýz: " << yellow << endl;
 	while (true) {
@@ -29,6 +32,7 @@ void Mesafe() {
 			cout << yellow << "Oyun Baþlýyor" << endl;
 			cout << blue << "---------------------------------------------------------" << endl;
 			oyun = 1;
+			yenitur.play();
 			start_time = clock(); // Baþlangýç zamanýný al
 			break;
 		}
@@ -38,6 +42,7 @@ void Mesafe() {
 			cout << blue << "---------------------------------------------------------" << yellow << endl;
 		}
 		else {
+			yanlis.play();
 			cout << red << "Geçersiz Komut" << endl;
 			cout << red << "Baþlamak için " << yellow << "\"Baþla\"" << red << " ülke isimlerini öðrenmek için " << yellow << "\"Ülkeler\"" << red << " oyunu bitirmek için " << yellow << "\"Bitir\"" << red << " yazýnýz: " << white << endl;
 			cout << blue << "---------------------------------------------------------" << yellow << endl;
@@ -48,8 +53,8 @@ void Mesafe() {
 		srand(static_cast<unsigned int>(time(0)));
 		do { randomSayi = rand() % ulke.size(); } while (randomSayi == oncekiRandomSayi); // Ayný ülke gelirse tekrar seç
 		const Ulkeler& seciliUlke = ulke[randomSayi];
-		Ulkeler kalici(seciliUlke.trisim, seciliUlke.isim, seciliUlke.enisim, seciliUlke.din, seciliUlke.kita, seciliUlke.yonetimbicimi, seciliUlke.baskent, seciliUlke.yuzolcum, seciliUlke.nufus, seciliUlke.ekonomi, seciliUlke.enlem, seciliUlke.boylam);
-		Ulkeler gecici("a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l");
+		Ulkeler kalici(seciliUlke.bayrak, seciliUlke.trisim, seciliUlke.isim, seciliUlke.enisim, seciliUlke.din, seciliUlke.kita, seciliUlke.yonetimbicimi, seciliUlke.baskent, seciliUlke.yuzolcum, seciliUlke.nufus, seciliUlke.ekonomi, seciliUlke.enlem, seciliUlke.boylam);
+		Ulkeler gecici("a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l","m");
 		oncekiRandomSayi = randomSayi; // Önceki seçilen ülkeyi güncelle
 		puan = 110;
 		while (true) {
@@ -63,7 +68,7 @@ void Mesafe() {
 				for (size_t a = 0;a < (ulke.size());a++) {
 					const Ulkeler& secilenulke = ulke[a];
 					if (ulke[a].ks(komut)) {
-						gecici = Ulkeler(secilenulke.trisim, secilenulke.isim, secilenulke.enisim, secilenulke.din, secilenulke.kita, secilenulke.yonetimbicimi, secilenulke.baskent, secilenulke.yuzolcum, secilenulke.nufus, secilenulke.ekonomi, secilenulke.enlem, secilenulke.boylam);
+						gecici = Ulkeler(secilenulke.bayrak, secilenulke.trisim, secilenulke.isim, secilenulke.enisim, secilenulke.din, secilenulke.kita, secilenulke.yonetimbicimi, secilenulke.baskent, secilenulke.yuzolcum, secilenulke.nufus, secilenulke.ekonomi, secilenulke.enlem, secilenulke.boylam);
 						puan -= 10;
 						break; // Eþleþme bulundu, döngüden çýk
 					}
@@ -95,31 +100,34 @@ void Mesafe() {
 				oyun = 0;
 				break;
 			}
-			if (komut == "Sure" || komut == "Sre") {
-				end_time = clock();
-				elapsed_time = static_cast<int>(end_time - start_time) / CLOCKS_PER_SEC;
-				cout << red << "Kalan süre: " << yellow << sure - elapsed_time << red << " saniye" << endl;
-				cout << blue << "---------------------------------------------------------" << yellow << endl;
+			if (komut == "Joker") {
+				if (joker > 0) {
+					joker -= 1;
+					cout << blue << "---------------------------------------------------------" << endl;
+					cout << red << "Ulkenin Baskenti: " << yellow << kalici.baskent << endl;
+					cout << yellow << joker << red << " joker hakkýnýz kaldý." << endl;
+					cout << blue << "---------------------------------------------------------" << endl;
+					puan -= 25;
+				}
+				else {
+					cout << blue << "---------------------------------------------------------" << endl;
+					cout << yellow << "Joker Hakkýnýz Bitmiþtir." << endl;
+					cout << blue << "---------------------------------------------------------" << endl;
+				}
 			}
 			if (komut == "Liste") {
 				dosyaoku();
 			}
-			if (komut != "Ulkeler" &&
-				komut != "Lkeler" &&
-				komut != "Pas" &&
-				komut != "Bitir" &&
-				komut != "Sure" &&
-				komut != "Sre" &&
-				komut != "Liste" &&
-				komut != gecici.isim &&
-				komut != gecici.enisim &&
-				komut != gecici.trisim) {
+			if (komut != "Joker" || komut != "Ulkeler" && komut != "Lkeler" && komut != "Pas" && komut != "Bitir" && komut != "Sure" && komut != "Sre" && komut != "Liste" &&
+				!gecici.ks(komut)) {
+				yanlis.play();
 				cout << red << "Böyle bir ülke bulunamadý. " << yellow << "\"Ülkeler\"" << red << " yazarak ülke listesine bakabilirsiniz." << endl;
 				cout << blue << "---------------------------------------------------------" << endl;
 			}
-			if (gecici.isim == kalici.isim || gecici.trisim == kalici.trisim || gecici.enisim == kalici.enisim) {
+			if (kalici.ks(gecici.isim)) {
 				cout << green << "Doðru ülkeyi buldun Tebrikler!! Yeni bir ülke seçildi oyuna devam edin." << endl;
 				cout << blue << "---------------------------------------------------------" << endl;
+				dogru.play();
 				if (puan < 25)
 					toplampuan += 25;
 				else
@@ -127,7 +135,8 @@ void Mesafe() {
 				winstreak++;
 				break;
 			}
-			else if (gecici.isim == komut || gecici.trisim == komut || gecici.enisim == komut) {
+			else if (gecici.ks(komut)) {
+				yanlis.play();
 				cout << red << "Mesafe: " << yellow << mesafehesapla(stod(gecici.enlem), stod(gecici.boylam), stod(kalici.enlem), stod(kalici.boylam)) << red << " kilometre" << endl;
 				cout << red << "Yön:" << yellow << Pusula(yonal(stod(gecici.enlem), stod(gecici.boylam), stod(kalici.enlem), stod(kalici.boylam))) << endl;
 				cout << blue << "---------------------------------------------------------" << endl;
@@ -139,6 +148,7 @@ void Mesafe() {
 				cout << red << "Geçilen ülke: " << yellow << kalici.isim << endl;
 				cout << red << "Kordinatý"<<" Enlem: "<<kalici.enlem<<" Boylam: "<<kalici.boylam << endl;
 				cout << green << "Yeni bir ülke seçildi oyuna devam edin." << endl;
+				yenitur.play();
 				cout << blue << "---------------------------------------------------------" << endl;
 				break;
 			}
