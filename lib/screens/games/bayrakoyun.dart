@@ -65,13 +65,6 @@ class _BayrakOyunState extends State<BayrakOyun> {
         yeniulkesec();
         Dogru();
         bayrakdogru++;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(Yazi.get('dogrucevap')),
-            backgroundColor: Colors.green,
-            duration: Duration(seconds: 2),
-          ),
-        );
         postUlkeLog(
             '{\n"name": "$name",\n'
                 '"oyunmodu": "bayrak",\n'
@@ -107,24 +100,17 @@ class _BayrakOyunState extends State<BayrakOyun> {
                 '"sari": "${butonAnahtarlar[1]}",\n'
                 '"mavi": "${butonAnahtarlar[2]}",\n'
                 '"kirmizi": "${butonAnahtarlar[3]}"\n}');
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(Yazi.get('yanliscevap') + puan.toString()),
-            backgroundColor: Colors.red,
-            duration: Duration(seconds: 2),
-          ),
-        );
       }
     });
   }
   void _pasButtonPressed() {
     puan = 50;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(Yazi.get('gecilenulke') + kalici.isim),
-        backgroundColor: Colors.yellow,
-        duration: Duration(seconds: 2),
-      ),
+    String ulkeisim = kalici.isim;
+    showDialog(
+      context: context,
+      builder: (context) {
+        return CustomNotification(countryName: '$ulkeisim');
+      },
     );
     String ulke = kelimeDuzelt(_controller.text.trim());
     postUlkeLog(

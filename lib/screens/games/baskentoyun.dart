@@ -63,13 +63,9 @@ class _BaskentOyunState extends State<BaskentOyun> {
         yeniulkesec();
         Dogru();
         baskentdogru++;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(Yazi.get('dogrucevap')),
-            backgroundColor: Colors.green,
-            duration: Duration(seconds: 2),
-          ),
-        );
+        baskentpuan += puan;
+        writeToFile();
+        puan = 50;
         postUlkeLog(
             '{\n"name": "$name",\n'
                 '"oyunmodu": "baskent",\n'
@@ -80,11 +76,6 @@ class _BaskentOyunState extends State<BaskentOyun> {
                 '"sari": "${butonAnahtarlar[1]}",\n'
                 '"mavi": "${butonAnahtarlar[2]}",\n'
                 '"kirmizi": "${butonAnahtarlar[3]}"\n}');
-        setState(() {
-          baskentpuan += puan;
-          writeToFile();
-        });
-        puan = 50;
       } else {
         String ulke = kelimeDuzelt(_controller.text.trim());
         puan -= 10;
@@ -105,24 +96,17 @@ class _BaskentOyunState extends State<BaskentOyun> {
                 '"sari": "${butonAnahtarlar[1]}",\n'
                 '"mavi": "${butonAnahtarlar[2]}",\n'
                 '"kirmizi": "${butonAnahtarlar[3]}"\n}');
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(Yazi.get('yanliscevap') + puan.toString()),
-            backgroundColor: Colors.red,
-            duration: Duration(seconds: 2),
-          ),
-        );
       }
     });
   }
   void _pasButtonPressed() {
     puan = 50;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(Yazi.get('gecilenulke') + kalici.isim),
-        backgroundColor: Colors.yellow,
-        duration: Duration(seconds: 2),
-      ),
+    String ulkeisim = kalici.isim;
+    showDialog(
+      context: context,
+      builder: (context) {
+        return CustomNotification(countryName: '$ulkeisim');
+      },
     );
     String ulke = kelimeDuzelt(_controller.text.trim());
     postUlkeLog(
@@ -144,9 +128,6 @@ class _BaskentOyunState extends State<BaskentOyun> {
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setPreferredOrientations([
-      DeviceOrientation.portraitDown, // Dikey ters
-    ]);
     return Scaffold(
       appBar: AppBar(
         title: Text(Yazi.get('baskentbaslik')),
