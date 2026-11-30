@@ -38,10 +38,10 @@ class BorderLineGameController {
         GeoJsonService.loadCountryPath(Country.targetCountry.iso3);
   }
 
-  Future<bool> checkAnswer(int index) async {
-    String answer = textController.text;
+  Future<bool> checkAnswer(int index, {Country? selected}) async {
+    String? answer = selected?.iso3;
     if (SettingsController.gameFilter.isButtonMode && index < 4) {
-      answer = GameService.buttonAt(index).label;
+      answer = GameService.buttonAt(index).country.iso3;
     }
 
     final bool isCorrect = await GameService.checkStandardAnswer(

@@ -255,9 +255,9 @@ class GameService {
   // --------------------------------------------------------------------------
 
   static Future<bool> checkStandardAnswer(
-      String answer, GameType type, int? buttonIndex) async {
-    final isCorrect = Country.targetCountry
-        .checkAnswer(answer.trim(), SettingsController.settings.language);
+      String? guessIso3, GameType type, int? buttonIndex) async {
+    final isCorrect =
+        guessIso3 != null && guessIso3 == Country.targetCountry.iso3;
 
     if (isCorrect) {
       HapticService.correct();
@@ -369,8 +369,12 @@ class GameService {
   }
 
   static Country? _findCountryByName(String name) {
+    final input = name.toLowerCase().trim();
+    final lang = SettingsController.settings.language;
     return Country.all.firstWhereOrNull(
-      (c) => c.checkAnswer(name, SettingsController.settings.language),
+      (c) =>
+          c.getLocalizedName(lang).toLowerCase().trim() == input ||
+          c.englishName.toLowerCase().trim() == input,
     );
   }
 

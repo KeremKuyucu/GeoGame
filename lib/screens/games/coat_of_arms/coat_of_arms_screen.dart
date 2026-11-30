@@ -47,8 +47,8 @@ class _CoatOfArmsGameState extends State<CoatOfArmsGame>
     _animController.forward(from: 0.0);
   }
 
-  Future<void> _checkAnswer(int index) async {
-    final isCorrect = await _controller.checkAnswer(index);
+  Future<void> _checkAnswer(int index, {Country? selected}) async {
+    final isCorrect = await _controller.checkAnswer(index, selected: selected);
     setState(() {
       if (isCorrect) {
         _animController.forward(from: 0.0);
@@ -126,7 +126,8 @@ class _CoatOfArmsGameState extends State<CoatOfArmsGame>
                   textColor: _controller.textColor,
                   accentColor: _controller.accentColor,
                   prefixIcon: Icons.shield,
-                  onCountrySelected: (Country selected) => _checkAnswer(4),
+                  onCountrySelected: (Country selected) =>
+                      _checkAnswer(4, selected: selected),
                 ),
 
               // Pas butonu (Sadece klavye modunda)

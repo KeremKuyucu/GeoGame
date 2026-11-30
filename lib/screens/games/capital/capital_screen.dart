@@ -46,8 +46,8 @@ class _CapitalGameState extends State<CapitalGame>
     _animController.forward(from: 0.0);
   }
 
-  Future<void> _checkAnswer(int index) async {
-    final isCorrect = await _controller.checkAnswer(index);
+  Future<void> _checkAnswer(int index, {Country? selected}) async {
+    final isCorrect = await _controller.checkAnswer(index, selected: selected);
     setState(() {
       if (isCorrect) {
         _animController.forward(from: 0.0);
@@ -153,7 +153,8 @@ class _CapitalGameState extends State<CapitalGame>
                   accentColor: _controller.accentColor,
                   prefixIcon: Icons.search,
                   showFlagInOptions: true,
-                  onCountrySelected: (Country selected) => _checkAnswer(0),
+                  onCountrySelected: (Country selected) =>
+                      _checkAnswer(0, selected: selected),
                 ),
 
               // Pas butonu (Sadece klavye modunda)
