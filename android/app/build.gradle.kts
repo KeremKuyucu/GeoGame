@@ -1,5 +1,4 @@
 import java.util.Properties
-import java.io.FileInputStream
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -19,25 +18,13 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-
-
-    // ABI splits disabled for App Bundle builds (AAB handles this natively)
-    // Enable only when building APKs directly
-    // splits {
-    //     abi {
-    //         isEnable = true
-    //         reset()
-    //         include("armeabi-v7a", "arm64-v8a", "x86_64")
-    //         isUniversalApk = true
-    //     }
-    // }
-
     defaultConfig {
         applicationId = "com.keremkuyucu.geogame"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
     }
 
     // Keystore configuration:
@@ -46,7 +33,7 @@ android {
     val keystorePropertiesFile = rootProject.file("key.properties")
     val keystoreProperties = Properties()
     val hasValidKeystore = if (keystorePropertiesFile.exists()) {
-        keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+        keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
         !keystoreProperties.getProperty("storeFile").isNullOrEmpty()
     } else {
         false
@@ -75,6 +62,7 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
         getByName("release") {
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-4674396016131447~3913856200"
             if (hasValidKeystore) {
                 signingConfig = signingConfigs.getByName("release")
             } else {
