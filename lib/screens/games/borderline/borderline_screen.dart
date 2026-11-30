@@ -48,8 +48,8 @@ class _BorderLineGameState extends State<BorderLineGame>
     _animController.forward(from: 0.0);
   }
 
-  Future<void> _checkAnswer(int index) async {
-    final bool isCorrect = await _controller.checkAnswer(index);
+  Future<void> _checkAnswer(int index, {Country? selected}) async {
+    final bool isCorrect = await _controller.checkAnswer(index, selected: selected);
     setState(() {
       if (isCorrect) {
         _animController.forward(from: 0.0);
@@ -98,7 +98,8 @@ class _BorderLineGameState extends State<BorderLineGame>
                   accentColor: _controller.accentColor,
                   prefixIcon: Icons.map,
                   showFlagInOptions: true,
-                  onCountrySelected: (Country selected) => _checkAnswer(4),
+                  onCountrySelected: (Country selected) =>
+                      _checkAnswer(4, selected: selected),
                 ),
 
               // Pas butonu (Sadece klavye modunda)
