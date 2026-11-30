@@ -7,40 +7,46 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 /// Merkezi reklam yönetim servisi.
 ///
 /// Banner, interstitial ve rewarded reklamları yönetir.
-/// Sadece Android/iOS platformlarında aktif olur.
+/// Şu an yalnızca Android platformunda aktiftir.
 class AdService {
   AdService._();
 
   // --- Platform Kontrolü ---
 
   /// Reklamların desteklenip desteklenmediğini kontrol eder.
-  /// Web ve desktop platformlarında false döner.
+  /// Web, desktop ve henüz Ad Unit ID'si tanımlanmamış iOS'ta false döner.
   static bool get isSupported {
     if (kIsWeb) return false;
-    return Platform.isAndroid || Platform.isIOS;
+    return Platform.isAndroid;
   }
 
   // --- Ad Unit ID'leri ---
 
   static String get bannerAdUnitId {
-    if (Platform.isAndroid) {
-      return 'ca-app-pub-4674396016131447/1324822353';
+    if (!kIsWeb && Platform.isAndroid) {
+      return kDebugMode
+          ? 'ca-app-pub-3940256099942544/6300978111'
+          : 'ca-app-pub-4674396016131447/1324822353';
     }
 
     return '';
   }
 
   static String get interstitialAdUnitId {
-    if (Platform.isAndroid) {
-      return 'ca-app-pub-4674396016131447/3683287187';
+    if (!kIsWeb && Platform.isAndroid) {
+      return kDebugMode
+          ? 'ca-app-pub-3940256099942544/1033173712'
+          : 'ca-app-pub-4674396016131447/3683287187';
     }
 
     return '';
   }
 
   static String get rewardedAdUnitId {
-    if (Platform.isAndroid) {
-      return 'ca-app-pub-4674396016131447/6822074506';
+    if (!kIsWeb && Platform.isAndroid) {
+      return kDebugMode
+          ? 'ca-app-pub-3940256099942544/5224354917'
+          : 'ca-app-pub-4674396016131447/6822074506';
     }
 
     return '';
@@ -62,7 +68,11 @@ class AdService {
 
   static bool _isRewardedLoading = false;
 
+  // --- SDK Durumu ---
+
   static bool _isMobileAdsInitialized = false;
+
+  static bool _isInitializing = false;
 
   // --- SDK Başlatma ---
 
@@ -99,7 +109,10 @@ class AdService {
           debugPrint(
             'AdService: Rıza bilgi güncelleme hatası: ${error.message}',
           );
-          await _initializeMobileAds();
+          // Yalnızca önceki oturumdan geçerli izin varsa başlat
+          if (await ConsentInformation.instance.canRequestAds()) {
+            await _initializeMobileAds();
+          }
         },
       );
 
@@ -111,16 +124,16 @@ class AdService {
       debugPrint(
         'AdService: SDK başlatma hatası: $e',
       );
-      await _initializeMobileAds();
     }
   }
 
   static Future<void> _initializeMobileAds() async {
-    if (_isMobileAdsInitialized) return;
-    _isMobileAdsInitialized = true;
+    if (_isMobileAdsInitialized || _isInitializing) return;
+    _isInitializing = true;
 
     try {
       await MobileAds.instance.initialize();
+      _isMobileAdsInitialized = true;
 
       debugPrint(
         'AdService: MobileAds SDK başlatıldı',
@@ -132,6 +145,8 @@ class AdService {
       debugPrint(
         'AdService: MobileAds SDK başlatma hatası: $e',
       );
+    } finally {
+      _isInitializing = false;
     }
   }
 
@@ -160,9 +175,10 @@ class AdService {
             'AdService: Gizlilik formu hatası: ${formError.message}',
           );
           if (context.mounted) {
-            final String message = formError.message.toLowerCase().contains('not required')
-                ? 'Bulunduğunuz bölgede (ör. Türkiye) GDPR / AB reklam onay formu zorunlu değildir.'
-                : formError.message;
+            final String message =
+                formError.message.toLowerCase().contains('not required')
+                    ? 'Bulunduğunuz bölgede (ör. Türkiye) GDPR / AB reklam onay formu zorunlu değildir.'
+                    : formError.message;
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(message),
@@ -222,7 +238,10 @@ class AdService {
 
   /// Interstitial reklamı arka planda yükler.
   static void _loadInterstitialAd() {
-    if (!isSupported || _isInterstitialLoading || _interstitialAd != null) {
+    if (!isSupported ||
+        _isInterstitialLoading ||
+        _interstitialAd != null ||
+        interstitialAdUnitId.isEmpty) {
       return;
     }
 
@@ -342,7 +361,10 @@ class AdService {
 
   /// Ödüllü reklamı arka planda yükler.
   static void _loadRewardedAd() {
-    if (!isSupported || _isRewardedLoading || _rewardedAd != null) {
+    if (!isSupported ||
+        _isRewardedLoading ||
+        _rewardedAd != null ||
+        rewardedAdUnitId.isEmpty) {
       return;
     }
 
