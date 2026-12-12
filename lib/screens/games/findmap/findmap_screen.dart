@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:vector_math/vector_math_64.dart' as vector;
@@ -24,11 +25,25 @@ class _FindMapGameState extends State<FindMapGame>
       TransformationController();
 
   final Size mapSize = const Size(2000, 1000);
-  double _currentScale = 1.0;
+
+  // Sürükleme/zoom sırasında tam ekran setState yapmamak için hafif notifier'lar
+  final ValueNotifier<double> _scaleNotifier = ValueNotifier<double>(1.0);
+  // scale > _vectorDetailScaleThreshold iken görünür harita dikdörtgenini tutar
+  // (<= eşik iken null kalır ve statik 4000x2000 GPU texture'ı kullanılır)
+  final ValueNotifier<Rect?> _detailViewportNotifier =
+      ValueNotifier<Rect?>(null);
+
   bool _hasInitializedViewport = false;
   bool _isApplyingInitialTransform = false;
   Size? _lastViewportSize;
   double _lastFitScale = 1.0;
+
+  // Statik dünya haritası GPU önbelleği (4000x2000, WebGL MAX_TEXTURE_SIZE <= 4096 güvenli)
+  ui.Image? _cachedMapImage;
+  bool? _cachedImageDarkTheme;
+  bool _isBakingImage = false;
+  static const double _cachePixelRatio = 2.0;
+  static const double _vectorDetailScaleThreshold = 3.5;
 
   // Başlangıç odağı: UTC+1 / UTC+2 dilimi (Orta/Doğu Avrupa, Akdeniz, Afrika)
   static const double _initialLat = 20.0;
@@ -44,17 +59,13 @@ class _FindMapGameState extends State<FindMapGame>
   void initState() {
     super.initState();
     _initializeGame();
-    _transformController.addListener(() {
-      if (_isApplyingInitialTransform || !mounted) return;
-      setState(() {
-        _currentScale = _transformController.value.getMaxScaleOnAxis();
-      });
-    });
+    _transformController.addListener(_onTransformChanged);
 
+    // İpucu kapalıyken 60 FPS boşuna çalışmasın; sadece _showHint == true iken başlar
     _pulseController = AnimationController(
       duration: const Duration(milliseconds: 1500),
       vsync: this,
-    )..repeat(reverse: true);
+    );
 
     _scoreController = AnimationController(
       duration: const Duration(milliseconds: 300),
@@ -64,16 +75,99 @@ class _FindMapGameState extends State<FindMapGame>
 
   @override
   void dispose() {
+    _transformController.removeListener(_onTransformChanged);
     _controller.dispose();
     _transformController.dispose();
+    _scaleNotifier.dispose();
+    _detailViewportNotifier.dispose();
     _pulseController.dispose();
     _scoreController.dispose();
+    _cachedMapImage?.dispose();
+    _cachedMapImage = null;
     super.dispose();
+  }
+
+  void _onTransformChanged() {
+    if (_isApplyingInitialTransform || !mounted) return;
+    final Matrix4 m = _transformController.value;
+    final double newScale = m.getMaxScaleOnAxis();
+
+    if ((newScale - _scaleNotifier.value).abs() > 0.01) {
+      _scaleNotifier.value = newScale;
+    }
+
+    if (newScale > _vectorDetailScaleThreshold && _lastViewportSize != null) {
+      final double tx = m.storage[12];
+      final double ty = m.storage[13];
+      final Rect visibleRect = Rect.fromLTRB(
+        -tx / newScale,
+        -ty / newScale,
+        (_lastViewportSize!.width - tx) / newScale,
+        (_lastViewportSize!.height - ty) / newScale,
+      );
+      _detailViewportNotifier.value = visibleRect;
+    } else if (_detailViewportNotifier.value != null) {
+      _detailViewportNotifier.value = null;
+    }
+  }
+
+  void _setShowHint(bool show) {
+    if (_showHint == show) return;
+    _showHint = show;
+    if (show) {
+      _pulseController.repeat(reverse: true);
+    } else {
+      _pulseController.stop();
+      _pulseController.value = 0.0;
+    }
   }
 
   Future<void> _initializeGame() async {
     await _controller.initializeGame();
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    _controller.prepareMapMatrix(mapSize);
+    setState(() {});
+    _ensureBaseMapBaked(SettingsController.settings.darkTheme);
+  }
+
+  Future<void> _ensureBaseMapBaked(bool isDark) async {
+    if (_controller.transformedPaths.isEmpty) return;
+    if (_cachedMapImage != null && _cachedImageDarkTheme == isDark) return;
+    if (_isBakingImage) return;
+
+    _isBakingImage = true;
+    try {
+      final ui.PictureRecorder recorder = ui.PictureRecorder();
+      final Canvas canvas = Canvas(recorder);
+      canvas.scale(_cachePixelRatio, _cachePixelRatio);
+      _paintStaticWorldBase(
+        canvas,
+        mapSize,
+        _controller.combinedWorldPath,
+        isDark,
+      );
+      final ui.Picture picture = recorder.endRecording();
+      final int pixelWidth = (mapSize.width * _cachePixelRatio).round();
+      final int pixelHeight = (mapSize.height * _cachePixelRatio).round();
+      final ui.Image image = await picture.toImage(pixelWidth, pixelHeight);
+      picture.dispose();
+
+      if (!mounted) {
+        image.dispose();
+        return;
+      }
+
+      final ui.Image? oldImage = _cachedMapImage;
+      setState(() {
+        _cachedMapImage = image;
+        _cachedImageDarkTheme = isDark;
+      });
+      oldImage?.dispose();
+    } catch (e) {
+      debugPrint('Base map image bake fallback to vector: $e');
+    } finally {
+      _isBakingImage = false;
+    }
   }
 
   Matrix4 _buildInitialViewMatrix(Size viewportSize, double fitScale) {
@@ -112,6 +206,8 @@ class _FindMapGameState extends State<FindMapGame>
   void _onTapLocal(TapUpDetails details) {
     if (_controller.isLoading || _controller.targetCountry == null) return;
 
+    final double currentScale = _scaleNotifier.value;
+
     // 1. ÖNCE MARKER KONTROLÜ (KÜÇÜK ÜLKELER)
     Country? hitCountry;
 
@@ -122,7 +218,7 @@ class _FindMapGameState extends State<FindMapGame>
       // LocalPosition (2000x1000 space) ile merkez arasındaki mesafe
       final distance = (details.localPosition - center).distance;
 
-      if (distance <= _hitBaseRadius / _currentScale) {
+      if (distance <= _hitBaseRadius / currentScale) {
         hitCountry = country;
         break;
       }
@@ -145,7 +241,7 @@ class _FindMapGameState extends State<FindMapGame>
     if (isCorrect) {
       _controller.handleCorrectAnswer(hintUsed: _showHint);
       _scoreController.forward(from: 0);
-      _showHint = false;
+      _setShowHint(false);
     } else {
       _controller.handleWrongAnswer();
     }
@@ -224,6 +320,16 @@ class _FindMapGameState extends State<FindMapGame>
     }
 
     _controller.prepareMapMatrix(mapSize);
+    final bool isDark = SettingsController.settings.darkTheme;
+    if (_cachedImageDarkTheme != isDark && !_isBakingImage) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _ensureBaseMapBaked(isDark);
+      });
+    }
+
+    final String? targetIso = _showHint ? _controller.targetCountry?.iso3 : null;
+    final Path? targetPath =
+        targetIso != null ? _controller.transformedPaths[targetIso] : null;
 
     return GameScaffold(
       title: context.l10n.gameFindmapTitle,
@@ -232,26 +338,30 @@ class _FindMapGameState extends State<FindMapGame>
         _controller.backgroundColor
       ],
       body: Stack(
+        fit: StackFit.expand,
         children: [
           Positioned.fill(
             child: LayoutBuilder(
               builder: (context, constraints) {
+                if (constraints.maxWidth <= 0 || constraints.maxHeight <= 0) {
+                  return const SizedBox.shrink();
+                }
+
                 final double minScaleX = constraints.maxWidth / mapSize.width;
                 final double minScaleY = constraints.maxHeight / mapSize.height;
-                final double fitScale = min(minScaleX, minScaleY);
+                final double fitScale =
+                    min(minScaleX, minScaleY).clamp(0.1, 20.0);
 
                 _lastViewportSize = constraints.biggest;
                 _lastFitScale = fitScale;
 
-                if (!_hasInitializedViewport &&
-                    constraints.maxWidth > 0 &&
-                    constraints.maxHeight > 0) {
+                if (!_hasInitializedViewport) {
                   _hasInitializedViewport = true;
                   final initialMatrix =
                       _buildInitialViewMatrix(constraints.biggest, fitScale);
                   _isApplyingInitialTransform = true;
                   _transformController.value = initialMatrix;
-                  _currentScale = initialMatrix.getMaxScaleOnAxis();
+                  _scaleNotifier.value = initialMatrix.getMaxScaleOnAxis();
                   _isApplyingInitialTransform = false;
                 }
 
@@ -263,19 +373,50 @@ class _FindMapGameState extends State<FindMapGame>
                   constrained: false,
                   child: GestureDetector(
                     onTapUp: _onTapLocal,
-                    child: CustomPaint(
-                      size: mapSize,
-                      painter: WorldMapPainter(
-                        // Cached paths passed directly
-                        paths: _controller.transformedPaths,
-                        smallCountryCenters:
-                            _controller.transformedSmallCountryCenters,
-                        targetIso:
-                            _showHint ? _controller.targetCountry?.iso3 : null,
-                        isDark: SettingsController.settings.darkTheme,
-                        scale: _currentScale,
-                        pulseAnimation: _pulseController,
-                        showHint: _showHint,
+                    child: SizedBox(
+                      width: mapSize.width,
+                      height: mapSize.height,
+                      child: Stack(
+                        children: [
+                          // 1. Statik taban haritası: GPU önbellekli (pan/zoom'da 0 repaint)
+                          RepaintBoundary(
+                            child: CustomPaint(
+                              size: mapSize,
+                              isComplex: true,
+                              willChange: false,
+                              painter: WorldBaseMapPainter(
+                                cachedImage: _cachedImageDarkTheme == isDark
+                                    ? _cachedMapImage
+                                    : null,
+                                combinedPath: _controller.combinedWorldPath,
+                                paths: _controller.transformedPaths,
+                                pathBounds: _controller.transformedPathBounds,
+                                isDark: isDark,
+                                scaleNotifier: _scaleNotifier,
+                                detailViewportNotifier: _detailViewportNotifier,
+                              ),
+                            ),
+                          ),
+                          // 2. Hafif dinamik üst katman: küçük ülke noktaları + 1 ipucu ülkesi
+                          RepaintBoundary(
+                            child: CustomPaint(
+                              size: mapSize,
+                              isComplex: false,
+                              willChange: _showHint,
+                              painter: WorldOverlayPainter(
+                                smallCountryCenters:
+                                    _controller.transformedSmallCountryCenters,
+                                targetIso: targetIso,
+                                targetPath: targetPath,
+                                isDark: isDark,
+                                scaleNotifier: _scaleNotifier,
+                                pulseAnimation:
+                                    _showHint ? _pulseController : null,
+                                showHint: _showHint,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -284,85 +425,77 @@ class _FindMapGameState extends State<FindMapGame>
             ),
           ),
           Positioned(
-            top: kIsWeb ? 60 : 16,
+            top: 16,
             left: 16,
             right: 16,
             child: Center(
-              child: AnimatedBuilder(
-                animation: _pulseController,
-                builder: (context, child) {
-                  return Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 28, vertical: 16),
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: _controller.isDark
-                            ? [const Color(0xFF1E3A5F), const Color(0xFF2C5F7F)]
-                            : [
-                                const Color(0xFF00ACC1),
-                                const Color(0xFF00838F)
-                              ],
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: _controller.isDark
+                        ? [const Color(0xFF1E3A5F), const Color(0xFF2C5F7F)]
+                        : [const Color(0xFF00ACC1), const Color(0xFF00838F)],
+                  ),
+                  borderRadius: BorderRadius.circular(30),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.3),
+                      blurRadius: 15,
+                      offset: const Offset(0, 6),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.2),
+                        shape: BoxShape.circle,
                       ),
-                      borderRadius: BorderRadius.circular(30),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.3),
-                          blurRadius: 15,
-                          offset: const Offset(0, 6),
-                        ),
-                      ],
+                      child: const Icon(
+                        Icons.location_searching,
+                        color: Colors.white,
+                        size: 24,
+                      ),
                     ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.2),
-                            shape: BoxShape.circle,
+                    const SizedBox(width: 12),
+                    Flexible(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            context.l10n
+                                .gameFindmapFindPrompt('')
+                                .replaceAll(':', ''),
+                            style: const TextStyle(
+                              fontSize: 14,
+                              color: Colors.white70,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
-                          child: const Icon(
-                            Icons.location_searching,
-                            color: Colors.white,
-                            size: 24,
+                          const SizedBox(height: 2),
+                          Text(
+                            _controller.targetCountry?.getLocalizedName(
+                                    Localization.currentLanguage) ??
+                                '?',
+                            style: const TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                              letterSpacing: 0.5,
+                            ),
+                            textAlign: TextAlign.center,
                           ),
-                        ),
-                        const SizedBox(width: 12),
-                        Flexible(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                context.l10n
-                                    .gameFindmapFindPrompt('')
-                                    .replaceAll(':', ''),
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                  color: Colors.white70,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                _controller.targetCountry?.getLocalizedName(
-                                        Localization.currentLanguage) ??
-                                    '?',
-                                style: const TextStyle(
-                                  fontSize: 22,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.white,
-                                  letterSpacing: 0.5,
-                                ),
-                                textAlign: TextAlign.center,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  );
-                },
+                  ],
+                ),
               ),
             ),
           ),
@@ -426,7 +559,7 @@ class _FindMapGameState extends State<FindMapGame>
                   color: const Color(0xFFFFA726),
                   onPressed: () {
                     setState(() {
-                      _showHint = !_showHint;
+                      _setShowHint(!_showHint);
                     });
                   },
                   tooltip: _showHint
@@ -443,68 +576,43 @@ class _FindMapGameState extends State<FindMapGame>
               ],
             ),
           ),
-          if (_currentScale > 1.5)
-            Positioned(
-              top: 100,
-              right: 20,
-              child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                decoration: BoxDecoration(
-                  color: _controller.cardBg.withValues(alpha: 0.9),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.zoom_in,
-                      size: 16,
-                      color: _controller.textColor,
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      '${_currentScale.toStringAsFixed(1)}x',
-                      style: TextStyle(
+          Positioned(
+            top: 100,
+            right: 20,
+            child: ValueListenableBuilder<double>(
+              valueListenable: _scaleNotifier,
+              builder: (context, scale, _) {
+                if (scale <= 1.5) return const SizedBox.shrink();
+                return Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: _controller.cardBg.withValues(alpha: 0.9),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.zoom_in,
+                        size: 16,
                         color: _controller.textColor,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 14,
                       ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          if (kIsWeb)
-            Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              child: Container(
-                color: Colors.amber,
-                padding:
-                    const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.warning_amber_rounded,
-                        color: Colors.black87),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        context.l10n.gameFindmapWebPerformanceWarning,
-                        style: const TextStyle(
-                          color: Colors.black87,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 13,
+                      const SizedBox(width: 6),
+                      Text(
+                        '${scale.toStringAsFixed(1)}x',
+                        style: TextStyle(
+                          color: _controller.textColor,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
                         ),
-                        textAlign: TextAlign.center,
                       ),
-                    ),
-                  ],
-                ),
-              ),
+                    ],
+                  ),
+                );
+              },
             ),
+          ),
         ],
       ),
     );
@@ -562,103 +670,185 @@ class _FindMapGameState extends State<FindMapGame>
   }
 }
 
-class WorldMapPainter extends CustomPainter {
-  final Map<String, Path> paths; // Already Transformed Paths
-  final Map<String, Offset> smallCountryCenters; // ALready Transformed Centers
-  final String? targetIso;
-  final bool isDark;
-  final double scale;
-  final Animation<double>? pulseAnimation;
-  final bool showHint;
+void _paintOceanBackground(Canvas canvas, Size size, bool isDark) {
+  final Rect rect = Offset.zero & size;
+  final Paint oceanPaint = Paint()
+    ..shader = LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: isDark
+          ? [const Color(0xFF0A1929), const Color(0xFF132F4C)]
+          : [const Color(0xFFB3E5FC), const Color(0xFF81D4FA)],
+    ).createShader(rect);
+  canvas.drawRect(rect, oceanPaint);
+}
 
-  WorldMapPainter({
+void _paintStaticWorldBase(
+  Canvas canvas,
+  Size size,
+  Path combinedPath,
+  bool isDark,
+) {
+  _paintOceanBackground(canvas, size, isDark);
+
+  final Paint countryPaint = Paint()
+    ..style = PaintingStyle.fill
+    ..color = isDark ? const Color(0xFF263238) : const Color(0xFFF5F5F5);
+
+  final Paint strokePaint = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 0.75
+    ..color = isDark ? Colors.white12 : Colors.black12;
+
+  canvas.drawPath(combinedPath, countryPaint);
+  canvas.drawPath(combinedPath, strokePaint);
+}
+
+/// Statik dünya haritası katmanı.
+/// - Normal/kıta yakınlaştırmasında (scale <= 3.5): 4000x2000 GPU texture'ını tek drawImage ile çizer.
+/// - Derin yakınlaştırmada (scale > 3.5): yalnızca ekranda görünen ülkeleri net vektör olarak çizer.
+class WorldBaseMapPainter extends CustomPainter {
+  final ui.Image? cachedImage;
+  final Path combinedPath;
+  final Map<String, Path> paths;
+  final Map<String, Rect> pathBounds;
+  final bool isDark;
+  final ValueListenable<double> scaleNotifier;
+  final ValueListenable<Rect?> detailViewportNotifier;
+
+  WorldBaseMapPainter({
+    required this.cachedImage,
+    required this.combinedPath,
     required this.paths,
-    required this.smallCountryCenters,
-    required this.targetIso,
+    required this.pathBounds,
     required this.isDark,
-    required this.scale,
-    this.pulseAnimation,
-    this.showHint = false,
-  }) : super(repaint: pulseAnimation);
+    required this.scaleNotifier,
+    required this.detailViewportNotifier,
+  }) : super(repaint: detailViewportNotifier);
 
   @override
   void paint(Canvas canvas, Size size) {
-    final Rect rect = Offset.zero & size;
-    final Paint oceanPaint = Paint()
-      ..shader = LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: isDark
-            ? [const Color(0xFF0A1929), const Color(0xFF132F4C)]
-            : [const Color(0xFFB3E5FC), const Color(0xFF81D4FA)],
-      ).createShader(rect);
-    canvas.drawRect(rect, oceanPaint);
+    final Rect? detailViewport = detailViewportNotifier.value;
 
-    final Paint countryPaint = Paint()..style = PaintingStyle.fill;
-    final Paint strokePaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = max(0.5, 1.0 / scale)
-      ..color = isDark ? Colors.white12 : Colors.black12;
+    // 1. Derin zoom modu: sadece görünür viewport ile kesişen ülkeleri keskin vektör çiz
+    if (detailViewport != null) {
+      _paintOceanBackground(canvas, size, isDark);
 
-    final Paint hintPaint = Paint()
-      ..style = PaintingStyle.fill
-      ..color = (isDark ? Colors.amber : Colors.orange)
-          .withValues(alpha: 0.3 + (pulseAnimation?.value ?? 0) * 0.3);
+      final double scale = scaleNotifier.value;
+      final Paint countryPaint = Paint()
+        ..style = PaintingStyle.fill
+        ..color = isDark ? const Color(0xFF263238) : const Color(0xFFF5F5F5);
+      final Paint strokePaint = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = max(0.35, 1.0 / scale)
+        ..color = isDark ? Colors.white12 : Colors.black12;
 
-    final Paint hintStrokePaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = max(2.0, 3.0 / scale)
-      ..color = isDark ? Colors.amber : Colors.orange;
+      // Hafif kenar payı ile frustum culling
+      final Rect paddedViewport = detailViewport.inflate(20.0);
+      for (final entry in pathBounds.entries) {
+        if (!entry.value.overlaps(paddedViewport)) continue;
+        final Path? countryPath = paths[entry.key];
+        if (countryPath == null) continue;
+        canvas.drawPath(countryPath, countryPaint);
+        canvas.drawPath(countryPath, strokePaint);
+      }
+      return;
+    }
 
-    // Küçük ülke markerları için kalem
+    // 2. Normal/orta zoom modu: önceden oluşturulmuş 4000x2000 GPU dokusunu tek seferde çiz
+    final ui.Image? img = cachedImage;
+    if (img != null) {
+      final Rect src =
+          Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble());
+      final Rect dst = Offset.zero & size;
+      canvas.drawImageRect(
+        img,
+        src,
+        dst,
+        Paint()..filterQuality = FilterQuality.medium,
+      );
+      return;
+    }
+
+    // 3. Fallback (doku henüz hazırlanıyorken): tek birleştirilmiş Path (2 draw call)
+    _paintStaticWorldBase(canvas, size, combinedPath, isDark);
+  }
+
+  @override
+  bool shouldRepaint(covariant WorldBaseMapPainter oldDelegate) {
+    return oldDelegate.isDark != isDark ||
+        oldDelegate.cachedImage != cachedImage ||
+        oldDelegate.combinedPath != combinedPath;
+  }
+}
+
+/// Dinamik üst katman: yalnızca küçük ülke noktaları ve (açıksa) 1 ipucu ülkesi çizilir.
+class WorldOverlayPainter extends CustomPainter {
+  final Map<String, Offset> smallCountryCenters;
+  final String? targetIso;
+  final Path? targetPath;
+  final bool isDark;
+  final ValueListenable<double> scaleNotifier;
+  final Animation<double>? pulseAnimation;
+  final bool showHint;
+
+  WorldOverlayPainter({
+    required this.smallCountryCenters,
+    required this.targetIso,
+    required this.targetPath,
+    required this.isDark,
+    required this.scaleNotifier,
+    this.pulseAnimation,
+    this.showHint = false,
+  }) : super(
+          repaint: pulseAnimation != null
+              ? Listenable.merge([scaleNotifier, pulseAnimation])
+              : scaleNotifier,
+        );
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double scale = scaleNotifier.value;
+
+    // 1. İpucu aktifse sadece hedef ülkenin vektör vurgusunu çiz
+    if (showHint && targetPath != null) {
+      final double pulse = pulseAnimation?.value ?? 0.5;
+      final Paint hintPaint = Paint()
+        ..style = PaintingStyle.fill
+        ..color = (isDark ? Colors.amber : Colors.orange)
+            .withValues(alpha: 0.3 + pulse * 0.3);
+
+      final Paint hintStrokePaint = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = max(1.2, 3.0 / scale)
+        ..color = isDark ? Colors.amber : Colors.orange;
+
+      canvas.drawPath(targetPath!, hintPaint);
+      canvas.drawPath(targetPath!, hintStrokePaint);
+    }
+
+    // 2. Küçük ülkeler için marker çizimi
     final Paint markerPaint = Paint()
       ..style = PaintingStyle.fill
       ..color = (isDark ? Colors.white : Colors.black54).withValues(alpha: 0.6);
 
-    final double markerRadius = max(2.0, 5.0 / scale);
-
-    // Path'leri çiz (Zaten transform edilmiş durumda)
-    for (var entry in paths.entries) {
-      final transformedPath = entry.value;
-
-      if (isDark) {
-        countryPaint.color = const Color(0xFF263238);
-      } else {
-        countryPaint.color = const Color(0xFFF5F5F5);
-      }
-
-      canvas.drawPath(transformedPath, countryPaint);
-      canvas.drawPath(transformedPath, strokePaint);
-
-      if (showHint && targetIso != null && entry.key == targetIso) {
-        canvas.drawPath(transformedPath, hintPaint);
-        canvas.drawPath(transformedPath, hintStrokePaint);
-      }
-    }
-
-    // Küçük ülkeler için marker çizimi
-    // Hedef ülke küçük bir ülke ise sarı ve yanıp sönen efekt ile öne çıkar
+    final double markerRadius = max(1.5, 5.0 / scale);
     Offset? targetSmallCenter;
 
-    for (var entry in smallCountryCenters.entries) {
-      final iso = entry.key;
-      final center = entry.value;
-
-      if (showHint && targetIso != null && iso == targetIso) {
-        // Hedef küçük ülkenin merkezini kaydet (tüm normal markerların en üstünde çizmek için)
-        targetSmallCenter = center;
+    for (final entry in smallCountryCenters.entries) {
+      if (showHint && targetIso != null && entry.key == targetIso) {
+        targetSmallCenter = entry.value;
       } else {
-        canvas.drawCircle(center, markerRadius, markerPaint);
+        canvas.drawCircle(entry.value, markerRadius, markerPaint);
       }
     }
 
-    // Hedef küçük ülke için yanıp sönen (pulse) sarı marker efekti
+    // 3. Hedef küçük ülke için yanıp sönen (pulse) sarı marker efekti
     if (targetSmallCenter != null) {
       final double pulse = pulseAnimation?.value ?? 0.5;
       final Color activeYellow =
           isDark ? Colors.amberAccent : Colors.amber.shade700;
 
-      // 1. Dış yanıp sönen dalga / radar aurası (pulse efekti)
       final double auraRadius = markerRadius + (4.0 + pulse * 8.0) / scale;
       final Paint auraPaint = Paint()
         ..style = PaintingStyle.stroke
@@ -668,7 +858,6 @@ class WorldMapPainter extends CustomPainter {
         );
       canvas.drawCircle(targetSmallCenter, auraRadius, auraPaint);
 
-      // 2. Hafif dış ışıma dolgusu
       final Paint glowPaint = Paint()
         ..style = PaintingStyle.fill
         ..color = activeYellow.withValues(
@@ -676,7 +865,6 @@ class WorldMapPainter extends CustomPainter {
         );
       canvas.drawCircle(targetSmallCenter, auraRadius, glowPaint);
 
-      // 3. Merkez sarı daire (yanıp sönen canlı sarı dolgu)
       final double activeCenterRadius = markerRadius * (1.2 + pulse * 0.3);
       final Paint activeCenterPaint = Paint()
         ..style = PaintingStyle.fill
@@ -686,7 +874,6 @@ class WorldMapPainter extends CustomPainter {
       canvas.drawCircle(
           targetSmallCenter, activeCenterRadius, activeCenterPaint);
 
-      // 4. Belirginleştirici beyaz sınır çizgisi (kontrast için)
       final Paint activeBorderPaint = Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = max(1.0, 1.6 / scale)
@@ -697,10 +884,11 @@ class WorldMapPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant WorldMapPainter oldDelegate) {
+  bool shouldRepaint(covariant WorldOverlayPainter oldDelegate) {
     return oldDelegate.isDark != isDark ||
         oldDelegate.targetIso != targetIso ||
-        oldDelegate.scale != scale ||
-        oldDelegate.showHint != showHint;
+        oldDelegate.targetPath != targetPath ||
+        oldDelegate.showHint != showHint ||
+        oldDelegate.smallCountryCenters != smallCountryCenters;
   }
 }
