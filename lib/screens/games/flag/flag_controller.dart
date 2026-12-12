@@ -4,6 +4,7 @@ import 'package:geogame/models/countries.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/services/game_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/widgets/custom_notification.dart';
 
@@ -56,21 +57,20 @@ class FlagGameController {
     showDialog(
       context: context,
       builder: (context) => CustomNotification(
-        baslik: Localization.t('game_common.passed_msg'),
+        baslik: context.l10n.gameCommonPassedMsg,
         metin: passCountry,
       ),
     );
   }
 
   List<Widget> getRules() {
+    final l10n = Localization.current;
     return [
-      _buildRuleItem(
-          Icons.save, Localization.t('game_common.save_points_warning')),
+      _buildRuleItem(Icons.save, l10n.gameCommonSavePointsWarning),
       const SizedBox(height: 10),
-      _buildRuleItem(Icons.flag, Localization.t('game_flag.rule_welcome')),
+      _buildRuleItem(Icons.flag, l10n.gameFlagRuleWelcome),
       const SizedBox(height: 10),
-      _buildRuleItem(Icons.star_border,
-          Localization.t('game_common.score_system_generic')),
+      _buildRuleItem(Icons.star_border, l10n.gameCommonScoreSystemGeneric),
     ];
   }
 

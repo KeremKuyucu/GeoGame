@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 
 /// Profil ekranı için çevrimdışı (internet yok) durumu widget'ı
 class ProfileOfflineView extends StatelessWidget {
@@ -19,7 +19,7 @@ class ProfileOfflineView extends StatelessWidget {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
 
     final displayName =
-        name.trim().isNotEmpty ? name : Localization.t('settings.guest');
+        name.trim().isNotEmpty ? name : context.l10n.settingsGuest;
 
     return SingleChildScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
@@ -32,11 +32,11 @@ class ProfileOfflineView extends StatelessWidget {
           const SizedBox(height: 18),
 
           // 2. İnternet Yok Uyarısı
-          _buildOfflineNoticeCard(isDark),
+          _buildOfflineNoticeCard(context, isDark),
           const SizedBox(height: 18),
 
           // 3. Puanlarınız Güvende & Otomatik Senkronizasyon Kartı
-          _buildScoresSafeCard(isDark),
+          _buildScoresSafeCard(context, isDark),
           const SizedBox(height: 24),
 
           // 4. Tekrar Dene Butonu
@@ -44,7 +44,7 @@ class ProfileOfflineView extends StatelessWidget {
             Center(
               child: ElevatedButton.icon(
                 icon: const Icon(Icons.refresh_rounded),
-                label: Text(Localization.t('common.retry')),
+                label: Text(context.l10n.commonRetry),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.teal,
                   foregroundColor: Colors.white,
@@ -164,7 +164,7 @@ class ProfileOfflineView extends StatelessWidget {
   }
 
   /// İnternet bağlantısı yok uyarısı kartı
-  Widget _buildOfflineNoticeCard(bool isDark) {
+  Widget _buildOfflineNoticeCard(BuildContext context, bool isDark) {
     return Card(
       elevation: 3,
       shape: RoundedRectangleBorder(
@@ -209,7 +209,7 @@ class ProfileOfflineView extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              Localization.t('profile.offline_title'),
+              context.l10n.profileOfflineTitle,
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 19,
@@ -218,7 +218,7 @@ class ProfileOfflineView extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              Localization.t('profile.offline_desc'),
+              context.l10n.profileOfflineDesc,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 13.5,
@@ -233,7 +233,7 @@ class ProfileOfflineView extends StatelessWidget {
   }
 
   /// "Puanlarınız Güvende!" ve senkronizasyon bilgilendirme kartı
-  Widget _buildScoresSafeCard(bool isDark) {
+  Widget _buildScoresSafeCard(BuildContext context, bool isDark) {
     return Card(
       elevation: 4,
       shape: RoundedRectangleBorder(
@@ -281,7 +281,7 @@ class ProfileOfflineView extends StatelessWidget {
                 const SizedBox(width: 14),
                 Expanded(
                   child: Text(
-                    Localization.t('profile.offline_scores_safe_title'),
+                    context.l10n.profileOfflineScoresSafeTitle,
                     style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
@@ -293,7 +293,7 @@ class ProfileOfflineView extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              Localization.t('profile.offline_scores_safe_desc'),
+              context.l10n.profileOfflineScoresSafeDesc,
               style: TextStyle(
                 fontSize: 13.5,
                 height: 1.5,

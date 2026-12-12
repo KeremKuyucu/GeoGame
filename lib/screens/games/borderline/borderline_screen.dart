@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:geogame/models/countries.dart';
-import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/widgets/borderline_widgets.dart';
 import 'package:geogame/widgets/game_widgets.dart';
 
@@ -69,7 +69,7 @@ class _BorderLineGameState extends State<BorderLineGame>
   @override
   Widget build(BuildContext context) {
     return GameScaffold(
-      title: Localization.t('game_borderline.title'),
+      title: context.l10n.gameBorderlineTitle,
       backgroundColors: _controller.getBackgroundColors(),
       body: Center(
         child: SingleChildScrollView(

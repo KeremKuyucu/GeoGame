@@ -1,0 +1,290 @@
+{
+  "@@locale": "en",
+  "commonOk": "Okay",
+  "commonSave": "Save",
+  "commonCancel": "Cancel",
+  "commonYes": "Yes",
+  "commonNo": "No",
+  "commonPass": "Pass",
+  "commonSuccess": "Successful",
+  "commonRefresh": "Refresh",
+  "commonLoading": "Loading...",
+  "commonError": "Error",
+  "commonSend": "Send",
+  "commonFieldRequired": "This field is required",
+  "commonSiteError": "Site could not be opened. {error}",
+  "@commonSiteError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "commonClose": "Close",
+  "commonConfirm": "Confirm",
+  "commonRetry": "Retry",
+  "navGames": "Games",
+  "navRank": "Leaderboard",
+  "navProfile": "Profile",
+  "navSettings": "Settings",
+  "feedbackTitle": "Report a Bug",
+  "feedbackSubjectHint": "Please Enter the Bug Title",
+  "feedbackMessageHint": "Provide detailed information about the bug",
+  "feedbackSentSuccess": "Your feedback has been sent.",
+  "feedbackSentFailed": "Could not send feedback. Please try again later.",
+  "authLoginRequired": "Please log in first.",
+  "authLogin": "Log In",
+  "authLogout": "Log Out",
+  "authLogoutSuccess": "Log Out Successful",
+  "authLoginSuccess": "Login Successful",
+  "authLoginSubtitle": "Please sign in to continue",
+  "authEmail": "E-mail",
+  "authLoginPrompt": "Login with Google to save your scores.",
+  "authLoginDescription": "You can log in to GeoGame by clicking the button below.",
+  "authResetPasswordTitle": "Reset Password",
+  "authResetPasswordDesc": "Enter your email to receive a reset link.",
+  "authSendLink": "Send Link",
+  "authWarningNoAccount": "You are in Traveler mode. Sign in to save your scores to the leaderboard.",
+  "authErrorLoginFailed": "Login failed.",
+  "authGoogleSignIn": "Sign in with Google",
+  "authOrDivider": "or",
+  "authGoogleLoginSuccess": "Successfully signed in with Google!",
+  "authErrorGoogleCancelled": "Google sign-in was cancelled.",
+  "authErrorGoogleSignIn": "Could not sign in with Google. Please try again.",
+  "authContinueAsGuest": "Continue as Traveler",
+  "authFeatureCloudSyncTitle": "Cloud Sync",
+  "authFeatureCloudSyncDesc": "Safely store your scores and progress",
+  "authFeatureLeaderboardTitle": "Leaderboard",
+  "authFeatureLeaderboardDesc": "Compete with players worldwide",
+  "authFeatureInstantTitle": "One-Tap Sign In",
+  "authFeatureInstantDesc": "Passwordless, fast and secure access",
+  "gameCommonInputHint": "Type country name...",
+  "gameCommonRules": "Rules",
+  "gameCommonSavePointsWarning": "Return to the main menu to save your score.",
+  "gameCommonCongratulations": "Congratulations!",
+  "gameCommonCorrectMsg": "{country} was the correct answer!",
+  "@gameCommonCorrectMsg": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "gameCommonWrongTryAgain": "Wrong answer. Try again. Potential points: ",
+  "gameCommonPassedMsg": "Passed Country:",
+  "gameCommonClearGuesses": "Clear Guesses",
+  "gameCommonOptionsHint": "You can switch to 'Typing Mode' in the settings if you prefer.",
+  "gameCommonNotFound": "Country not found, please select from the list.",
+  "gameCommonFirstGuess": "Make your first guess!",
+  "gameCommonScoreSystemGeneric": "Scoring System: Your score starts at 50 each round; 10 points are deducted for every wrong guess.",
+  "gameCommonNewGame": "New Game",
+  "gameCommonMainMenu": "Main Menu",
+  "gameCommonScore": "Score",
+  "gameIntroStartGame": "Start Game",
+  "gameCapitalTitle": "Capital Hunt",
+  "gameCapitalDescription": "Identify the country by its capital.",
+  "gameCapitalContent": "Capital of the country to guess:",
+  "gameCapitalInputHint": "Which country is this the capital of?",
+  "gameCapitalRuleWelcome": "A capital city name will be shown. Find which country this capital belongs to.",
+  "gameCapitalRuleHowToPlay": "Select from the options or type the country name in keyboard mode. Keep guessing until you find the correct answer.",
+  "gameCapitalRuleTip": "Tip: Learning European and Asian capitals is a great starting point!",
+  "gameFlagTitle": "Flag Hunt",
+  "gameFlagDescription": "Identify the country by its flag.",
+  "gameFlagRuleWelcome": "A country flag will be shown. Find which country this flag belongs to.",
+  "gameFlagRuleHowToPlay": "Select from the options or type the country name in keyboard mode. Keep guessing until you find the correct answer.",
+  "gameFlagRuleTip": "Tip: Watch out for similar flags! (e.g., Romania-Chad, Monaco-Indonesia)",
+  "gameCoatofarmsTitle": "Coat of Arms Hunt",
+  "gameCoatofarmsDescription": "Identify the country by its coat of arms.",
+  "gameCoatofarmsRuleWelcome": "A national coat of arms will be shown. Find which country this coat of arms belongs to.",
+  "gameCoatofarmsRuleHowToPlay": "Select from the options or type the country name in keyboard mode. Keep guessing until you find the correct answer.",
+  "gameCoatofarmsRuleTip": "Tip: Emblems, animals, and symbols on coats of arms reflect national history and geography!",
+  "gameDistanceTitle": "Distance Hunt",
+  "gameDistanceDescription": "Guess the country based on distance and direction.",
+  "gameDistanceGuess": "Guess: ",
+  "gameDistanceDistance": "Distance: ",
+  "gameDistanceDirection": "Direction: ",
+  "gameDistanceRuleWelcome": "A Wordle-like geography game! Make guesses to find the hidden country.",
+  "gameDistanceRuleHowToPlay": "After each guess, you'll see the distance and direction to the target country. Use these hints to find the correct answer.",
+  "gameDistanceRuleScore": "Score: Starts at 300, -10 per wrong guess. Minimum 100 points after 15+ guesses.",
+  "gameDistanceRuleTip": "Tip: Distances are calculated from geographic centers, ±100 km deviation possible.",
+  "gameBorderlineTitle": "Borderline",
+  "gameBorderlineDescription": "Identify the country by its shape.",
+  "gameBorderlineHintScale": "Country sizes are scaled to fit the screen, not actual proportions.",
+  "gameBorderlineRuleWelcome": "A country's border shape will be shown. Find which country this shape belongs to.",
+  "gameBorderlineRuleHowToPlay": "Select from the options or type the country name in keyboard mode. Keep guessing until you find the correct answer.",
+  "gameBorderlineRuleTip": "Tip: Look for distinctive shapes! (Italy-boot, Japan-arc shape, etc.)",
+  "gameBorderpathTitle": "Border Path",
+  "gameBorderpathDescription": "Reach the target by following border neighbors.",
+  "gameBorderpathRule1": "Travel from the starting country to the target by following border neighbors.",
+  "gameBorderpathRule2": "You can only move to countries that share a land border.",
+  "gameBorderpathRule3": "Score: Starts at 100, -10 for each extra move beyond optimal. Minimum 20 points.",
+  "gameBorderpathRule4": "Track your path on the map. Use the undo button if you go the wrong way.",
+  "gameBorderpathVictoryMsg": "Target reached!",
+  "gameBorderpathStatMoves": "Move Count",
+  "gameBorderpathStatOptimal": "Optimal Path",
+  "gameBorderpathPerfPerfect": "🌟 Perfect! Optimal path!",
+  "gameBorderpathPerfGreat": "⭐ Great!",
+  "gameBorderpathPerfGood": "👍 Good job!",
+  "gameBorderpathPerfTryHarder": "💪 You can do better!",
+  "gameBorderpathUndoMove": "Undo Last Move",
+  "gameBorderpathLoadingMap": "Loading map...",
+  "gameBorderpathLabelStart": "START",
+  "gameBorderpathLabelTarget": "TARGET",
+  "gameBorderpathLabelMoves": "Moves",
+  "gameBorderpathLabelOptimal": "Optimal",
+  "gameBorderpathCurrentPath": "Current Path",
+  "gameBorderpathNeighborsLabel": "Neighboring Countries",
+  "gameBorderpathNoNeighborsLeft": "No neighboring countries left to move to!",
+  "gameFindmapTitle": "Find on Map",
+  "gameFindmapDescription": "Find the requested country on the map.",
+  "gameFindmapRuleWelcome": "You will be asked to find a country. Locate and tap it on the map.",
+  "gameFindmapRuleHowToPlay": "Pan and zoom the map to search. Tap on the location you think is correct.",
+  "gameFindmapFindPrompt": "Find: {country}",
+  "@gameFindmapFindPrompt": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "gameFindmapLoadingWorld": "Loading world map...",
+  "gameFindmapCorrectFeedback": "Correct! You found {country}.",
+  "@gameFindmapCorrectFeedback": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "gameFindmapWrongFeedback": "Wrong! This is {country}.",
+  "@gameFindmapWrongFeedback": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "gameFindmapHideHint": "Hide Hint",
+  "gameFindmapShowHint": "Show Hint",
+  "gameFindmapResetView": "Reset View",
+  "gameFindmapWebPerformanceWarning": "Please install the app for better performance.",
+  "directionsNorth": "North",
+  "directionsNorthEast": "Northeast",
+  "directionsEast": "East",
+  "directionsSouthEast": "Southeast",
+  "directionsSouth": "South",
+  "directionsSouthWest": "Southwest",
+  "directionsWest": "West",
+  "directionsNorthWest": "Northwest",
+  "settingsTitle": "Settings",
+  "settingsGeneralTitle": "General Settings",
+  "settingsTheme": "Theme",
+  "settingsThemeSystem": "System",
+  "settingsThemeDark": "Dark",
+  "settingsThemeLight": "Light",
+  "settingsSelectedTheme": "Selected Theme: {theme}",
+  "@settingsSelectedTheme": {
+    "placeholders": {
+      "theme": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLang": "Selected Language: ",
+  "settingsAdPreferences": "Ad & Privacy Preferences",
+  "settingsAdPreferencesDesc": "Manage targeted ads and data consent",
+  "settingsNoContinentsActive": "Not Enough Countries Selected",
+  "settingsMultipleChoiceMode": "Multiple Choice Mode",
+  "settingsContinentTitle": "Continent Options",
+  "settingsUnMembers": "Countries without UN Membership",
+  "settingsUseAnonymousData": "Share Usage & Diagnostic Data",
+  "settingsTelemetryDialogTitle": "Disable Usage Data",
+  "settingsTelemetryDialogMessage": "When this setting is disabled, diagnostic reports and usage statistics will not be sent to the developer. Are you sure you want to disable it?",
+  "settingsTelemetryDisable": "Disable",
+  "settingsTelemetryCancel": "Cancel",
+  "settingsContinentsSouthAmerica": "South America",
+  "settingsContinentsNorthAmerica": "North America",
+  "settingsContinentsAsia": "Asia",
+  "settingsContinentsAfrica": "Africa",
+  "settingsContinentsEurope": "Europe",
+  "settingsContinentsOceania": "Oceania",
+  "settingsContinentsAntarctica": "Antarctica",
+  "settingsGuest": "Traveler",
+  "settingsSupportTitle": "Support & About",
+  "settingsRatePlayStore": "Rate on Play Store",
+  "settingsReportBug": "Report Bug",
+  "settingsFeedbackNote": "You can send your complaints or suggestions by clicking the button above.",
+  "settingsMyWebsite": "My Website",
+  "settingsGeogameWebsite": "GeoGame Website",
+  "settingsGeogameGithub": "GeoGame Github",
+  "settingsCreator": "Creator: Kerem Kuyucu",
+  "profileTitle": "Profile",
+  "profileStatsTitle": "Game Statistics",
+  "profileTotalScore": "Total Score",
+  "profileScoreDisplay": "{score} Points",
+  "@profileScoreDisplay": {
+    "placeholders": {
+      "score": {
+        "type": "Object"
+      }
+    }
+  },
+  "profileCorrectLabel": "Correct: {count}",
+  "@profileCorrectLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileWrongLabel": "Wrong: {count}",
+  "@profileWrongLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileSuccessLabel": "Success: {rate}%",
+  "@profileSuccessLabel": {
+    "placeholders": {
+      "rate": {
+        "type": "Object"
+      }
+    }
+  },
+  "profileDistance": "Distance",
+  "profileFlag": "Flag",
+  "profileCapital": "Capital",
+  "profileBorderline": "Borderline",
+  "profileBorderpath": "Border Path",
+  "profileFindmap": "Find Map",
+  "profileCoatofarms": "Coat of Arms",
+  "profileOfflineTitle": "No Internet Connection",
+  "profileOfflineDesc": "An active internet connection is required to view your detailed profile statistics and achievements.",
+  "profileOfflineScoresSafeTitle": "Your Scores Are Safe!",
+  "profileOfflineScoresSafeDesc": "All games played offline and earned points are safely stored on your device. Once an internet connection is available or you launch the game, your points will be automatically synchronized with the server.",
+  "profileGuestScoreReady": "Points accumulated on your device are ready to be transferred to your account.",
+  "profileGuestScoreInfo": "As you play, points accumulate on your device and are transferred when you create an account.",
+  "profileTotalCorrect": "Correct",
+  "profileTotalWrong": "Wrong",
+  "profileAccuracy": "Accuracy",
+  "profileDiscoveredCountries": "Discovered",
+  "profileTabModes": "Game Modes",
+  "profileTabCountries": "Country Mastery",
+  "profileTopCountries": "Top Mastered Countries",
+  "profileWeakCountries": "Needs Practice",
+  "profileAllCountries": "All Countries",
+  "profileSearchCountry": "Search country...",
+  "profileNoCountryStats": "No country statistics yet. As you play, countries you encounter will be analyzed here.",
+  "leaderboardTitle": "Leaderboard",
+  "leaderboardNoData": "No leaderboard data yet.",
+  "leaderboardScore": "Score",
+  "leaderboardLoadError": "Leaderboard could not be loaded. Please check your internet connection.",
+  "leaderboardOfflineTitle": "No Internet Connection",
+  "leaderboardOfflineDesc": "An active internet connection is required to view the global leaderboard and live rankings. Please check your connection and try again.",
+  "leaderboardYou": "You",
+  "leaderboardYourRank": "Your Rank",
+  "leaderboardTopPlayers": "Top Players",
+  "leaderboardPlayer": "Player"
+}

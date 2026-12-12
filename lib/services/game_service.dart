@@ -10,6 +10,7 @@ import 'package:geogame/models/game/border_path_data.dart';
 import 'package:geogame/models/game/game_session.dart';
 import 'package:geogame/models/game_metadata.dart';
 
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/game_log_service.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/services/haptic_service.dart';
@@ -496,8 +497,8 @@ class GameService {
     if (messenger == null) return;
 
     final message = countryName.isNotEmpty
-        ? Localization.t('game_common.correct_msg', args: [countryName])
-        : Localization.t('game_common.congratulations');
+        ? Localization.current.gameCommonCorrectMsg(countryName)
+        : Localization.current.gameCommonCongratulations;
 
     messenger.hideCurrentSnackBar();
     messenger.showSnackBar(
@@ -641,7 +642,7 @@ class GameService {
     final index = ((bearing + 22.5) / 45.0).floor() % 8;
 
     return (
-      directionText: Localization.t('directions.${sectors[index]}'),
+      directionText: Localization.current.directionName(sectors[index]),
       bearing: bearing
     );
   }

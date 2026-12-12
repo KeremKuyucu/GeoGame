@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:geogame/services/auth_service.dart';
-import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/widgets/profile_view_widget.dart';
 import 'package:geogame/widgets/profile_guest_view.dart';
 import 'package:geogame/widgets/profile_offline_view.dart';
@@ -81,7 +81,7 @@ class _ProfilesState extends State<Profiles> {
             ),
             const SizedBox(width: 10),
             Text(
-              Localization.t('profile.title').toUpperCase(),
+              context.l10n.profileTitle.toUpperCase(),
               style: TextStyle(
                 fontWeight: FontWeight.w900,
                 letterSpacing: 2,
@@ -114,7 +114,7 @@ class _ProfilesState extends State<Profiles> {
         ),
         child: IconButton(
           icon: const Icon(Icons.refresh_rounded, size: 20),
-          tooltip: Localization.t('common.refresh'),
+          tooltip: context.l10n.commonRefresh,
           onPressed: () => _controller.fetchUserProfile().then((_) {
             if (mounted) setState(() {});
           }),

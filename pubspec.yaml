@@ -8,6 +8,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
   theme_mode_builder: ^2.0.0
   http: ^1.6.0
   supabase_flutter: ^2.17.2
@@ -36,10 +39,10 @@ flutter_launcher_icons:
   adaptive_icon_foreground: "store/icons/logo_foreground.png"
 
 flutter:
+  generate: true
   uses-material-design: true
   assets:
     - assets/
     - assets/images/
     - assets/geojson/
-    - assets/lang/
     - assets/flags/

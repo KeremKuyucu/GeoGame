@@ -4,6 +4,7 @@ import 'package:geogame/models/countries.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/services/game_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/widgets/custom_notification.dart';
 
@@ -57,28 +58,24 @@ class CoatOfArmsGameController {
     showDialog(
       context: context,
       builder: (context) => CustomNotification(
-        baslik: Localization.t('game_common.passed_msg'),
+        baslik: context.l10n.gameCommonPassedMsg,
         metin: passCountry,
       ),
     );
   }
 
   List<Widget> getRules() {
+    final l10n = Localization.current;
     return [
-      _buildRuleItem(
-          Icons.save, Localization.t('game_common.save_points_warning')),
+      _buildRuleItem(Icons.save, l10n.gameCommonSavePointsWarning),
       const SizedBox(height: 10),
-      _buildRuleItem(
-          Icons.shield, Localization.t('game_coatofarms.rule_welcome')),
+      _buildRuleItem(Icons.shield, l10n.gameCoatofarmsRuleWelcome),
       const SizedBox(height: 10),
-      _buildRuleItem(Icons.videogame_asset,
-          Localization.t('game_coatofarms.rule_how_to_play')),
+      _buildRuleItem(Icons.videogame_asset, l10n.gameCoatofarmsRuleHowToPlay),
       const SizedBox(height: 10),
-      _buildRuleItem(Icons.star_border,
-          Localization.t('game_common.score_system_generic')),
+      _buildRuleItem(Icons.star_border, l10n.gameCommonScoreSystemGeneric),
       const SizedBox(height: 10),
-      _buildRuleItem(
-          Icons.lightbulb_outline, Localization.t('game_coatofarms.rule_tip')),
+      _buildRuleItem(Icons.lightbulb_outline, l10n.gameCoatofarmsRuleTip),
     ];
   }
 

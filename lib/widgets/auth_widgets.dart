@@ -1,7 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 
-import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/screens/auth/auth_controller.dart';
 
 class AuthBackground extends StatelessWidget {
@@ -365,7 +365,7 @@ class AuthForgotPasswordDialog extends StatelessWidget {
       backgroundColor: const Color(0xFF203A43),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       title: Text(
-        Localization.t('auth.reset_password_title'),
+        context.l10n.authResetPasswordTitle,
         style:
             const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
       ),
@@ -373,7 +373,7 @@ class AuthForgotPasswordDialog extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            Localization.t('auth.reset_password_desc'),
+            context.l10n.authResetPasswordDesc,
             style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.8), fontSize: 14),
           ),
@@ -382,7 +382,7 @@ class AuthForgotPasswordDialog extends StatelessWidget {
             controller: emailController,
             focusNode: FocusNode(),
             icon: Icons.email_outlined,
-            hintText: Localization.t('auth.email'),
+            hintText: context.l10n.authEmail,
             keyboardType: TextInputType.emailAddress,
           ),
         ],
@@ -390,7 +390,7 @@ class AuthForgotPasswordDialog extends StatelessWidget {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(Localization.t('common.cancel'),
+          child: Text(context.l10n.commonCancel,
               style: const TextStyle(color: Colors.white54)),
         ),
         ElevatedButton(
@@ -400,7 +400,7 @@ class AuthForgotPasswordDialog extends StatelessWidget {
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
           ),
           onPressed: onSend,
-          child: Text(Localization.t('auth.send_link'),
+          child: Text(context.l10n.authSendLink,
               style: const TextStyle(color: Colors.white)),
         ),
       ],
@@ -504,7 +504,7 @@ class AuthGoogleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = label ?? Localization.t('auth.google_sign_in');
+    final text = label ?? context.l10n.authGoogleSignIn;
     return Container(
       width: double.infinity,
       height: 54,
@@ -570,7 +570,7 @@ class AuthOrDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = text ?? Localization.t('auth.or_divider');
+    final label = text ?? context.l10n.authOrDivider;
     return Row(
       children: [
         Expanded(

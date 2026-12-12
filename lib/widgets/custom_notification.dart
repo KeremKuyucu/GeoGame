@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 
 class CustomNotification extends StatelessWidget {
   final String baslik;
@@ -65,7 +65,7 @@ class CustomNotification extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 12),
                 ),
                 child: Text(
-                  Localization.t('common.ok'),
+                  context.l10n.commonOk,
                   style: const TextStyle(color: Colors.black),
                 ),
               ),

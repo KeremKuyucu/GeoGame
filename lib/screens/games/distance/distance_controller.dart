@@ -4,6 +4,7 @@ import 'package:geogame/screens/settings/settings_controller.dart';
 import 'package:geogame/models/game/guess_result.dart';
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/services/game_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/widgets/custom_notification.dart';
 
@@ -65,7 +66,7 @@ class DistanceGameController {
     showDialog(
       context: context,
       builder: (context) => CustomNotification(
-        baslik: Localization.t('game_common.passed_msg', args: ['']),
+        baslik: context.l10n.gameCommonPassedMsg,
         metin: passCountry,
       ),
     );
@@ -80,16 +81,15 @@ class DistanceGameController {
           children: [
             const Icon(Icons.check_circle, color: Colors.green, size: 28),
             const SizedBox(width: 10),
-            Text(Localization.t('game_common.congratulations')),
+            Text(context.l10n.gameCommonCongratulations),
           ],
         ),
-        content: Text(
-            Localization.t('game_common.correct_msg', args: [countryName])),
+        content: Text(context.l10n.gameCommonCorrectMsg(countryName)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: Text(
-              Localization.t('common.ok'),
+              context.l10n.commonOk,
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
           )
@@ -101,7 +101,7 @@ class DistanceGameController {
   void showNotFoundSnackBar(BuildContext context) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(Localization.t('game_common.not_found')),
+        content: Text(context.l10n.gameCommonNotFound),
         backgroundColor: Colors.redAccent,
         behavior: SnackBarBehavior.floating,
       ),
@@ -109,14 +109,13 @@ class DistanceGameController {
   }
 
   List<Widget> getRules() {
+    final l10n = Localization.current;
     return [
-      _buildRuleItem(
-          Icons.save, Localization.t('game_common.save_points_warning')),
+      _buildRuleItem(Icons.save, l10n.gameCommonSavePointsWarning),
       const SizedBox(height: 10),
-      _buildRuleItem(Icons.map, Localization.t('game_distance.rule_welcome')),
+      _buildRuleItem(Icons.map, l10n.gameDistanceRuleWelcome),
       const SizedBox(height: 10),
-      _buildRuleItem(
-          Icons.straighten, Localization.t('game_distance.rule_score')),
+      _buildRuleItem(Icons.straighten, l10n.gameDistanceRuleScore),
     ];
   }
 

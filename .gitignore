@@ -202,6 +202,9 @@ secrets.properties
 installer_output/
 RELEASE_*.md
 
+# Generated localizations (re-created automatically by `flutter pub get` / `flutter gen-l10n`)
+lib/l10n/generated/
+
 # Antigravity & AI Agent tools
 .agents/
 

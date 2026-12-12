@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:geogame/widgets/leaderboard_widgets.dart';
-import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/screens/leaderboard/leaderboard_controller.dart';
 
 class Leaderboard extends StatefulWidget {
@@ -68,7 +68,7 @@ class _LeaderboardState extends State<Leaderboard> {
             ),
             const SizedBox(width: 10),
             Text(
-              Localization.t('leaderboard.title').toUpperCase(),
+              context.l10n.leaderboardTitle.toUpperCase(),
               style: TextStyle(
                 fontWeight: FontWeight.w900,
                 letterSpacing: 2,
@@ -98,7 +98,7 @@ class _LeaderboardState extends State<Leaderboard> {
             ),
             child: IconButton(
               icon: const Icon(Icons.refresh_rounded, size: 20),
-              tooltip: Localization.t('common.refresh'),
+              tooltip: context.l10n.commonRefresh,
               onPressed: () => _controller.fetchLeaderboard().then((_) {
                 if (mounted) setState(() {});
               }),
@@ -133,7 +133,7 @@ class _LeaderboardState extends State<Leaderboard> {
                     ),
                     const SizedBox(height: 18),
                     Text(
-                      Localization.t('common.loading'),
+                      context.l10n.commonLoading,
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -205,7 +205,7 @@ class _LeaderboardState extends State<Leaderboard> {
                                         ),
                                         const SizedBox(width: 8),
                                         Text(
-                                          Localization.t('leaderboard.top_players'),
+                                          context.l10n.leaderboardTopPlayers,
                                           style: TextStyle(
                                             fontSize: 14,
                                             fontWeight: FontWeight.w800,
@@ -227,7 +227,7 @@ class _LeaderboardState extends State<Leaderboard> {
                                                 BorderRadius.circular(10),
                                           ),
                                           child: Text(
-                                            '${_controller.users.length} ${Localization.t('nav.rank')}',
+                                            '${_controller.users.length} ${context.l10n.navRank}',
                                             style: TextStyle(
                                               fontSize: 11,
                                               fontWeight: FontWeight.w700,

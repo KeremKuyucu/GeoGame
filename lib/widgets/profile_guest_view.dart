@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/game_log_service.dart';
 import 'package:geogame/screens/profiles/profiles_controller.dart';
 
@@ -18,7 +18,7 @@ class ProfilesGuestView extends StatelessWidget {
       appBar: AppBar(
         automaticallyImplyLeading: false,
         title: Text(
-          Localization.t('profile.title').toUpperCase(),
+          context.l10n.profileTitle.toUpperCase(),
           style: const TextStyle(
             fontWeight: FontWeight.w900,
             letterSpacing: 2,
@@ -54,7 +54,7 @@ class ProfilesGuestView extends StatelessWidget {
                 ),
                 const SizedBox(height: 18),
                 Text(
-                  Localization.t('settings.guest'),
+                  context.l10n.settingsGuest,
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w900,
@@ -64,7 +64,7 @@ class ProfilesGuestView extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  Localization.t('auth.warning_no_account'),
+                  context.l10n.authWarningNoAccount,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 13.5,
@@ -113,8 +113,8 @@ class ProfilesGuestView extends StatelessWidget {
                               children: [
                                 Text(
                                   pendingScore > 0
-                                      ? '$pendingScore ${Localization.t('leaderboard.score')}'
-                                      : '0 ${Localization.t('leaderboard.score')}',
+                                      ? '$pendingScore ${context.l10n.leaderboardScore}'
+                                      : '0 ${context.l10n.leaderboardScore}',
                                   style: const TextStyle(
                                     fontSize: 20,
                                     fontWeight: FontWeight.bold,
@@ -124,8 +124,8 @@ class ProfilesGuestView extends StatelessWidget {
                                 const SizedBox(height: 4),
                                 Text(
                                   pendingScore > 0
-                                      ? Localization.t('profile.guest_score_ready')
-                                      : Localization.t('profile.guest_score_info'),
+                                      ? context.l10n.profileGuestScoreReady
+                                      : context.l10n.profileGuestScoreInfo,
                                   style: TextStyle(
                                     fontSize: 12.5,
                                     color: isDark ? Colors.grey.shade300 : Colors.grey.shade700,
@@ -148,7 +148,7 @@ class ProfilesGuestView extends StatelessWidget {
                   child: ElevatedButton.icon(
                     icon: const Icon(Icons.login_rounded),
                     label: Text(
-                      Localization.t('auth.login'),
+                      context.l10n.authLogin,
                       style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                     ),
                     style: ElevatedButton.styleFrom(

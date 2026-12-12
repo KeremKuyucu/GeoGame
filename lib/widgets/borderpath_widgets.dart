@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:geogame/models/countries.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/widgets/flag_loader.dart';
 import 'package:geogame/screens/games/borderpath/borderpath_controller.dart';
@@ -32,7 +33,7 @@ class BorderPathStartEndCard extends StatelessWidget {
             children: [
               Expanded(
                 child: _CountryInfo(
-                  label: Localization.t('game_borderpath.label_start'),
+                  label: context.l10n.gameBorderpathLabelStart,
                   country: controller.startCountry!,
                   color: Colors.green,
                   textColor: controller.textColor,
@@ -48,7 +49,7 @@ class BorderPathStartEndCard extends StatelessWidget {
               ),
               Expanded(
                 child: _CountryInfo(
-                  label: Localization.t('game_borderpath.label_target'),
+                  label: context.l10n.gameBorderpathLabelTarget,
                   country: controller.targetCountry!,
                   color: Colors.red,
                   textColor: controller.textColor,
@@ -67,12 +68,12 @@ class BorderPathStartEndCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 _InfoChip(
-                  label: Localization.t('game_borderpath.label_moves'),
+                  label: context.l10n.gameBorderpathLabelMoves,
                   value: '${controller.movesCount}',
                   icon: Icons.numbers,
                 ),
                 _InfoChip(
-                  label: Localization.t('game_borderpath.label_optimal'),
+                  label: context.l10n.gameBorderpathLabelOptimal,
                   value: '${controller.optimalPathLength}',
                   icon: Icons.route,
                 ),
@@ -180,7 +181,7 @@ class BorderPathMapArea extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
                     Text(
-                      Localization.t('game_borderpath.loading_map'),
+                      context.l10n.gameBorderpathLoadingMap,
                       style: TextStyle(
                           color: controller.textColor.withValues(alpha: 0.7)),
                     ),
@@ -241,7 +242,7 @@ class BorderPathCurrentPath extends StatelessWidget {
               const Icon(Icons.timeline, color: Colors.indigo),
               const SizedBox(width: 10),
               Text(
-                Localization.t('game_borderpath.current_path'),
+                context.l10n.gameBorderpathCurrentPath,
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -324,7 +325,7 @@ class BorderPathNeighborsSection extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: 15.0),
             child: Text(
-              Localization.t('game_borderpath.neighbors_label'),
+              context.l10n.gameBorderpathNeighborsLabel,
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -358,7 +359,7 @@ class BorderPathNeighborsSection extends StatelessWidget {
               const Icon(Icons.explore, color: Colors.indigo),
               const SizedBox(width: 10),
               Text(
-                "${Localization.t('game_borderpath.neighbors_label')} (${controller.availableNeighbors.length})",
+                '${context.l10n.gameBorderpathNeighborsLabel} (${controller.availableNeighbors.length})',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -371,7 +372,7 @@ class BorderPathNeighborsSection extends StatelessWidget {
           if (controller.availableNeighbors.isEmpty)
             Center(
               child: Text(
-                Localization.t('game_borderpath.no_neighbors_left'),
+                context.l10n.gameBorderpathNoNeighborsLeft,
                 style: const TextStyle(
                     color: Colors.red, fontStyle: FontStyle.italic),
               ),
@@ -465,7 +466,7 @@ class BorderPathNeighborsSection extends StatelessWidget {
                     fontWeight: FontWeight.w500),
                 cursorColor: Colors.indigo,
                 decoration: InputDecoration(
-                  hintText: Localization.t('game_common.input_hint'),
+                  hintText: context.l10n.gameCommonInputHint,
                   hintStyle: TextStyle(
                       color: controller.isDark
                           ? Colors.grey
@@ -717,7 +718,7 @@ class BorderPathVictoryDialog extends StatelessWidget {
 
             // Title
             Text(
-              Localization.t('game_common.congratulations'),
+              context.l10n.gameCommonCongratulations,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 28,
@@ -728,7 +729,7 @@ class BorderPathVictoryDialog extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              Localization.t('game_borderpath.victory_msg'),
+              context.l10n.gameBorderpathVictoryMsg,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 16,
@@ -749,7 +750,7 @@ class BorderPathVictoryDialog extends StatelessWidget {
                 children: [
                   _buildStatRow(
                     Icons.directions_walk_rounded,
-                    Localization.t('game_borderpath.stat_moves'),
+                    context.l10n.gameBorderpathStatMoves,
                     '$movesCount',
                     Colors.blue,
                     textColor,
@@ -757,7 +758,7 @@ class BorderPathVictoryDialog extends StatelessWidget {
                   const Divider(height: 24),
                   _buildStatRow(
                     Icons.map_rounded,
-                    Localization.t('game_borderpath.stat_optimal'),
+                    context.l10n.gameBorderpathStatOptimal,
                     '$optimalPathLength',
                     Colors.purple,
                     textColor,
@@ -765,7 +766,7 @@ class BorderPathVictoryDialog extends StatelessWidget {
                   const Divider(height: 24),
                   _buildStatRow(
                     Icons.star_rounded,
-                    Localization.t('game_common.score'),
+                    context.l10n.gameCommonScore,
                     '$score',
                     Colors.amber,
                     textColor,
@@ -819,7 +820,7 @@ class BorderPathVictoryDialog extends StatelessWidget {
                       foregroundColor: textColor,
                     ),
                     onPressed: onMainMenu,
-                    child: Text(Localization.t('game_common.main_menu')),
+                    child: Text(context.l10n.gameCommonMainMenu),
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -837,7 +838,7 @@ class BorderPathVictoryDialog extends StatelessWidget {
                     ),
                     onPressed: onNewGame,
                     child: Text(
-                      Localization.t('game_common.new_game'),
+                      context.l10n.gameCommonNewGame,
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ),

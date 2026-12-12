@@ -5,6 +5,7 @@ import 'package:geogame/screens/settings/settings_controller.dart';
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/services/game_service.dart';
 import 'package:geogame/services/geojson_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/widgets/custom_notification.dart';
 
@@ -68,22 +69,20 @@ class BorderLineGameController {
     showDialog(
       context: context,
       builder: (context) => CustomNotification(
-        baslik: Localization.t('game_common.passed_msg'),
+        baslik: context.l10n.gameCommonPassedMsg,
         metin: passCountry,
       ),
     );
   }
 
   List<Widget> getRules() {
+    final l10n = Localization.current;
     return [
-      _buildRuleItem(
-          Icons.public, Localization.t('game_borderline.rule_welcome')),
+      _buildRuleItem(Icons.public, l10n.gameBorderlineRuleWelcome),
       const SizedBox(height: 10),
-      _buildRuleItem(
-          Icons.zoom_in, Localization.t('game_borderline.hint_scale')),
+      _buildRuleItem(Icons.zoom_in, l10n.gameBorderlineHintScale),
       const SizedBox(height: 10),
-      _buildRuleItem(Icons.star_border,
-          Localization.t('game_common.score_system_generic')),
+      _buildRuleItem(Icons.star_border, l10n.gameCommonScoreSystemGeneric),
     ];
   }
 

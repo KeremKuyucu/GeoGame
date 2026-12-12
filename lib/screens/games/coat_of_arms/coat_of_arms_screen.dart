@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:geogame/models/countries.dart';
-import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/widgets/coat_of_arms_loader.dart';
 import 'package:geogame/widgets/game_widgets.dart';
 
@@ -70,7 +70,7 @@ class _CoatOfArmsGameState extends State<CoatOfArmsGame>
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
 
     return GameScaffold(
-      title: Localization.t('game_coatofarms.title'),
+      title: context.l10n.gameCoatofarmsTitle,
       backgroundColors: _controller.getBackgroundColors(),
       body: Center(
         child: SingleChildScrollView(

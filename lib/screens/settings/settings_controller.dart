@@ -7,6 +7,7 @@ import 'package:geogame/models/countries.dart';
 import 'package:geogame/screens/main_scaffold/main_scaffold_controller.dart';
 import 'package:geogame/services/ad_service.dart';
 import 'package:geogame/services/auth_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/services/preferences_service.dart';
 import 'package:geogame/widgets/feedback_dialog.dart';
@@ -104,11 +105,9 @@ class SettingsController {
       _save(() => settings.telemetryEnabled = value);
 
   Future<void> changeLanguage(String code, BuildContext context) async {
-    if (code == language) return;
-    settings.language = code;
-    await PreferencesService.saveConfig();
-    await Localization.loadLanguage(code);
-    if (context.mounted) await restartApp(context);
+    final normalized = Localization.normalizeCode(code);
+    if (normalized == Localization.currentLanguage) return;
+    await Localization.setLocale(normalized);
   }
 
   void setEuropeFilter(bool value) => _updatePool(() => gameFilter.europe = value);
@@ -158,7 +157,7 @@ class SettingsController {
   // --- Oturum Yönetimi ---
   Future<void> handleSignOut(BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
-    final successMessage = Localization.t('auth.logout_success');
+    final successMessage = context.l10n.authLogoutSuccess;
     await signOut();
     messenger.showSnackBar(
       SnackBar(
@@ -212,14 +211,14 @@ class SettingsController {
         backgroundColor: isDark ? const Color(0xFF2C2C2E) : Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(
-          Localization.t('settings.telemetry_dialog_title'),
+          ctx.l10n.settingsTelemetryDialogTitle,
           style: TextStyle(
             color: isDark ? Colors.white : Colors.black87,
             fontWeight: FontWeight.bold,
           ),
         ),
         content: Text(
-          Localization.t('settings.telemetry_dialog_message'),
+          ctx.l10n.settingsTelemetryDialogMessage,
           style: TextStyle(
             color: isDark ? Colors.grey[300] : Colors.grey[700],
             fontSize: 14,
@@ -230,7 +229,7 @@ class SettingsController {
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
             child: Text(
-              Localization.t('settings.telemetry_cancel'),
+              ctx.l10n.settingsTelemetryCancel,
               style: TextStyle(
                 color: isDark ? Colors.grey[400] : Colors.grey[600],
               ),
@@ -242,7 +241,7 @@ class SettingsController {
               foregroundColor: Colors.white,
             ),
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text(Localization.t('settings.telemetry_disable')),
+            child: Text(ctx.l10n.settingsTelemetryDisable),
           ),
         ],
       ),

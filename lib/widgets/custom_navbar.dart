@@ -1,6 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 
 /// Modern Yüzen Cam (Floating Glassmorphism) Navigasyon Barı
 class CustomNavBar extends StatelessWidget {
@@ -19,22 +19,23 @@ class CustomNavBar extends StatelessWidget {
     final activeColor = isDark ? const Color(0xFFBB86FC) : const Color(0xFF6200EE);
     final inactiveColor = isDark ? const Color(0xFF8E8E96) : const Color(0xFF6C6C74);
 
+    final l10n = context.l10n;
     final items = [
       _NavItemData(
         icon: Icons.sports_esports_rounded,
-        label: Localization.t('nav.games'),
+        label: l10n.navGames,
       ),
       _NavItemData(
         icon: Icons.emoji_events_rounded,
-        label: Localization.t('nav.rank'),
+        label: l10n.navRank,
       ),
       _NavItemData(
         icon: Icons.person_rounded,
-        label: Localization.t('nav.profile'),
+        label: l10n.navProfile,
       ),
       _NavItemData(
         icon: Icons.tune_rounded,
-        label: Localization.t('nav.settings'),
+        label: l10n.navSettings,
       ),
     ];
 

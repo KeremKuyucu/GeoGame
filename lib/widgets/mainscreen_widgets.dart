@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/widgets/game_card.dart';
 import 'package:geogame/screens/mainscreen/main_screen_controller.dart';
-import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 
 /// Grid görünümü widget'ı
 class MainScreenGameGrid extends StatelessWidget {
@@ -107,7 +107,7 @@ class LoginWarningBanner extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              Localization.t('auth.warning_no_account'),
+              context.l10n.authWarningNoAccount,
               style: const TextStyle(
                 fontWeight: FontWeight.w600,
                 fontSize: 13,
@@ -125,7 +125,7 @@ class LoginWarningBanner extends StatelessWidget {
             ),
             onPressed: onLoginPressed,
             child: Text(
-              Localization.t('auth.login'),
+              context.l10n.authLogin,
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
           ),

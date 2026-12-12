@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:geogame/models/game_metadata.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/widgets/profile_view_widget.dart';
 
@@ -46,7 +47,7 @@ class LeaderboardController {
     } catch (e) {
       debugPrint('❌ Leaderboard Error: $e');
       isOffline = true;
-      errorMessage = Localization.t('leaderboard.load_error');
+      errorMessage = Localization.current.leaderboardLoadError;
       isLoading = false;
     }
   }
@@ -61,7 +62,7 @@ class LeaderboardController {
         'uid': row['uid']?.toString() ?? '',
         'name': (row['full_name'] != null && row['full_name'].toString().trim().isNotEmpty)
             ? row['full_name'].toString()
-            : Localization.t('player'),
+            : Localization.current.leaderboardPlayer,
         'avatar_url': row['avatar_url']?.toString() ?? '',
         'total_score': _toInt(row['total_score']),
       };
@@ -196,7 +197,7 @@ class LeaderboardController {
   void navigateToProfile(BuildContext context, Map<String, dynamic> user) {
     final String name = (user['name']?.toString().trim().isNotEmpty ?? false)
         ? user['name'].toString()
-        : Localization.t('player');
+        : context.l10n.leaderboardPlayer;
     final String avatarUrl = user['avatar_url']?.toString() ?? '';
     final int totalScore = _toInt(user['total_score']);
 

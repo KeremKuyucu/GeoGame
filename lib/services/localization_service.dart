@@ -1,140 +1,78 @@
-import 'dart:convert';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:geogame/l10n/generated/app_localizations.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
 import 'package:geogame/services/preferences_service.dart';
 
+/// Uygulamanın aktif [Locale] durumunu ve desteklenen dillerini yöneten servis.
 abstract final class Localization {
+  /// Desteklenen diller (ISO 639-1 -> görünen ad).
   static const Map<String, String> languages = {
-    'eng': 'English',
-    'tur': 'Türkçe',
-    'deu': 'Deutsch',
-    'spa': 'Español',
-    'fra': 'Français',
-    'por': 'Português',
-    'rus': 'Русский',
-    /* Eklenebilecek diller:
-    'fin': 'Suomi',
-    'jpn': '日本語',
-    'ara': 'العربية',
-    'bre': 'Brezhoneg',
-    'ces': 'Čeština',
-    'est': 'Eesti',
-    'hrv': 'Hrvatski',
-    'hun': 'Magyar',
-    'ita': 'Italiano',
-    'kor': '한국어',
-    'nld': 'Nederlands',
-    'per': 'فارسی',
-    'pol': 'Polski',
-    'slk': 'Slovenčina',
-    'srp': 'Srpski',
-    'swe': 'Svenska',
-    'urd': 'اردو',
-    'zho': '中文',
-     */
+    'en': 'English',
+    'tr': 'Türkçe',
+    'de': 'Deutsch',
+    'es': 'Español',
+    'fr': 'Français',
+    'pt': 'Português',
+    'ru': 'Русский',
   };
 
-  static const Map<String, String> _iso2ToIso3 = {
-    'en': 'eng',
-    'tr': 'tur',
-    'fi': 'fin',
-    'ja': 'jpn',
-    'ar': 'ara',
-    'br': 'bre',
-    'cs': 'ces',
-    'de': 'deu',
-    'et': 'est',
-    'fr': 'fra',
-    'hr': 'hrv',
-    'hu': 'hun',
-    'it': 'ita',
-    'ko': 'kor',
-    'nl': 'nld',
-    'fa': 'per',
-    'pl': 'pol',
-    'pt': 'por',
-    'ru': 'rus',
-    'sk': 'slk',
-    'es': 'spa',
-    'sr': 'srp',
-    'sv': 'swe',
-    'ur': 'urd',
-    'zh': 'zho',
+  /// Eski sürümlerde SharedPreferences'a kaydedilen ISO3 kodlarını ISO2'ye taşır.
+  static const Map<String, String> _legacyIso3ToIso2 = {
+    'eng': 'en',
+    'tur': 'tr',
+    'deu': 'de',
+    'spa': 'es',
+    'fra': 'fr',
+    'por': 'pt',
+    'rus': 'ru',
   };
 
-  static Map<String, dynamic>? _localizedStrings;
-  static String _currentLanguage = '';
+  /// MaterialApp'i reaktif olarak güncelleyen aktif [Locale] bildiricisi.
+  static final ValueNotifier<Locale> localeNotifier =
+      ValueNotifier<Locale>(const Locale('en'));
 
+  static Locale get currentLocale => localeNotifier.value;
+  static String get currentLanguage => localeNotifier.value.languageCode;
   static List<String> get supportedLanguages => languages.keys.toList();
-  static String get currentLanguage => _currentLanguage;
 
-  static String getDisplayName(String iso3Code) =>
-      languages[iso3Code] ?? iso3Code;
+  /// BuildContext olmayan servisler için senkron [AppLocalizations] erişimi.
+  static AppLocalizations get current => lookupAppLocalizations(currentLocale);
 
+  static String getDisplayName(String code) =>
+      languages[normalizeCode(code)] ?? code;
+
+  /// Verilen dil kodunu (`tr`, `tur`, `tr_TR` vb.) desteklenen ISO2 koduna
+  /// dönüştürür; desteklenmiyorsa `'en'` döner.
+  static String normalizeCode(String code) {
+    final clean = code.trim().toLowerCase().split(RegExp(r'[-_]')).first;
+    if (languages.containsKey(clean)) return clean;
+    final mapped = _legacyIso3ToIso2[clean];
+    if (mapped != null && languages.containsKey(mapped)) return mapped;
+    return 'en';
+  }
+
+  /// Kayıtlı veya sistem dilini algılar, eski ISO3 kaydını ISO2'ye taşır.
   static Future<void> init() async {
-    String language = SettingsController.settings.language;
+    final saved = SettingsController.settings.language.trim();
+    final resolved = saved.isEmpty
+        ? normalizeCode(PlatformDispatcher.instance.locale.languageCode)
+        : normalizeCode(saved);
 
-    if (language.isEmpty || !languages.containsKey(language)) {
-      final systemLanguage = PlatformDispatcher.instance.locale.languageCode;
-      language = _iso2ToIso3[systemLanguage] ?? 'eng';
-      SettingsController.settings.language = language;
+    final needsSave = SettingsController.settings.language != resolved;
+    SettingsController.settings.language = resolved;
+    localeNotifier.value = Locale(resolved);
+
+    if (needsSave) {
       await PreferencesService.saveConfig();
     }
-
-    await loadLanguage(language);
   }
 
-  static Future<void> loadLanguage(String iso3Code) async {
-    if (!languages.containsKey(iso3Code)) iso3Code = 'eng';
-
-    try {
-      final String jsonString =
-          await rootBundle.loadString('assets/lang/$iso3Code.json');
-      _localizedStrings = json.decode(jsonString);
-      _currentLanguage = iso3Code;
-      debugPrint(
-          '🌍 Language Loaded: $_currentLanguage (assets/lang/$iso3Code.json)');
-    } catch (e) {
-      debugPrint('❌ Language File Could Not Be Loaded ($iso3Code): $e');
-
-      if (iso3Code != 'eng') {
-        debugPrint('⚠️ Switching to English (fallback)...');
-        await loadLanguage('eng');
-      } else {
-        _localizedStrings = {}; 
-      }
-    }
-  }
-
-  /// Çeviri motoru
-  static String t(String key, {List<dynamic>? args}) {
-    if (_localizedStrings == null) return key;
-
-    final List<String> keys = key.split('.');
-    dynamic current = _localizedStrings;
-
-    // JSON içinde ilerle (Map -> Map -> String)
-    for (String k in keys) {
-      if (current is Map && current.containsKey(k)) {
-        current = current[k];
-      } else {
-        // Anahtar bulunamazsa key'in kendisini döndür (Development için)
-        return key;
-      }
-    }
-
-    if (current == null) return key;
-
-    String text = current.toString();
-
-    // Argümanları yerleştir ({0}, {1} vb.)
-    if (args != null) {
-      for (int i = 0; i < args.length; i++) {
-        text = text.replaceAll('{$i}', args[i].toString());
-      }
-    }
-
-    return text.replaceAll('\\n', '\n');
+  /// Aktif uygulama dilini değiştirir ve kaydeder.
+  static Future<void> setLocale(String languageCode) async {
+    final resolved = normalizeCode(languageCode);
+    SettingsController.settings.language = resolved;
+    localeNotifier.value = Locale(resolved);
+    await PreferencesService.saveConfig();
   }
 }

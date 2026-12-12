@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:geogame/models/game_metadata.dart';
-import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 
 /// Oyuna girmeden önce gösterilen animasyonlu giriş ekranı
 class GameIntroScreen extends StatefulWidget {
@@ -98,9 +98,9 @@ class _GameIntroScreenState extends State<GameIntroScreen>
 
   @override
   Widget build(BuildContext context) {
-    final String title = Localization.t('${widget.metadata.titleKey}.title');
-    final String desc =
-        Localization.t('${widget.metadata.descKey}.description');
+    final l10n = context.l10n;
+    final String title = widget.metadata.title(l10n);
+    final String desc = widget.metadata.description(l10n);
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
@@ -248,7 +248,7 @@ class _GameIntroScreenState extends State<GameIntroScreen>
                                   ),
                                   const SizedBox(width: 10),
                                   Text(
-                                    Localization.t('game_common.rules'),
+                                    l10n.gameCommonRules,
                                     style: const TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.bold,
@@ -299,8 +299,7 @@ class _GameIntroScreenState extends State<GameIntroScreen>
                                           const SizedBox(width: 12),
                                           Expanded(
                                             child: Text(
-                                              Localization.t(
-                                                  entry.value.textKey),
+                                              entry.value.text(l10n),
                                               style: TextStyle(
                                                 fontSize: 14,
                                                 color: Colors.white
@@ -364,7 +363,7 @@ class _GameIntroScreenState extends State<GameIntroScreen>
                           ),
                           const SizedBox(width: 8),
                           Text(
-                            Localization.t('game_intro.start_game'),
+                            l10n.gameIntroStartGame,
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,

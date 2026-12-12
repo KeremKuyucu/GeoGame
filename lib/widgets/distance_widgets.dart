@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
 import 'package:geogame/models/countries.dart';
 import 'package:geogame/models/game/guess_result.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/widgets/flag_loader.dart';
 import 'package:geogame/screens/games/distance/distance_controller.dart';
@@ -88,7 +89,7 @@ class DistanceInputDashboard extends StatelessWidget {
                   cursorColor: controller.accentColor,
                   decoration: InputDecoration(
                     border: InputBorder.none,
-                    hintText: Localization.t('game_common.input_hint'),
+                    hintText: context.l10n.gameCommonInputHint,
                     hintStyle: TextStyle(
                       color: controller.isDark
                           ? Colors.grey
@@ -167,7 +168,7 @@ class DistanceInputDashboard extends StatelessWidget {
                 child: OutlinedButton.icon(
                   onPressed: onClearGuesses,
                   icon: const Icon(Icons.delete_sweep, size: 18),
-                  label: Text(Localization.t('game_common.clear_guesses')),
+                  label: Text(context.l10n.gameCommonClearGuesses),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: Colors.redAccent,
                     side: const BorderSide(color: Colors.redAccent),
@@ -183,7 +184,7 @@ class DistanceInputDashboard extends StatelessWidget {
                 child: OutlinedButton.icon(
                   onPressed: onPass,
                   icon: const Icon(Icons.skip_next, size: 18),
-                  label: Text(Localization.t('common.pass')),
+                  label: Text(context.l10n.commonPass),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: Colors.orange,
                     side: const BorderSide(color: Colors.orange),
@@ -221,7 +222,7 @@ class DistanceEmptyState extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            Localization.t('game_common.first_guess'),
+            context.l10n.gameCommonFirstGuess,
             style: TextStyle(
               color: isDark ? Colors.white54 : Colors.white70,
               fontSize: 18,

@@ -155,10 +155,11 @@ class BorderPathGameController {
 
   String getPerformanceText() {
     final score = GameSession.current.totalScore;
-    if (score == 100) return Localization.t('game_borderpath.perf_perfect');
-    if (score >= 80) return Localization.t('game_borderpath.perf_great');
-    if (score >= 60) return Localization.t('game_borderpath.perf_good');
-    return Localization.t('game_borderpath.perf_try_harder');
+    final l10n = Localization.current;
+    if (score == 100) return l10n.gameBorderpathPerfPerfect;
+    if (score >= 80) return l10n.gameBorderpathPerfGreat;
+    if (score >= 60) return l10n.gameBorderpathPerfGood;
+    return l10n.gameBorderpathPerfTryHarder;
   }
 
   Color getPerformanceColor() {
@@ -170,15 +171,15 @@ class BorderPathGameController {
   }
 
   List<Widget> getRules() {
+    final l10n = Localization.current;
     return [
-      _buildRuleItem(Icons.flag, Localization.t('game_borderpath.rule_1')),
+      _buildRuleItem(Icons.flag, l10n.gameBorderpathRule1),
       const SizedBox(height: 10),
-      _buildRuleItem(
-          Icons.swap_horiz, Localization.t('game_borderpath.rule_2')),
+      _buildRuleItem(Icons.swap_horiz, l10n.gameBorderpathRule2),
       const SizedBox(height: 10),
-      _buildRuleItem(Icons.route, Localization.t('game_borderpath.rule_3')),
+      _buildRuleItem(Icons.route, l10n.gameBorderpathRule3),
       const SizedBox(height: 10),
-      _buildRuleItem(Icons.map, Localization.t('game_borderpath.rule_4')),
+      _buildRuleItem(Icons.map, l10n.gameBorderpathRule4),
     ];
   }
 

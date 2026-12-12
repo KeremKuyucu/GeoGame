@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:geogame/services/auth_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
 
@@ -34,7 +35,7 @@ class SettingsGuestCard extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            Localization.t('settings.guest'),
+            context.l10n.settingsGuest,
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
@@ -43,7 +44,7 @@ class SettingsGuestCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            Localization.t('auth.login_description'),
+            context.l10n.authLoginDescription,
             textAlign: TextAlign.center,
             style: TextStyle(
                 fontSize: 14,
@@ -67,7 +68,7 @@ class SettingsGuestCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12)),
                   ),
                   child: Text(
-                    Localization.t('auth.login'),
+                    context.l10n.authLogin,
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                 ),
@@ -195,7 +196,7 @@ class SettingsProfileCard extends StatelessWidget {
             child: IconButton(
               onPressed: onSignOut,
               icon: const Icon(Icons.logout_rounded, color: Colors.redAccent),
-              tooltip: Localization.t('auth.logout'),
+              tooltip: context.l10n.authLogout,
             ),
           ),
         ],
@@ -373,7 +374,8 @@ class SettingsLanguageTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String currentValue = controller.currentLanguage;
+    final String currentValue =
+        Localization.normalizeCode(controller.currentLanguage);
 
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
@@ -387,7 +389,7 @@ class SettingsLanguageTile extends StatelessWidget {
             const Icon(Icons.language_rounded, color: Colors.white, size: 20),
       ),
       title: Text(
-        Localization.t('settings.lang'),
+        context.l10n.settingsLang,
         style: TextStyle(
           fontWeight: FontWeight.w600,
           fontSize: 16,
@@ -414,7 +416,7 @@ class SettingsLanguageTile extends StatelessWidget {
               isExpanded: true,
               value: Localization.supportedLanguages.contains(currentValue)
                   ? currentValue
-                  : 'eng',
+                  : 'en',
               icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 20),
               dropdownColor: isDark ? const Color(0xFF1E1E2C) : Colors.white,
               style: TextStyle(
@@ -485,7 +487,7 @@ class SettingsThemeTile extends StatelessWidget {
         child: Icon(themeIcon, color: Colors.white, size: 20),
       ),
       title: Text(
-        Localization.t('settings.theme'),
+        context.l10n.settingsTheme,
         style: TextStyle(
           fontWeight: FontWeight.w600,
           fontSize: 16,
@@ -523,21 +525,21 @@ class SettingsThemeTile extends StatelessWidget {
                 DropdownMenuItem(
                   value: 'system',
                   child: Text(
-                    Localization.t('settings.theme_system'),
+                    context.l10n.settingsThemeSystem,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 DropdownMenuItem(
                   value: 'light',
                   child: Text(
-                    Localization.t('settings.theme_light'),
+                    context.l10n.settingsThemeLight,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 DropdownMenuItem(
                   value: 'dark',
                   child: Text(
-                    Localization.t('settings.theme_dark'),
+                    context.l10n.settingsThemeDark,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),

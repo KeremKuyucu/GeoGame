@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:geogame/services/auth_service.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
-import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/telemetry_service.dart';
 import 'package:geogame/widgets/custom_notification.dart';
 
@@ -40,7 +40,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
 
     if (sebep.isEmpty || message.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(Localization.t('common.field_required'))),
+        SnackBar(content: Text(context.l10n.commonFieldRequired)),
       );
       return;
     }
@@ -49,10 +49,11 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
 
     if (user == null) {
       if (!mounted) return;
+      final l10n = context.l10n;
       Navigator.pop(context);
       _showCustomNotification(
-        Localization.t('common.error'),
-        Localization.t('auth.login_required'),
+        l10n.commonError,
+        l10n.authLoginRequired,
       );
       return;
     }
@@ -65,15 +66,16 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
         'message': message,
         'isim': AuthService.user.name,
         'user_id': user.id,
-        'app': 'GeoGame',
+        'App': 'GeoGame',
       });
 
       if (!mounted) return;
+      final l10n = context.l10n;
       Navigator.pop(context);
 
       _showCustomNotification(
-        Localization.t('common.success'),
-        Localization.t('feedback.sent_success'),
+        l10n.commonSuccess,
+        l10n.feedbackSentSuccess,
       );
     } catch (e, stack) {
       if (!mounted) return;
@@ -90,8 +92,8 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
       );
 
       _showCustomNotification(
-        Localization.t('common.error'),
-        Localization.t('feedback.sent_failed'),
+        context.l10n.commonError,
+        context.l10n.feedbackSentFailed,
       );
     }
   }
@@ -123,7 +125,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                Localization.t('feedback.title'),
+                context.l10n.feedbackTitle,
                 style: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
@@ -133,13 +135,13 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
               const SizedBox(height: 20),
               _buildTextField(
                 _sebepController,
-                Localization.t('feedback.subject_hint'),
+                context.l10n.feedbackSubjectHint,
                 isDark,
               ),
               const SizedBox(height: 10),
               _buildTextField(
                 _messageController,
-                Localization.t('feedback.message_hint'),
+                context.l10n.feedbackMessageHint,
                 isDark,
                 maxLines: 3,
               ),
@@ -155,7 +157,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8)),
                     ),
-                    child: Text(Localization.t('common.cancel')),
+                    child: Text(context.l10n.commonCancel),
                   ),
                   const SizedBox(width: 10),
                   ElevatedButton(
@@ -172,7 +174,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
                             height: 20,
                             child: CircularProgressIndicator(
                                 color: Colors.white, strokeWidth: 2))
-                        : Text(Localization.t('common.send')),
+                        : Text(context.l10n.commonSend),
                   ),
                 ],
               ),

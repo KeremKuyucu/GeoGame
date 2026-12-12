@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/screens/leaderboard/leaderboard_controller.dart';
 
 /// Modern ve Canlı Şampiyonluk Podyumu Widget'ı (İlk 3 Sıra)
@@ -138,7 +138,7 @@ class LeaderboardPodiumItem extends StatelessWidget {
     final String avatarUrl = user['avatar_url']?.toString() ?? '';
     final String name = (user['name']?.toString().trim().isNotEmpty ?? false)
         ? user['name'].toString()
-        : Localization.t('player');
+        : context.l10n.leaderboardPlayer;
     final bool hasAvatar = avatarUrl.trim().isNotEmpty;
     final int score = user['total_score'] is int
         ? user['total_score'] as int
@@ -248,7 +248,7 @@ class LeaderboardPodiumItem extends StatelessWidget {
                       border: Border.all(color: Colors.white, width: 1),
                     ),
                     child: Text(
-                      Localization.t('leaderboard.you').toUpperCase(),
+                      context.l10n.leaderboardYou.toUpperCase(),
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 9,
@@ -393,7 +393,7 @@ class LeaderboardUserCard extends StatelessWidget {
     final String avatarUrl = user['avatar_url']?.toString() ?? '';
     final String name = (user['name']?.toString().trim().isNotEmpty ?? false)
         ? user['name'].toString()
-        : Localization.t('player');
+        : context.l10n.leaderboardPlayer;
     final bool hasAvatar = avatarUrl.trim().isNotEmpty;
     final int totalScore = user['total_score'] is int
         ? user['total_score'] as int
@@ -568,7 +568,7 @@ class LeaderboardUserCard extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Text(
-                                Localization.t('leaderboard.you').toUpperCase(),
+                                context.l10n.leaderboardYou.toUpperCase(),
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 9,
@@ -590,7 +590,7 @@ class LeaderboardUserCard extends StatelessWidget {
                           ),
                           const SizedBox(width: 3),
                           Text(
-                            '$totalScore ${Localization.t('leaderboard.score')}',
+                            '$totalScore ${context.l10n.leaderboardScore}',
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
@@ -669,7 +669,7 @@ class LeaderboardEmptyState extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              Localization.t('leaderboard.no_data'),
+              context.l10n.leaderboardNoData,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 18,
@@ -732,7 +732,7 @@ class LeaderboardOfflineView extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              Localization.t('leaderboard.offline_title'),
+              context.l10n.leaderboardOfflineTitle,
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 22,
@@ -742,7 +742,7 @@ class LeaderboardOfflineView extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              Localization.t('leaderboard.offline_desc'),
+              context.l10n.leaderboardOfflineDesc,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14,
@@ -754,7 +754,7 @@ class LeaderboardOfflineView extends StatelessWidget {
             if (onRetry != null)
               ElevatedButton.icon(
                 icon: const Icon(Icons.refresh_rounded),
-                label: Text(Localization.t('common.retry')),
+                label: Text(context.l10n.commonRetry),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFFFF2A6D),
                   foregroundColor: Colors.white,

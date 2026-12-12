@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:geogame/models/countries.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/services/game_log_service.dart';
 import 'package:geogame/services/ad_service.dart';
@@ -279,7 +280,7 @@ class GameButtonModeUI extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Text(
-          Localization.t('game_common.options_hint'),
+          context.l10n.gameCommonOptionsHint,
           textAlign: TextAlign.center,
           style: TextStyle(
             color: isDark ? Colors.white70 : Colors.black87,
@@ -416,7 +417,7 @@ class GameKeyboardModeUI extends StatelessWidget {
                     fontWeight: FontWeight.w500),
                 cursorColor: accentColor,
                 decoration: InputDecoration(
-                  hintText: Localization.t('game_common.input_hint'),
+                  hintText: context.l10n.gameCommonInputHint,
                   hintStyle: TextStyle(
                       color: isDark ? Colors.grey : Colors.grey.shade400),
                   prefixIcon: Icon(prefixIcon, color: accentColor),
@@ -514,7 +515,7 @@ class GamePassButton extends StatelessWidget {
       onPressed: onPressed,
       icon: Icon(Icons.skip_next, color: color),
       label: Text(
-        Localization.t('common.pass'),
+        context.l10n.commonPass,
         style: TextStyle(
           fontSize: 16,
           color: color,

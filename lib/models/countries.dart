@@ -149,10 +149,51 @@ class Country {
     );
   }
 
+  /// `assets/countries.json` içindeki 3 harfli ülke çeviri anahtarlarıyla
+  /// (ISO 639-2/3) eşleştirme tablosu. İleride eklenebilecek diller de referans
+  /// olarak burada tutulur.
+  static const Map<String, String> translationCodeMap = {
+    'en': 'eng',
+    'tr': 'tur',
+    'de': 'deu',
+    'es': 'spa',
+    'fr': 'fra',
+    'pt': 'por',
+    'ru': 'rus',
+    'fi': 'fin',
+    'ja': 'jpn',
+    'ar': 'ara',
+    'br': 'bre',
+    'cs': 'ces',
+    'et': 'est',
+    'hr': 'hrv',
+    'hu': 'hun',
+    'it': 'ita',
+    'ko': 'kor',
+    'nl': 'nld',
+    'fa': 'per',
+    'pl': 'pol',
+    'sk': 'slk',
+    'sr': 'srp',
+    'sv': 'swe',
+    'ur': 'urd',
+    'zh': 'zho',
+  };
+
+  /// Verilen ISO2 veya ISO3 dil kodunu `countries.json` çeviri anahtarına çevirir.
+  static String toTranslationKey(String languageCode) {
+    final clean = languageCode.trim().toLowerCase().split(RegExp(r'[-_]')).first;
+    return translationCodeMap[clean] ?? clean;
+  }
+
   // --- Yardımcı Metodlar ---
   String getLocalizedName(String languageCode) {
     if (translations.containsKey(languageCode)) {
       return translations[languageCode]['common'] ?? englishName;
+    }
+    final iso3 = toTranslationKey(languageCode);
+    if (translations.containsKey(iso3)) {
+      return translations[iso3]['common'] ?? englishName;
     }
     return englishName;
   }

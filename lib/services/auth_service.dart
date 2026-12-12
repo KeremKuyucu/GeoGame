@@ -32,7 +32,7 @@ class AuthService {
       );
 
       if (!success) {
-        return Localization.t('auth.error_login_failed');
+        return Localization.current.authErrorLoginFailed;
       }
       return null;
     } on AuthException catch (e) {
@@ -40,7 +40,7 @@ class AuthService {
       return e.message;
     } catch (e) {
       debugPrint('Google Sign-In Exception: $e');
-      return Localization.t('auth.error_google_sign_in');
+      return Localization.current.authErrorGoogleSignIn;
     }
   }
 
@@ -48,7 +48,7 @@ class AuthService {
     final meta = authUser.userMetadata ?? {};
     final String name =
         (meta['full_name'] ?? meta['name'])?.toString().trim() ??
-            Localization.t('settings.guest');
+            Localization.current.settingsGuest;
     final String avatar =
         (meta['avatar_url'] ?? meta['picture'])?.toString().trim() ??
             'https://robohash.org/${authUser.id}';

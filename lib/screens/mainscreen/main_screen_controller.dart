@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:geogame/screens/main_scaffold/main_scaffold_controller.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
 import 'package:geogame/models/game_metadata.dart';
-import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/widgets/game_intro_screen.dart';
 
 /// MainScreen için controller sınıfı
@@ -73,14 +73,14 @@ class MainScreenController {
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                Localization.t('settings.no_continents_active'),
+                context.l10n.settingsNoContinentsActive,
                 style: const TextStyle(fontWeight: FontWeight.w500),
               ),
             ),
           ],
         ),
         action: SnackBarAction(
-          label: Localization.t('settings.title').toUpperCase(),
+          label: context.l10n.settingsTitle.toUpperCase(),
           textColor: Colors.white,
           onPressed: () => navigateToSettings(),
         ),

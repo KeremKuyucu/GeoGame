@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:geogame/models/countries.dart';
-import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/widgets/borderpath_widgets.dart';
 import 'package:geogame/widgets/game_widgets.dart';
 
@@ -82,7 +82,7 @@ class _BorderPathGameState extends State<BorderPathGame> {
     }
 
     return GameScaffold(
-      title: Localization.t('game_borderpath.title'),
+      title: context.l10n.gameBorderpathTitle,
       backgroundColors: _controller.getBackgroundColors(),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:geogame/models/game_metadata.dart';
-import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 
 /// Oyun kartı widget'ı
 /// Ana ekranda oyunları listelemek için kullanılır
@@ -18,8 +18,9 @@ class GameCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String title = Localization.t('${metadata.titleKey}.title');
-    final String desc = Localization.t('${metadata.descKey}.description');
+    final l10n = context.l10n;
+    final String title = metadata.title(l10n);
+    final String desc = metadata.description(l10n);
     final double screenWidth = MediaQuery.of(context).size.width;
 
     return GestureDetector(

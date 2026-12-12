@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:geogame/services/auth_service.dart';
 import 'package:geogame/services/ad_service.dart';
-import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/widgets/settings_widgets.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
 
@@ -78,7 +78,7 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
             const SizedBox(width: 10),
             Text(
-              Localization.t('settings.title').toUpperCase(),
+              context.l10n.settingsTitle.toUpperCase(),
               style: TextStyle(
                 fontWeight: FontWeight.w900,
                 letterSpacing: 2,
@@ -149,13 +149,12 @@ class _SettingsPageState extends State<SettingsPage> {
             const SizedBox(height: 25),
 
             // Genel ayarlar
-            SettingsSectionHeader(
-                title: Localization.t('settings.general_title')),
+            SettingsSectionHeader(title: context.l10n.settingsGeneralTitle),
             SettingsContainer(
               isDark: isDark,
               children: [
                 SettingsTile(
-                  title: Localization.t('settings.multiple_choice_mode'),
+                  title: context.l10n.settingsMultipleChoiceMode,
                   icon: Icons.grid_view_rounded,
                   iconColor: Colors.deepPurple,
                   isDark: isDark,
@@ -184,7 +183,7 @@ class _SettingsPageState extends State<SettingsPage> {
                         color: Colors.white, size: 20),
                   ),
                   title: Text(
-                    Localization.t('settings.use_anonymous_data'),
+                    context.l10n.settingsUseAnonymousData,
                     style: TextStyle(
                       fontWeight: FontWeight.w600,
                       fontSize: 16,
@@ -231,7 +230,7 @@ class _SettingsPageState extends State<SettingsPage> {
                           color: Colors.white, size: 20),
                     ),
                     title: Text(
-                      Localization.t('settings.ad_preferences'),
+                      context.l10n.settingsAdPreferences,
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: 16,
@@ -239,7 +238,7 @@ class _SettingsPageState extends State<SettingsPage> {
                       ),
                     ),
                     subtitle: Text(
-                      Localization.t('settings.ad_preferences_desc'),
+                      context.l10n.settingsAdPreferencesDesc,
                       style: TextStyle(
                         fontSize: 12,
                         color: isDark ? Colors.grey[400] : Colors.grey[600],
@@ -258,13 +257,12 @@ class _SettingsPageState extends State<SettingsPage> {
             const SizedBox(height: 25),
 
             // Kıta filtreleri
-            SettingsSectionHeader(
-                title: Localization.t('settings.continent_title')),
+            SettingsSectionHeader(title: context.l10n.settingsContinentTitle),
             SettingsContainer(
               isDark: isDark,
               children: [
                 SettingsTile(
-                  title: Localization.t('settings.continents.europe'),
+                  title: context.l10n.settingsContinentsEurope,
                   icon: Icons.euro_rounded,
                   iconColor: Colors.blueAccent,
                   isDark: isDark,
@@ -275,7 +273,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
                 SettingsDivider(isDark: isDark),
                 SettingsTile(
-                  title: Localization.t('settings.continents.asia'),
+                  title: context.l10n.settingsContinentsAsia,
                   icon: Icons.temple_buddhist,
                   iconColor: Colors.redAccent,
                   isDark: isDark,
@@ -286,7 +284,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
                 SettingsDivider(isDark: isDark),
                 SettingsTile(
-                  title: Localization.t('settings.continents.africa'),
+                  title: context.l10n.settingsContinentsAfrica,
                   icon: Icons.landscape_rounded,
                   iconColor: Colors.orange,
                   isDark: isDark,
@@ -297,7 +295,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
                 SettingsDivider(isDark: isDark),
                 SettingsTile(
-                  title: Localization.t('settings.continents.north_america'),
+                  title: context.l10n.settingsContinentsNorthAmerica,
                   icon: Icons.location_city_rounded,
                   iconColor: Colors.green,
                   isDark: isDark,
@@ -308,7 +306,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
                 SettingsDivider(isDark: isDark),
                 SettingsTile(
-                  title: Localization.t('settings.continents.south_america'),
+                  title: context.l10n.settingsContinentsSouthAmerica,
                   icon: Icons.forest_rounded,
                   iconColor: Colors.teal,
                   isDark: isDark,
@@ -319,7 +317,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
                 SettingsDivider(isDark: isDark),
                 SettingsTile(
-                  title: Localization.t('settings.continents.oceania'),
+                  title: context.l10n.settingsContinentsOceania,
                   icon: Icons.surfing_rounded,
                   iconColor: Colors.cyan,
                   isDark: isDark,
@@ -330,7 +328,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
                 SettingsDivider(isDark: isDark),
                 SettingsTile(
-                  title: Localization.t('settings.continents.antarctica'),
+                  title: context.l10n.settingsContinentsAntarctica,
                   icon: Icons.ac_unit_rounded,
                   iconColor: Colors.lightBlueAccent,
                   isDark: isDark,
@@ -341,7 +339,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
                 SettingsDivider(isDark: isDark),
                 SettingsTile(
-                  title: Localization.t('settings.un_members'),
+                  title: context.l10n.settingsUnMembers,
                   icon: Icons.flag_circle_rounded,
                   iconColor: Colors.indigoAccent,
                   isDark: isDark,
@@ -356,13 +354,13 @@ class _SettingsPageState extends State<SettingsPage> {
 
             // Destek ve Hakkında Bölümü
             SettingsSectionHeader(
-              title: Localization.t('settings.support_title'),
+              title: context.l10n.settingsSupportTitle,
             ),
             SettingsContainer(
               isDark: isDark,
               children: [
                 SettingsTile(
-                  title: Localization.t('settings.rate_play_store'),
+                  title: context.l10n.settingsRatePlayStore,
                   icon: Icons.star_rate_rounded,
                   iconColor: Colors.amber.shade700,
                   isDark: isDark,
@@ -370,7 +368,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
                 SettingsDivider(isDark: isDark),
                 SettingsTile(
-                  title: Localization.t('settings.report_bug'),
+                  title: context.l10n.settingsReportBug,
                   icon: Icons.bug_report_rounded,
                   iconColor: Colors.deepOrangeAccent,
                   isDark: isDark,
@@ -378,7 +376,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
                 SettingsDivider(isDark: isDark),
                 SettingsTile(
-                  title: Localization.t('settings.geogame_website'),
+                  title: context.l10n.settingsGeogameWebsite,
                   icon: Icons.public_rounded,
                   iconColor: Colors.redAccent,
                   isDark: isDark,
@@ -386,7 +384,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
                 SettingsDivider(isDark: isDark),
                 SettingsTile(
-                  title: Localization.t('settings.geogame_github'),
+                  title: context.l10n.settingsGeogameGithub,
                   icon: Icons.code_rounded,
                   iconColor: isDark ? Colors.white70 : Colors.black87,
                   isDark: isDark,
@@ -412,7 +410,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    Localization.t('settings.creator'),
+                    context.l10n.settingsCreator,
                     style: TextStyle(
                       color: isDark ? Colors.grey[600] : Colors.grey[500],
                       fontSize: 12,

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:geogame/models/countries.dart';
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
-import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 
 // --- Extension: GameType'a Görsel ve Tema Özellikleri Ekliyoruz ---
 extension GameTypeUI on GameType {
@@ -302,7 +302,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                       Text(
                         widget.name.trim().isNotEmpty
                             ? widget.name
-                            : Localization.t('settings.guest'),
+                            : context.l10n.settingsGuest,
                         style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w900,
@@ -329,7 +329,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                                 ),
                               ),
                               child: Text(
-                                Localization.t('profile.title').toUpperCase(),
+                                context.l10n.profileTitle.toUpperCase(),
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 10.5,
@@ -379,7 +379,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
           ),
           const SizedBox(width: 5),
           Text(
-            '${widget.totalScore} ${Localization.t('leaderboard.score')}',
+            '${widget.totalScore} ${context.l10n.leaderboardScore}',
             style: const TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.w900,
@@ -405,7 +405,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
       children: [
         Expanded(
           child: _buildKpiCard(
-            label: Localization.t('profile.total_correct'),
+            label: context.l10n.profileTotalCorrect,
             value: totalCorrect.toString(),
             icon: Icons.check_circle_rounded,
             color: const Color(0xFF00E676),
@@ -415,7 +415,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
         const SizedBox(width: 8),
         Expanded(
           child: _buildKpiCard(
-            label: Localization.t('profile.total_wrong'),
+            label: context.l10n.profileTotalWrong,
             value: totalWrong.toString(),
             icon: Icons.cancel_rounded,
             color: const Color(0xFFFF5252),
@@ -425,7 +425,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
         const SizedBox(width: 8),
         Expanded(
           child: _buildKpiCard(
-            label: Localization.t('profile.accuracy'),
+            label: context.l10n.profileAccuracy,
             value: '%${overallAccuracy.toStringAsFixed(1)}',
             icon: Icons.pie_chart_rounded,
             color: const Color(0xFF00E5FF),
@@ -436,7 +436,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
           const SizedBox(width: 8),
           Expanded(
             child: _buildKpiCard(
-              label: Localization.t('profile.discovered_countries'),
+              label: context.l10n.profileDiscoveredCountries,
               value: '$discoveredCount',
               icon: Icons.public_rounded,
               color: const Color(0xFFFFB300),
@@ -551,7 +551,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
             child: _buildTabButton(
               index: 0,
               icon: Icons.sports_esports_rounded,
-              title: Localization.t('profile.tab_modes'),
+              title: context.l10n.profileTabModes,
               isSelected: _selectedTabIndex == 0,
               isDark: isDark,
             ),
@@ -561,8 +561,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
             child: _buildTabButton(
               index: 1,
               icon: Icons.public_rounded,
-              title:
-                  '${Localization.t('profile.tab_countries')} ($discoveredCount)',
+              title: '${context.l10n.profileTabCountries} ($discoveredCount)',
               isSelected: _selectedTabIndex == 1,
               isDark: isDark,
             ),
@@ -691,7 +690,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                     ),
                     const SizedBox(width: 10),
                     Text(
-                      Localization.t('profile.stats_title'),
+                      context.l10n.profileStatsTitle,
                       style: TextStyle(
                         color: isDark ? Colors.white : const Color(0xFF1F1F2C),
                         fontSize: 16.5,
@@ -704,11 +703,10 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                 const SizedBox(height: 20),
                 ...GameType.values.map((type) {
                   final isLast = type == GameType.values.last;
-                  final prefix = type.key;
 
                   return Column(
                     children: [
-                      _buildSection(prefix, type.icon, type.color, isDark),
+                      _buildSection(type, isDark),
                       if (!isLast)
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 16.0),
@@ -729,7 +727,10 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
   }
 
   /// Oyun Modu Satırı
-  Widget _buildSection(String prefix, IconData icon, Color color, bool isDark) {
+  Widget _buildSection(GameType type, bool isDark) {
+    final prefix = type.key;
+    final icon = type.icon;
+    final color = type.color;
     final int score = (widget.stats['score_$prefix'] ?? 0).toInt();
     final int correct = (widget.stats['${prefix}_correct'] ?? 0).toInt();
     final int wrong = (widget.stats['${prefix}_wrong'] ?? 0).toInt();
@@ -754,7 +755,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                 ),
                 const SizedBox(width: 12),
                 Text(
-                  Localization.t('profile.$prefix'),
+                  type.profileLabel(context.l10n),
                   style: TextStyle(
                     color: isDark ? Colors.white : Colors.blueGrey.shade900,
                     fontSize: 15,
@@ -801,13 +802,13 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
           children: [
             _buildSmallStatBadge(
               icon: Icons.check_rounded,
-              label: Localization.t('profile.correct_label', args: [correct]),
+              label: context.l10n.profileCorrectLabel(correct),
               color: const Color(0xFF00E676),
               isDark: isDark,
             ),
             _buildSmallStatBadge(
               icon: Icons.close_rounded,
-              label: Localization.t('profile.wrong_label', args: [wrong]),
+              label: context.l10n.profileWrongLabel(wrong),
               color: const Color(0xFFFF5252),
               isDark: isDark,
             ),
@@ -885,7 +886,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
             ),
             const SizedBox(height: 18),
             Text(
-              Localization.t('profile.no_country_stats'),
+              context.l10n.profileNoCountryStats,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14,
@@ -946,7 +947,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
         // En Başarılı Ülkeler
         if (top5.isNotEmpty) ...[
           _buildHighlightCountrySection(
-            title: Localization.t('profile.top_countries'),
+            title: context.l10n.profileTopCountries,
             icon: Icons.emoji_events_rounded,
             iconColor: const Color(0xFFFFB300),
             items: top5,
@@ -958,7 +959,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
         // Geliştirilmesi Gereken Ülkeler
         if (weak5.isNotEmpty) ...[
           _buildHighlightCountrySection(
-            title: Localization.t('profile.weak_countries'),
+            title: context.l10n.profileWeakCountries,
             icon: Icons.trending_down_rounded,
             iconColor: const Color(0xFFFF5252),
             items: weak5,
@@ -1002,7 +1003,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${Localization.t('profile.all_countries')} (${filteredList.length})',
+                      '${context.l10n.profileAllCountries} (${filteredList.length})',
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w900,
@@ -1015,7 +1016,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                     TextField(
                       controller: _searchController,
                       decoration: InputDecoration(
-                        hintText: Localization.t('profile.search_country'),
+                        hintText: context.l10n.profileSearchCountry,
                         hintStyle: TextStyle(
                           fontSize: 13.5,
                           color: isDark
@@ -1064,17 +1065,17 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                         children: [
                           _buildSortChip(
                             'score',
-                            Localization.t('leaderboard.score'),
+                            context.l10n.leaderboardScore,
                           ),
                           const SizedBox(width: 6),
                           _buildSortChip(
                             'correct',
-                            Localization.t('profile.total_correct'),
+                            context.l10n.profileTotalCorrect,
                           ),
                           const SizedBox(width: 6),
                           _buildSortChip(
                             'wrong',
-                            Localization.t('profile.total_wrong'),
+                            context.l10n.profileTotalWrong,
                           ),
                           const SizedBox(width: 6),
                           _buildSortChip('name', 'A-Z'),
@@ -1089,7 +1090,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                         padding: const EdgeInsets.symmetric(vertical: 24.0),
                         child: Center(
                           child: Text(
-                            Localization.t('profile.no_country_stats'),
+                            context.l10n.profileNoCountryStats,
                             style: TextStyle(
                               color: isDark
                                   ? Colors.grey.shade400
@@ -1230,7 +1231,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                             const SizedBox(height: 4),
                             Text(
                               isWeakSection
-                                  ? '${c.wrong} ${Localization.t('profile.total_wrong')}'
+                                  ? '${c.wrong} ${context.l10n.profileTotalWrong}'
                                   : '${c.score} P',
                               style: TextStyle(
                                 fontSize: 12,
@@ -1242,7 +1243,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              '%${c.accuracy.toStringAsFixed(0)} ${Localization.t('profile.accuracy')}',
+                              '%${c.accuracy.toStringAsFixed(0)} ${context.l10n.profileAccuracy}',
                               style: TextStyle(
                                 fontSize: 10.5,
                                 fontWeight: FontWeight.w600,

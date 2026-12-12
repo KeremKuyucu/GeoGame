@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:geogame/models/countries.dart';
-import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/widgets/flag_loader.dart';
 import 'package:geogame/widgets/game_widgets.dart';
 
@@ -68,7 +68,7 @@ class _FlagGameState extends State<FlagGame>
   @override
   Widget build(BuildContext context) {
     return GameScaffold(
-      title: Localization.t('game_flag.title'),
+      title: context.l10n.gameFlagTitle,
       backgroundColors: _controller.getBackgroundColors(),
       body: Center(
         child: SingleChildScrollView(

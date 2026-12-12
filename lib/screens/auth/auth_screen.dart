@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:geogame/services/auth_service.dart';
-import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/widgets/auth_widgets.dart';
 import 'package:geogame/screens/auth/auth_controller.dart';
 
@@ -49,7 +49,7 @@ class _AuthPageState extends State<AuthPage>
         _hasNavigated = true;
         _controller.showSnackBar(
           context,
-          Localization.t('auth.google_login_success'),
+          context.l10n.authGoogleLoginSuccess,
           Colors.greenAccent,
         );
         widget.onLoginSuccess?.call();
@@ -80,7 +80,7 @@ class _AuthPageState extends State<AuthPage>
       if (error != null) {
         // Kullanıcı tarayıcıyı kapattı ya da iptal etti
         setState(() => _isLoading = false);
-        if (error != Localization.t('auth.error_google_cancelled')) {
+        if (error != context.l10n.authErrorGoogleCancelled) {
           _controller.showSnackBar(context, error, Colors.redAccent);
         }
       }
@@ -124,7 +124,7 @@ class _AuthPageState extends State<AuthPage>
                     children: [
                       const AuthLogo(),
                       const SizedBox(height: 16),
-                      AuthTitle(subtitle: Localization.t('auth.login_subtitle')),
+                      AuthTitle(subtitle: context.l10n.authLoginSubtitle),
                       const SizedBox(height: 32),
                       AuthGlassCard(
                         children: [
@@ -145,7 +145,7 @@ class _AuthPageState extends State<AuthPage>
                               ),
                               const SizedBox(width: 10),
                               Text(
-                                Localization.t('auth.login'),
+                                context.l10n.authLogin,
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 22,
@@ -157,7 +157,7 @@ class _AuthPageState extends State<AuthPage>
                           ),
                           const SizedBox(height: 12),
                           Text(
-                            Localization.t('auth.login_prompt'),
+                            context.l10n.authLoginPrompt,
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.75),
@@ -169,20 +169,20 @@ class _AuthPageState extends State<AuthPage>
                           _AuthFeatureItem(
                             icon: Icons.emoji_events_rounded,
                             iconColor: const Color(0xFFFFB74D),
-                            title: Localization.t('auth.feature_leaderboard_title'),
-                            description: Localization.t('auth.feature_leaderboard_desc'),
+                            title: context.l10n.authFeatureLeaderboardTitle,
+                            description: context.l10n.authFeatureLeaderboardDesc,
                           ),
                           _AuthFeatureItem(
                             icon: Icons.cloud_done_rounded,
                             iconColor: const Color(0xFF4FC3F7),
-                            title: Localization.t('auth.feature_cloud_sync_title'),
-                            description: Localization.t('auth.feature_cloud_sync_desc'),
+                            title: context.l10n.authFeatureCloudSyncTitle,
+                            description: context.l10n.authFeatureCloudSyncDesc,
                           ),
                           _AuthFeatureItem(
                             icon: Icons.bolt_rounded,
                             iconColor: const Color(0xFF81C784),
-                            title: Localization.t('auth.feature_instant_title'),
-                            description: Localization.t('auth.feature_instant_desc'),
+                            title: context.l10n.authFeatureInstantTitle,
+                            description: context.l10n.authFeatureInstantDesc,
                           ),
                           const SizedBox(height: 24),
                           AuthGoogleButton(
@@ -211,7 +211,7 @@ class _AuthPageState extends State<AuthPage>
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              Localization.t('auth.continue_as_guest'),
+                              context.l10n.authContinueAsGuest,
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.75),
                                 fontSize: 14,

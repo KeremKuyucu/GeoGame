@@ -192,6 +192,14 @@ class FindMapGameController {
     }
   }
 
+  /// Verilen (enlem, boylam) koordinatını harita (mapSize) uzayındaki Offset'e çevirir.
+  Offset latLngToMapOffset(double lat, double lng) {
+    final vector.Vector3 pointVec = mapMatrix.perspectiveTransform(
+      vector.Vector3(lng, -lat, 0.0),
+    );
+    return Offset(pointVec.x, pointVec.y);
+  }
+
   /// Tıklanan konumu kontrol eder ve ülkeyi döner (Normal Path Hit Test)
   Country? handleTap(Offset localPosition) {
     try {

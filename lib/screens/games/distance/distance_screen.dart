@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:geogame/widgets/distance_widgets.dart';
 import 'package:geogame/widgets/game_widgets.dart';
-import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 
 import 'package:geogame/screens/games/distance/distance_controller.dart';
 
@@ -59,7 +59,7 @@ class _DistanceGameState extends State<DistanceGame> {
   @override
   Widget build(BuildContext context) {
     return GameScaffold(
-      title: Localization.t('game_distance.title'),
+      title: context.l10n.gameDistanceTitle,
       backgroundColors: _controller.getBackgroundColors(),
       body: Column(
         children: [

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:geogame/models/countries.dart';
-import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/widgets/game_widgets.dart';
 
 import 'package:geogame/screens/games/capital/capital_controller.dart';
@@ -67,7 +67,7 @@ class _CapitalGameState extends State<CapitalGame>
   @override
   Widget build(BuildContext context) {
     return GameScaffold(
-      title: Localization.t('game_capital.title'),
+      title: context.l10n.gameCapitalTitle,
       backgroundColors: _controller.getBackgroundColors(),
       body: Center(
         child: SingleChildScrollView(
@@ -113,7 +113,7 @@ class _CapitalGameState extends State<CapitalGame>
                       ),
                       const SizedBox(height: 20),
                       Text(
-                        Localization.t('game_capital.content'),
+                        context.l10n.gameCapitalContent,
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,

@@ -1,8 +1,10 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
+import 'package:vector_math/vector_math_64.dart' as vector;
 import 'package:geogame/screens/settings/settings_controller.dart';
 import 'package:geogame/models/countries.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/widgets/game_widgets.dart';
 
@@ -23,6 +25,14 @@ class _FindMapGameState extends State<FindMapGame>
 
   final Size mapSize = const Size(2000, 1000);
   double _currentScale = 1.0;
+  bool _hasInitializedViewport = false;
+  bool _isApplyingInitialTransform = false;
+  Size? _lastViewportSize;
+  double _lastFitScale = 1.0;
+
+  // Başlangıç odağı: UTC+1 / UTC+2 dilimi (Orta/Doğu Avrupa, Akdeniz, Afrika)
+  static const double _initialLat = 20.0;
+  static const double _initialLng = 22.5;
 
   late AnimationController _pulseController;
   late AnimationController _scoreController;
@@ -35,6 +45,7 @@ class _FindMapGameState extends State<FindMapGame>
     super.initState();
     _initializeGame();
     _transformController.addListener(() {
+      if (_isApplyingInitialTransform || !mounted) return;
       setState(() {
         _currentScale = _transformController.value.getMaxScaleOnAxis();
       });
@@ -63,6 +74,39 @@ class _FindMapGameState extends State<FindMapGame>
   Future<void> _initializeGame() async {
     await _controller.initializeGame();
     if (mounted) setState(() {});
+  }
+
+  Matrix4 _buildInitialViewMatrix(Size viewportSize, double fitScale) {
+    final double scale = max(fitScale, 1.0);
+    final Offset targetPoint =
+        _controller.latLngToMapOffset(_initialLat, _initialLng);
+
+    final double scaledWidth = mapSize.width * scale;
+    final double scaledHeight = mapSize.height * scale;
+
+    final double tx = scaledWidth > viewportSize.width
+        ? (viewportSize.width / 2 - targetPoint.dx * scale)
+            .clamp(viewportSize.width - scaledWidth, 0.0)
+        : (viewportSize.width - scaledWidth) / 2;
+
+    final double ty = scaledHeight > viewportSize.height
+        ? (viewportSize.height / 2 - targetPoint.dy * scale)
+            .clamp(viewportSize.height - scaledHeight, 0.0)
+        : (viewportSize.height - scaledHeight) / 2;
+
+    return Matrix4.identity()
+      ..translateByVector3(vector.Vector3(tx, ty, 0.0))
+      ..scaleByVector3(vector.Vector3(scale, scale, 1.0));
+  }
+
+  void _resetToInitialView() {
+    final viewportSize = _lastViewportSize;
+    if (viewportSize == null) {
+      _transformController.value = Matrix4.identity();
+      return;
+    }
+    _transformController.value =
+        _buildInitialViewMatrix(viewportSize, _lastFitScale);
   }
 
   void _onTapLocal(TapUpDetails details) {
@@ -119,14 +163,14 @@ class _FindMapGameState extends State<FindMapGame>
             Expanded(
               child: Text(
                 isCorrect
-                    ? Localization.t('game_findmap.correct_feedback', args: [
+                    ? context.l10n.gameFindmapCorrectFeedback(
                         clickedCountry
-                            .getLocalizedName(Localization.currentLanguage)
-                      ])
-                    : Localization.t('game_findmap.wrong_feedback', args: [
+                            .getLocalizedName(Localization.currentLanguage),
+                      )
+                    : context.l10n.gameFindmapWrongFeedback(
                         clickedCountry
-                            .getLocalizedName(Localization.currentLanguage)
-                      ]),
+                            .getLocalizedName(Localization.currentLanguage),
+                      ),
                 style:
                     const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
               ),
@@ -166,7 +210,7 @@ class _FindMapGameState extends State<FindMapGame>
               ),
               const SizedBox(height: 24),
               Text(
-                Localization.t('game_findmap.loading_world'),
+                context.l10n.gameFindmapLoadingWorld,
                 style: TextStyle(
                   fontSize: 18,
                   color: _controller.textColor,
@@ -182,7 +226,7 @@ class _FindMapGameState extends State<FindMapGame>
     _controller.prepareMapMatrix(mapSize);
 
     return GameScaffold(
-      title: Localization.t('game_findmap.title'),
+      title: context.l10n.gameFindmapTitle,
       backgroundColors: [
         _controller.backgroundColor,
         _controller.backgroundColor
@@ -195,6 +239,21 @@ class _FindMapGameState extends State<FindMapGame>
                 final double minScaleX = constraints.maxWidth / mapSize.width;
                 final double minScaleY = constraints.maxHeight / mapSize.height;
                 final double fitScale = min(minScaleX, minScaleY);
+
+                _lastViewportSize = constraints.biggest;
+                _lastFitScale = fitScale;
+
+                if (!_hasInitializedViewport &&
+                    constraints.maxWidth > 0 &&
+                    constraints.maxHeight > 0) {
+                  _hasInitializedViewport = true;
+                  final initialMatrix =
+                      _buildInitialViewMatrix(constraints.biggest, fitScale);
+                  _isApplyingInitialTransform = true;
+                  _transformController.value = initialMatrix;
+                  _currentScale = initialMatrix.getMaxScaleOnAxis();
+                  _isApplyingInitialTransform = false;
+                }
 
                 return InteractiveViewer(
                   transformationController: _transformController,
@@ -275,8 +334,9 @@ class _FindMapGameState extends State<FindMapGame>
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text(
-                                Localization.t('game_findmap.find_prompt',
-                                    args: ['']).replaceAll(':', ''),
+                                context.l10n
+                                    .gameFindmapFindPrompt('')
+                                    .replaceAll(':', ''),
                                 style: const TextStyle(
                                   fontSize: 14,
                                   color: Colors.white70,
@@ -370,17 +430,15 @@ class _FindMapGameState extends State<FindMapGame>
                     });
                   },
                   tooltip: _showHint
-                      ? Localization.t('game_findmap.hide_hint')
-                      : Localization.t('game_findmap.show_hint'),
+                      ? context.l10n.gameFindmapHideHint
+                      : context.l10n.gameFindmapShowHint,
                 ),
                 const SizedBox(height: 12),
                 _buildActionButton(
                   icon: Icons.center_focus_strong,
                   color: const Color(0xFF00ACC1),
-                  onPressed: () {
-                    _transformController.value = Matrix4.identity();
-                  },
-                  tooltip: Localization.t('game_findmap.reset_view'),
+                  onPressed: _resetToInitialView,
+                  tooltip: context.l10n.gameFindmapResetView,
                 ),
               ],
             ),
@@ -434,7 +492,7 @@ class _FindMapGameState extends State<FindMapGame>
                     const SizedBox(width: 8),
                     Flexible(
                       child: Text(
-                        Localization.t('game_findmap.web_performance_warning'),
+                        context.l10n.gameFindmapWebPerformanceWarning,
                         style: const TextStyle(
                           color: Colors.black87,
                           fontWeight: FontWeight.w600,

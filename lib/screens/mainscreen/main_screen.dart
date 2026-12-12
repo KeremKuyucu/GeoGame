@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'package:geogame/widgets/mainscreen_widgets.dart';
-import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/services/auth_service.dart';
 
 import 'package:geogame/screens/mainscreen/main_screen_controller.dart';
@@ -63,7 +62,7 @@ class _MainScreenState extends State<MainScreen> {
             ),
             const SizedBox(width: 10),
             Text(
-              Localization.t('GeoGame').toUpperCase(),
+              'GEOGAME',
               style: TextStyle(
                 fontWeight: FontWeight.w900,
                 letterSpacing: 2,
