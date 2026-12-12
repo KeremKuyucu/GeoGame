@@ -9,6 +9,7 @@ import 'package:geogame/services/game_log_service.dart';
 import 'package:geogame/services/ad_service.dart';
 import 'package:geogame/services/bonus_service.dart';
 import 'package:geogame/services/game_service.dart';
+import 'package:geogame/services/review_service.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
 import 'package:geogame/widgets/flag_loader.dart';
 import 'package:geogame/widgets/ad_banner_widget.dart';
@@ -544,13 +545,33 @@ class GameScaffold extends StatelessWidget {
 
   /// Oyunlardan çıkış mantığı (Hem AppBar Geri/Home tuşları hem de cihazın Geri tuşu için ortak)
   static void handleGameExit(BuildContext context) {
-    AdService.showInterstitialAd();
+    final int sessionCorrect = GameLogService.correctCount;
+    final int sessionScore = GameLogService.totalScore;
     GameLogService.syncPendingLogs();
     Navigator.pushNamedAndRemoveUntil(
       context,
       '/home',
       (route) => false,
     );
+    _handlePostGameExit(
+      sessionCorrect: sessionCorrect,
+      sessionScore: sessionScore,
+    );
+  }
+
+  /// Çıkış sonrası: kullanıcı değerlendirme istemine uygunsa reklam yerine
+  /// native In-App Review penceresini tetikler; değilse normal geçiş reklamı gösterir.
+  static Future<void> _handlePostGameExit({
+    required int sessionCorrect,
+    required int sessionScore,
+  }) async {
+    final bool reviewRequested = await ReviewService.requestReviewIfEligible(
+      sessionCorrect: sessionCorrect,
+      sessionScore: sessionScore,
+    );
+    if (!reviewRequested) {
+      await AdService.showInterstitialAd();
+    }
   }
 
   @override
