@@ -1,4 +1,5 @@
 import java.util.Properties
+import org.gradle.api.GradleException
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -29,27 +30,30 @@ android {
 
     // Keystore configuration:
     // In CI/CD (GitHub Actions), android/key.properties is created from GitHub Secrets.
-    // In local development, if key.properties does not exist, builds fall back to debug signing.
+    // In local development, if key.properties does not exist or is invalid, builds produce an unsigned release.
     val keystorePropertiesFile = rootProject.file("key.properties")
     val keystoreProperties = Properties()
-    val hasValidKeystore = if (keystorePropertiesFile.exists()) {
+    val resolvedStoreFile = if (keystorePropertiesFile.exists()) {
         keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
-        !keystoreProperties.getProperty("storeFile").isNullOrEmpty()
+        val configuredStore = keystoreProperties.getProperty("storeFile")
+        if (!configuredStore.isNullOrEmpty()) {
+            listOf(
+                file(configuredStore),
+                keystorePropertiesFile.parentFile.resolve(configuredStore),
+                rootProject.file(configuredStore),
+            ).firstOrNull { it.exists() }
+        } else {
+            null
+        }
     } else {
-        false
+        null
     }
+    val hasValidKeystore = resolvedStoreFile != null && resolvedStoreFile.exists() && resolvedStoreFile.length() > 0
 
     signingConfigs {
         if (hasValidKeystore) {
             create("release") {
-                val configuredStore = keystoreProperties.getProperty("storeFile")
-                val storeF = file(configuredStore)
-                val storeInKeystoreDir = keystorePropertiesFile.parentFile.resolve(configuredStore)
-                storeFile = when {
-                    storeF.exists() -> storeF
-                    storeInKeystoreDir.exists() -> storeInKeystoreDir
-                    else -> rootProject.file(configuredStore)
-                }
+                storeFile = resolvedStoreFile
                 storePassword = keystoreProperties.getProperty("storePassword")
                 keyAlias = keystoreProperties.getProperty("keyAlias")
                 keyPassword = keystoreProperties.getProperty("keyPassword")
@@ -66,9 +70,11 @@ android {
             if (hasValidKeystore) {
                 signingConfig = signingConfigs.getByName("release")
             } else {
-                // Fallback to debug signing when no keystore is configured
-                signingConfig = signingConfigs.getByName("debug")
-                println("WARNING: No valid keystore found. Using debug signing for release build.")
+                if (System.getenv("CI") == "true") {
+                    throw GradleException("Release keystore is missing or invalid in CI environment. Check key.properties and GitHub Secrets.")
+                }
+                signingConfig = null
+                println("WARNING: No valid keystore found. Building unsigned release.")
             }
             isMinifyEnabled = true
             isShrinkResources = true
