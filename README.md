@@ -35,7 +35,7 @@
 
 | Mode | Description |
 | :--- | :--- |
-| 🛡️ **Coat of Arms (Arma Avı)** | Identify countries by their official royal coats of arms, national emblems, and historic heraldry. *(New in v1.6.10)* |
+| 🛡️ **Coat of Arms (Arma Avı)** | Identify countries by their official royal coats of arms, national emblems, and historic heraldry. |
 | 🚩 **Flag Quiz (Bayrak Avı)** | Recognize national flags from hundreds of countries and overseas territories. |
 | 🏛️ **Capital Quiz (Başkent Avı)** | Guess the capital city of each target country with multiple-choice or keyboard search. |
 | 🧭 **Distance Game (Mesafe Avı)** | Wordle-inspired guessing game: receive kilometer distance and compass directions after each attempt. |
@@ -87,15 +87,28 @@ To build and run the project locally:
    flutter run -d chrome
    ```
 
-4. **Useful Scripts (`scripts/`):**
+4. **Useful Scripts & Docs:**
    * `scripts/take_screenshots.ps1`: Interactive ADB tool to take full-screen device screenshots into `store/screenshots/`.
-   * `scripts/upload_play_store.py`: Resumable AAB upload tool for Google Play Console.
+   * `.github/scripts/upload_play_store.py`: Resumable AAB upload tool for Google Play Console.
+   * [docs/SUPABASE.md](docs/SUPABASE.md): Supabase database schema, triggers, views, and RLS setup for self-hosting.
 
 ---
 
-## 📜 License
+## ⚖️ Legal & Privacy
+
+GeoGame uses the shared [Kerem Kuyucu Auth](https://keremkuyucu.com.tr/auth) service. All policies are maintained centrally:
+
+* 🔒 [**Privacy Policy**](https://keremkuyucu.com.tr/auth/eng/privacy)
+* 📄 [**Terms of Service**](https://keremkuyucu.com.tr/auth/eng/tos)
+* 🗑️ [**Delete Account**](https://keremkuyucu.com.tr/auth/eng/delete-account)
+
+---
+
+## 📜 License & Attributions
 
 This project is licensed under the **GNU General Public License v3.0**. See the [LICENSE](LICENSE) file for details.
+
+Third-party country data, GeoJSON borders, flags, and coat of arms sources are credited in [docs/ATTRIBUTIONS.md](docs/ATTRIBUTIONS.md).
 
 ---
 

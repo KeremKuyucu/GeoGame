@@ -181,9 +181,15 @@ play-service-account.json
 *service-account*.json
 *service_account*.json
 
-# Vercel token file (local auth helper)
+# Vercel local config & token files (keep web/.vercel/project.json for CI deploy)
+.vercel
+!web/.vercel/
+!web/.vercel/project.json
 geogame.vercel
 *.vercel.token
+
+# Python cache
+__pycache__/
 
 # PFX password file
 pfx.properties
