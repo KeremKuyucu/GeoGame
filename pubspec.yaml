@@ -30,10 +30,10 @@ flutter_launcher_icons:
   android: true
   web:
     generate: true
-    image_path: "assets/images/logo.png"
-  image_path: "assets/images/logo.png"
-  adaptive_icon_background: "assets/images/logo_background.png"
-  adaptive_icon_foreground: "assets/images/logo_foreground.png"
+    image_path: "store/icons/logo.png"
+  image_path: "store/icons/logo.png"
+  adaptive_icon_background: "store/icons/logo_background.png"
+  adaptive_icon_foreground: "store/icons/logo_foreground.png"
 
 flutter:
   uses-material-design: true

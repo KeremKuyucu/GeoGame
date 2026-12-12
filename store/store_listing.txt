@@ -1,435 +1,410 @@
 ﻿Language: English (United States)
 App Name: GeoGame: World Geography Quiz
-Short Description: Conquer the globe! Master flags, capitals, borders & maps in 7 fun game modes.
+Short Description: Master flags, capitals, coats of arms, borders & world maps in 7 game modes!
 Full Description:
-Ready to explore the planet and prove your geography skills?
+Ready to explore the world and put your geography knowledge to the test?
 
-GeoGame is a vibrant, next-generation geography game that goes far beyond repetitive flashcards—blending visual trivia, map exploration, and strategic puzzles into one addictive experience!
+GeoGame combines visual trivia, interactive vector maps, and route strategy into 7 distinct geography game modes covering 250 countries and territories. Whether you are sharpening your world knowledge, preparing for quizzes, or competing for the top spot on the global leaderboard, every round feels fresh and rewarding.
 
-Whether you want to master every world flag, memorize tricky capitals, decode royal coats of arms, or navigate across interactive continents, GeoGame makes learning effortless and exciting.
+🎮 7 UNIQUE GEOGRAPHY GAME MODES
 
-Ideal for students, trivia champions, travelers, and curious minds of all ages!
+🚩 1. FLAG HUNT
+Identify countries from their national flags across 250 nations and territories. Can you tell look-alike flags apart—like Romania vs. Chad or Monaco vs. Indonesia?
 
-🎮 7 UNIQUE & ADDICTIVE GAME MODES
+🏛️ 2. CAPITAL HUNT
+See a capital city and name the country it belongs to. Master world capitals through fast, engaging rounds—and finally settle questions like Canberra vs. Sydney!
 
-🛡️ 1. COAT OF ARMS QUIZ [NEW!]
-Trace history and royal heritage! Examine official national emblems and heraldic crests to identify the country. Golden eagles, crowns, and lions are your ultimate clues!
+🛡️ 3. COAT OF ARMS HUNT
+Explore national heraldry and official state emblems from over 220 countries. Eagles, crowns, shields, and historic crests give you the clues you need to spot the right nation.
 
-🚩 2. FLAG QUIZ
-Hundreds of flags from every corner of the earth! Can you tell apart famous twin flags like Romania vs. Chad, or Monaco vs. Indonesia?
-
-🏛️ 3. CAPITAL CITIES QUIZ
-Wait, isn't Sydney the capital of Australia? Learn and memorize every world capital effortlessly through fun, fast-paced rounds.
-
-🧭 4. DISTANCE GAME (Wordle-Style Geography)
-Guess the mystery country! With each guess, receive instant distance feedback (in km) and a compass direction pointing toward the target. Zero in on your destination step by step!
+🧭 4. DISTANCE HUNT (Wordle-Style Geography)
+Guess the mystery country! After every attempt, you get the distance in kilometers and an 8-direction compass bearing pointing toward the target. Narrow it down step by step until you find it.
 
 🗺️ 5. BORDERLINE (Silhouette Quiz)
-Can you recognize a nation purely by its borders? Italy's boot shape is easy, but how well do you know the rest of the world?
+Recognize a country purely from its geographical outline. Italy's boot is easy—how well do you know island chains, landlocked borders, and silhouettes around the globe?
 
-🛤️ 6. BORDER PATH (Navigation Puzzle)
-Where geography meets strategy! Travel from your starting country to the destination by hopping only between land borders in the fewest moves possible.
+🛤️ 6. BORDER PATH (Route Strategy Puzzle)
+Travel from a starting country to a target destination by stepping only across shared land borders. Watch your route build live on the map, undo wrong turns, and try to match the shortest optimal path!
 
-🔍 7. FIND ON MAP (Interactive Map Game)
-Spot and tap requested nations directly on an interactive world map! Dive deep into oceans, continents, and remote islands.
+🔍 7. FIND ON MAP (Interactive World Map)
+Pan and pinch-to-zoom across an interactive vector world map to tap the requested country directly. Includes dedicated clickable markers for small nations and islands, plus an optional visual hint whenever you get stuck.
 
-✨ POWERFUL GAME FEATURES
+✨ BUILT FOR DEEP LEARNING & REAL COMPETITION
 
-🎯 Dual Play Modes:
-• Multiple Choice: Fast 4-button classic quiz.
-• Type & Search: Type country names directly to challenge your reflexes and memory!
+🎯 Two Ways to Play:
+• Multiple Choice Mode: Fast-paced 4-option rounds with smart same-continent choices.
+• Typing Mode: Search and type country names directly with autocomplete—plus a Pass option when you want to move on.
 
-🌐 Custom Continent Filters:
-Focus on the entire globe or select specific continents (Europe, Asia, Africa, Americas, Oceania). Practice where you want, when you want.
+🌐 Custom Continent & Territory Filters:
+Play the whole globe or tailor your pool across all 7 continents (Europe, Asia, Africa, North America, South America, Oceania, Antarctica), and choose whether to include non-UN territories alongside UN member states.
+
+📊 Detailed Profile & Country Mastery Analytics:
+Go beyond a simple score! Track overall accuracy, per-mode performance across all 7 games, total discovered countries, Top Mastered Countries, and a "Needs Practice" breakdown—complete with searchable, sortable stats for every country you encounter.
 
 🏆 Global Live Leaderboard:
-Earn points across all 7 modes, compete against world geography masters, and climb to the top of the podium!
+Earn points across all 7 modes, climb onto the Top-3 Champions Podium, and tap other players to inspect their game-mode stats.
 
-🌙 Dark & Light Themes:
-Eye-friendly dark mode for evening sessions and crisp light theme for daytime play.
+🧳 Play Instantly or Sync to the Cloud:
+Jump straight into the game as a Traveler with no sign-up required. Sign in with Google anytime in one tap to transfer your locally earned points, sync progress to the cloud, and join the global leaderboard.
 
-📴 100% Offline Play:
-No internet? No problem! Play anywhere on the go. Offline scores are stored locally and automatically sync to the global leaderboard when you reconnect.
+📴 Offline Play & Automatic Sync:
+Play core modes—including flags, capitals, distance, silhouettes, border paths, and the interactive world map—even without an internet connection. Your scores are safely saved on your device and sync automatically once you reconnect.
 
-🌍 7 Supported Languages:
-Full native support in English, Turkish, German, French, Spanish, Portuguese, and Russian.
+🎨 Clean Design & 7 Native Languages:
+Switch between System, Dark, and Light themes with subtle tactile haptic feedback. Fully localized in English, Turkish, German, French, Spanish, Portuguese, and Russian.
 
-Pack your bags and test your worldly wisdom. Download GeoGame for free and start your global adventure today! 🚀
+Download GeoGame today and see how well you truly know the world! 🌍
 
 --------------------------------------------------------------------------------
 
 Language: Turkish
 App Name: GeoGame: Coğrafya ve Bayrak
-Short Description: 7 eğlenceli oyunla bayrakları, başkentleri, sınırları ve dünyayı fethedin!
+Short Description: 7 farklı oyun modunda bayrakları, başkentleri, sınırları ve haritayı fethet!
 Full Description:
-Dünya turuna çıkmaya ve coğrafya bilginizi test etmeye hazır mısınız?
+Dünyayı keşfetmeye ve coğrafya bilgini sınamaya hazır mısın?
 
-GeoGame, sıradan sıkıcı testleri unutturan; görsel zekâyı, harita keşfini ve bulmaca stratejisini bir araya getiren heyecan verici yeni nesil bir coğrafya oyunudur!
+GeoGame; görsel bilgi yarışmalarını, interaktif vektör haritaları ve strateji bulmacalarını 250 ülke ve bölgeyi kapsayan 7 benzersiz coğrafya oyununda bir araya getirir. Genel kültürünü geliştir, dünya haritasında ustalaş ve küresel liderlik tablosunda zirveye tırman!
 
-İster dünya bayraklarını ezberleyin, ister şaşırtıcı başkentleri öğrenin, ister tarihi armaların sırrını çözün ya da interaktif haritada sınırları fethedin!
+🎮 7 FARKLI COĞRAFYA OYUN MODU
 
-Öğrenciler, sınavlara hazırlananlar, gezginler ve genel kültürünü zirveye taşımak isteyen herkes için tasarlandı.
+🚩 1. BAYRAK AVI
+250 ülke ve bölgenin bayraklarıyla hafızanı test et! Romanya ile Çad'ı ya da Monako ile Endonezya'yı ilk bakışta ayırt edebilecek misin?
 
-🎮 7 FARKLI VE HEYECAN DOLU OYUN MODU
+🏛️ 2. BAŞKENT AVI
+Ekranda beliren başkentin hangi ülkeye ait olduğunu bul! Hızlı ve akıcı turlarla tüm dünya başkentlerini kalıcı olarak öğren.
 
-🛡️ 1. ARMA AVI (Coat of Arms) [YENİ!]
-Tarihin ve hanedanların izini sürün! Ülkelerin resmi devlet armalarını inceleyin, taçlar, kartallar ve aslanlar yardımıyla doğru ülkeyi bulun!
-
-🚩 2. BAYRAK AVI (Flag Quiz)
-Dünyanın dört bir yanından yüzlerce ülke bayrağı! Birbirine ikiz kadar benzeyen bayrakları ayırt edebilecek misiniz? (Monako mu, Endonezya mı? Romanya mı, Çad mı?)
-
-🏛️ 3. BAŞKENT AVI (Capitals Quiz)
-"Avustralya'nın başkenti Sidney değil miydi?" Tüm dünya başkentlerini eğlenerek, kalıcı bir şekilde hafızanıza kazıyın.
+🛡️ 3. ARMA AVI
+220'den fazla ülkenin resmi devlet armalarını ve tarihsel sembollerini incele. Taçlar, kartallar, aslanlar ve kalkanlar sana doğru ülkenin ipucunu verecek!
 
 🧭 4. MESAFE AVI (Wordle Tarzı Coğrafya)
-Gizli ülkeyi tahmin edin! Her tahmininizde hedefe olan mesafe (km) ve pusula yönü size yol göstersin. Adım adım doğru koordinata yaklaşın!
+Gizli ülkeyi tahmin et! Her tahmininden sonra hedef ülkeye olan mesafe (km) ve 8 yönlü pusula bilgisiyle adım adım doğru koordinata yaklaş.
 
-🗺️ 5. SINIR HATTI (Borderline)
-Bir ülkeyi yalnızca sınır çizgilerinden ve silüetinden tanıyabilir misiniz? Çizme şeklindeki İtalya kolay, peki ya diğerleri?
+🗺️ 5. SINIR HATTI (Silüet Oyunu)
+Bir ülkeyi yalnızca sınır çizgilerinden ve harita şeklinden tanıyabilir misin? Çizme şeklindeki İtalya kolay—peki ya dünyanın geri kalanı?
 
-🛤️ 6. SINIR YOLU (Border Path Puzzle)
-Coğrafya ve strateji bir arada! Başlangıç ülkesinden hedefe yalnızca kara sınırlarını takip ederek en az hamleyle ulaşmaya çalışın.
+🛤️ 6. SINIR YOLU (Rota Bulmacası)
+Coğrafya ve strateji bir arada! Başlangıç ülkesinden hedef ülkeye yalnızca kara sınırı olan komşu ülkelerden geçerek ulaş. Rotanı haritada canlı takip et, yanlış hamleni geri al ve en kısa optimal yolu yakala!
 
-🔍 7. HARİTADA BUL (Interactive Map)
-İnteraktif dünya haritası üzerinde sorulan ülkeyi doğrudan haritaya dokunarak bulun! Kıtaların, adaların ve denizlerin derinliklerine dalın.
+🔍 7. HARİTADA BUL (İnteraktif Dünya Haritası)
+Yakınlaştırılabilir interaktif vektör dünya haritasında sorulan ülkeyi doğrudan dokunarak bul! Küçük ülkeler ve adalar için özel tıklanabilir işaretçiler ile zorlandığında açabileceğin görsel ipucu desteği seni bekliyor.
 
-✨ ÖNE ÇIKAN GELİŞMİŞ ÖZELLİKLER
+✨ ÖNE ÇIKAN ÖZELLİKLER
 
 🎯 Çift Yanıtlama Modu:
-• Şıklı Mod: Hızlı tempolu 4 seçenekli klasik yarışma.
-• Yazma Modu: Ülke ismini kendiniz yazarak hafızanızı ve bilginizi maksimuma çıkarın.
+• Çoktan Seçmeli Mod: Aynı kıtadan akıllı çeldiricilerle hızlı 4 şıklı yarışma.
+• Yazma Modu: Otomatik tamamlamalı arama kutusuyla ülke adını kendin yaz, takıldığında Pas seçeneğini kullan.
 
-🌐 Kıtalar ve Özel Soru Havuzu:
-Tüm dünyayla mı yarışmak istiyorsunuz yoksa sadece Avrupa, Asya, Afrika, Amerika veya Okyanusya mı? İstediğiniz kıtaları seçin, soru havuzunu yönetin.
+🌐 Özelleştirilebilir Kıta ve Bölge Filtreleri:
+Tüm dünyayla oyna ya da 7 kıta (Avrupa, Asya, Afrika, Kuzey Amerika, Güney Amerika, Okyanusya, Antarktika) arasından istediğini seç. Dilersen BM üyesi olmayan ülkeleri ve bölgeleri de soru havuzuna ekle.
+
+📊 Detaylı Profil ve Ülke Analizi:
+Sadece puanını değil gelişimini de takip et! 7 oyun modunun her biri için başarı oranlarını, keşfettiğin ülke sayısını, En Başarılı Ülkelerini ve "Geliştirilmesi Gerekenler" listeni gör; karşılaştığın her ülkeyi arayıp sırala.
 
 🏆 Canlı Küresel Sıralama (Leaderboard):
-Her oyun modunda kazandığınız puanlarla dünya çapındaki coğrafya ustalarıyla yarışın, podyuma adınızı yazdırın!
+Tüm modlarda puan topla, İlk 3 Şampiyonluk Podyumuna çık ve sıralamadaki diğer oyuncuların oyun modu istatistiklerini incele.
 
-👶 Güvenli Çocuk Modu:
-PIN korumalı Çocuk Modu ile dış bağlantılar ve rekabet kısıtlanır; çocuklar için güvenli ve keyifli bir öğrenme alanına dönüşür.
+🧳 Gezgin Modu ve Tek Tıkla Google Girişi:
+Hesap açmadan Gezgin olarak hemen oynamaya başla. Dilediğin zaman Google hesabınla tek dokunuşla giriş yap; cihazında biriken puanların buluta aktarılsın ve liderlik tablosunda yerini al.
 
-🌙 Karanlık ve Aydınlık Tema:
-Gözü yormayan modern karanlık mod ve ferah açık tema seçenekleri.
+📴 Çevrimdışı Oynanış ve Otomatik Senkronizasyon:
+Bayrak, başkent, mesafe, sınır hattı, sınır yolu ve dünya haritası modlarını internet bağlantın olmadan da oyna. Skorların cihazında güvenle saklanır, internete bağlandığında otomatik olarak hesabına eşitlenir.
 
-📴 %100 Çevrimdışı (Offline) Desteği:
-İnternetiniz yokken de dilediğiniz yerde oynayın! Skorlarınız cihazınızda güvenle saklanır, internete bağlandığınız an buluta eşitlenir.
+🎨 Modern Tema Seçenekleri ve 7 Dil Desteği:
+Sistem, Karanlık ve Aydınlık tema seçenekleri ile dokunsal titreşim geri bildirimi. Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, Portekizce ve Rusça dillerinde eksiksiz deneyim.
 
-🌍 7 Dil Desteği:
-Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, Portekizce ve Rusça dillerinde eksiksiz deneyim.
-
-Dünya atlasını parmaklarınızın ucuna getirin. GeoGame'i hemen ücretsiz indirin ve dünya maceranıza başlayın! 🚀
+GeoGame'i hemen indir ve dünyayı ne kadar iyi tanıdığını göster! 🌍
 
 --------------------------------------------------------------------------------
 
 Language: German
 App Name: GeoGame: Geografie & Flaggen
-Short Description: Entdecke die Welt! Flaggen, Hauptstädte & Grenzen in 7 spannenden Spielmodi!
+Short Description: Flaggen, Hauptstädte, Wappen, Grenzen & Weltkarte in 7 Spielmodi meistern!
 Full Description:
-Bereit, die Welt zu entdecken und dein Geografiewissen zu testen?
+Bereit, die Welt zu erkunden und dein Geografiewissen auf die Probe zu stellen?
 
-GeoGame ist ein modernes Geografie-Quiz, das weit über langweiliges Auswendiglernen hinausgeht. Es kombiniert visuelles Wissen, Kartenerkundung und spannende Rätselstrategie in einem fesselnden Spiel!
+GeoGame vereint visuelles Quizzen, interaktive Vektorkarten und strategische Routenrätsel in 7 abwechslungsreichen Spielmodi mit 250 Ländern und Gebieten. Ob du dein Weltwissen vertiefen, für Quizrunden trainieren oder in der globalen Bestenliste aufsteigen möchtest – jede Runde bleibt spannend.
 
-Egal, ob du alle Weltflaggen meistern, knifflige Hauptstädte lernen, historische Wappen entschlüsseln oder interaktive Weltkarten erobern möchtest – GeoGame bietet alles!
+🎮 7 EINZIGARTIGE GEOGRAFIE-SPIELMODI
 
-Perfekt für Schüler, Quiz-Fans, Weltenbummler und alle, die ihren Horizont erweitern möchten.
+🚩 1. FLAGGEN-JAGD
+Erkenne Länder aus aller Welt anhand ihrer Nationalflaggen. Kannst du verwechselbare Flaggen wie Rumänien vs. Tschad oder Monaco vs. Indonesien auseinanderhalten?
 
-🎮 7 EINZIGARTIGE SPIELMODI
+🏛️ 2. HAUPTSTADT-JAGD
+Eine Hauptstadt wird angezeigt – finde das passende Land dazu! Lerne Hauptstädte weltweit in flotten Runden und verwechsle nie wieder Sydney mit Canberra.
 
-🛡️ 1. WAPPEN-QUIZ [NEU!]
-Entdecke königliche Geschichte! Untersuche offizielle Staatswappen und heraldische Symbole. Goldene Adler, Kronen und Löwen sind deine besten Hinweise!
+🛡️ 3. WAPPEN-JAGD
+Entdecke offizielle Staatswappen und historische Embleme aus über 220 Ländern. Adler, Kronen, Löwen und Schilde liefern dir die entscheidenden Hinweise.
 
-🚩 2. FLAGGEN-QUIZ
-Hunderte Nationalflaggen aus aller Welt! Kannst du knifflige Zwillingsflaggen wie Rumänien vs. Tschad oder Monaco vs. Indonesien unterscheiden?
+🧭 4. DISTANZ-JAGD (Geografie im Wordle-Stil)
+Errate das geheime Land! Nach jedem Tipp erfährst du die Entfernung in Kilometern und eine 8-Richtungen-Kompassanzeige zum Ziel. Taste dich Schritt für Schritt heran!
 
-🏛️ 3. HAUPTSTÄDTE-QUIZ
-War die Hauptstadt von Australien nicht Sydney? Lerne mühelos alle Hauptstädte der Welt durch unterhaltsame Runden.
+🗺️ 5. GRENZLINIE (Umriss-Quiz)
+Erkennst du ein Land allein an seiner geografischen Silhouette? Italiens Stiefel ist leicht – aber wie sieht es mit Inselstaaten und dem Rest der Welt aus?
 
-🧭 4. DISTANZ-SPIEL (Wordle-Stil)
-Errate das geheime Land! Bei jedem Versuch erhältst du die Entfernung (in km) und eine Kompassrichtung. Nähere dich Schritt für Schritt dem Ziel!
+🛤️ 6. GRENZPFAD (Routen-Strategie)
+Reise vom Start- zum Zielland, indem du ausschließlich über gemeinsame Landgrenzen ziehst. Verfolge deine Route live auf der Karte, mache Züge rückgängig und triff den kürzesten optimalen Weg!
 
-🗺️ 5. GRENZLINIEN (Silhouette Quiz)
-Erkennst du ein Land nur an seinen Umrissen? Der Stiefel von Italien ist einfach, aber wie steht es um den Rest der Welt?
+🔍 7. AUF DER KARTE FINDEN (Interaktive Weltkarte)
+Verschiebe und zoome die interaktive Vektor-Weltkarte und tippe direkt auf das gesuchte Land. Mit eigenen Markierungen für kleine Länder und Inseln sowie einer optionalen Hinweis-Funktion.
 
-🛤️ 6. GRENZPFAD (Routen-Puzzle)
-Wo Geografie auf Strategie trifft! Reise vom Startland zum Zielland, indem du nur benachbarte Grenzländern mit möglichst wenigen Zügen anklickst.
-
-🔍 7. AUF DER KARTE FINDEN (Interaktive Karte)
-Tippe gesuchte Länder direkt auf einer dynamischen 3D-Weltkarte an! Erkunde Kontinente, Inseln und Meere.
-
-✨ BESONDERE FEATURES
+✨ STARKE FEATURES FÜR LERNEN & WETTBEWERB
 
 🎯 Zwei Eingabemodi:
-• Multiple Choice: Schneller 4-Tasten-Quizmodus.
-• Tippen & Suchen: Tippe den Ländernamen direkt ein, um Gedächtnis und Reflexe zu fordern!
+• Multiple-Choice-Modus: Schnelle 4-Antworten-Runden mit intelligent gewählten Nachbar- oder Kontinent-Optionen.
+• Tastatur-Modus: Tippe Ländernamen direkt mit Autovervollständigung ein – inklusive Überspringen-Option.
 
-🌐 Kontinent-Filter:
-Wähle gezielt Kontinente aus (Europa, Asien, Afrika, Amerika, Ozeanien) oder spiele mit der ganzen Welt.
+🌐 Individuelle Kontinent- & Gebietsfilter:
+Spiele weltweit oder filtere gezielt nach allen 7 Kontinenten (Europa, Asien, Afrika, Nordamerika, Südamerika, Ozeanien, Antarktis) und entscheide selbst, ob Länder ohne UN-Mitgliedschaft einbezogen werden.
+
+📊 Detailliertes Profil & Länderstatistik:
+Behalte mehr als nur deinen Punktestand im Blick: Trefferquote, Statistiken für alle 7 Spielmodi, entdeckte Länder, deine stärksten Länder sowie „Übungsbedarf“ – inklusive durchsuchbarer und sortierbarer Einzelauswertung pro Land.
 
 🏆 Globale Live-Bestenliste:
-Sammle Punkte in allen 7 Modi, messe dich mit Spielern weltweit und erklimme das Siegerpodest!
+Sammle Punkte in allen 7 Modi, sichere dir einen Platz auf dem Top-3-Podium und tippe auf andere Spieler, um ihre Spielmodus-Statistiken anzusehen.
 
-👶 Sicherer Kindermodus:
-PIN-geschützter Modus ohne externe Links oder Online-Wettbewerb für stressfreies Lernen.
+🧳 Sofort als Reisender spielen & Cloud-Sync:
+Starte direkt ohne Konto als Reisender. Melde dich jederzeit mit einem Tipp über Google an, um lokal gesammelte Punkte in die Cloud zu übertragen und in der Bestenliste anzutreten.
 
-🌙 Dunkel- & Hell-Modus:
-Angenehmes Design für Tag und Nacht.
+📴 Offline spielen & automatisch synchronisieren:
+Spiele Kernmodi wie Flaggen, Hauptstädte, Distanz, Umrisse, Grenzpfad und Weltkarte auch ohne Internet. Deine Punkte werden sicher auf dem Gerät gespeichert und bei Verbindung automatisch synchronisiert.
 
-📴 100% Offline spielbar:
-Kein Internet nötig! Spiele überall, deine Punkte werden bei der nächsten Verbindung automatisch synchronisiert.
+🎨 Modernes Design & 7 Sprachen:
+System-, Dunkel- und Hell-Design plus dezentes haptisches Feedback. Vollständig lokalisiert auf Deutsch, Englisch, Türkisch, Französisch, Spanisch, Portugiesisch und Russisch.
 
-🌍 7 Sprachen:
-Vollständig lokalisiert auf Deutsch, Englisch, Türkisch, Französisch, Spanisch, Portugiesisch und Russisch.
-
-Lade GeoGame jetzt kostenlos herunter und starte dein weltweites Abenteuer! 🚀
+Lade GeoGame jetzt herunter und finde heraus, wie gut du die Welt wirklich kennst! 🌍
 
 --------------------------------------------------------------------------------
 
 Language: French
 App Name: GeoGame: Quiz de Géographie
-Short Description: Drapeaux, capitales, frontières et cartes : 7 jeux de géographie captivants !
+Short Description: Drapeaux, capitales, armoiries, frontières et cartes : 7 modes de jeu !
 Full Description:
-Prêt à explorer le monde et à tester vos connaissances en géographie ?
+Prêt à explorer la planète et à tester vos connaissances en géographie ?
 
-GeoGame est un jeu de quiz géographique nouvelle génération qui va bien au-delà des questionnaires classiques : il combine mémoire visuelle, exploration cartographique et stratégie de puzzle dans une expérience passionnante !
+GeoGame associe quiz visuels, cartes vectorielles interactives et stratégie d'itinéraire dans 7 modes de jeu distincts couvrant 250 pays et territoires. Perfectionnez votre culture générale, explorez le monde et grimpez dans le classement mondial !
 
-Que vous souhaitiez maîtriser tous les drapeaux du monde, retenir les capitales pièges, décoder des armoiries royales ou conquérir les continents sur une carte interactive, GeoGame a tout pour plaire !
+🎮 7 MODES DE JEU GÉOGRAPHIQUES UNIQUES
 
-Idéal pour les étudiants, les passionnés de quiz, les voyageurs et les esprits curieux de tous âges.
+🚩 1. CHASSE AUX DRAPEAUX
+Identifiez les pays du monde entier à partir de leurs drapeaux nationaux. Saurez-vous différencier les drapeaux presque identiques comme la Roumanie et le Tchad, ou Monaco et l'Indonésie ?
 
-🎮 7 MODES DE JEU UNIQUES
+🏛️ 2. CHASSE AUX CAPITALES
+Une capitale s'affiche : trouvez le pays correspondant ! Mémorisez les capitales du monde entier au fil de manches rapides et dynamiques.
 
-🛡️ 1. QUIZ ARMOIRIES [NOUVEAU !]
-Plongez dans l'histoire ! Analysez les armoiries et emblèmes officiels des pays pour les identifier. Aigles dorés, couronnes et lions sont vos meilleurs indices !
+🛡️ 3. CHASSE AUX ARMOIRIES
+Déchiffrez les armoiries officielles et emblèmes nationaux de plus de 220 pays. Aigles, couronnes, lions et blasons historiques vous guident vers la bonne réponse.
 
-🚩 2. QUIZ DRAPEAUX
-Des centaines de drapeaux nationaux des quatre coins du globe ! Saurez-vous distinguer les drapeaux jumeaux comme la Roumanie et le Tchad, ou Monaco et l'Indonésie ?
+🧭 4. CHASSE À LA DISTANCE (Style Wordle)
+Devinez le pays mystère ! À chaque essai, obtenez la distance en kilomètres et la direction de la boussole (8 points cardinaux) vers la cible. Rapprochez-vous étape par étape !
 
-🏛️ 3. QUIZ CAPITALES
-Attendez, la capitale de l'Australie n'est-elle pas Sydney ? Retenez chaque capitale sans effort grâce à des séries rapides et amusantes.
+🗺️ 5. FRONTIÈRES (Quiz de Silhouettes)
+Reconnaîtrez-vous un pays uniquement par ses contours ? La botte de l'Italie est facile, mais qu'en est-il des îles et des autres pays du globe ?
 
-🧭 4. JEU DE DISTANCE (Style Wordle)
-Devinez le pays mystère ! À chaque essai, recevez la distance exacte (en km) et une direction de boussole pointant vers la cible. Rapprochez-vous pas à pas !
-
-🗺️ 5. FRONTIÈRES (Silhouette Quiz)
-Pouvez-vous reconnaître une nation uniquement grâce à ses contours ? La botte de l'Italie est facile, mais qu'en est-il du reste du monde ?
-
-🛤️ 6. CHEMIN DE FRONTIÈRE (Puzzle Stratégique)
-La géographie rencontre la stratégie ! Voyagez du pays de départ au pays cible en ne cliquant que sur les pays voisins avec le moins de coups possible.
+🛤️ 6. CHEMIN FRONTALIER (Puzzle Stratégique)
+Reliez le pays de départ au pays cible en passant uniquement par des pays partageant une frontière terrestre. Suivez votre trajet en direct sur la carte, annulez un coup si besoin et visez le chemin optimal !
 
 🔍 7. TROUVER SUR LA CARTE (Carte Interactive)
-Touchez directement le pays demandé sur une carte du monde interactive ! Explorez les océans, les îles et les continents.
+Zoomez et déplacez une carte du monde vectorielle interactive pour toucher directement le pays demandé. Inclut des marqueurs dédiés pour les petits pays et les îles, ainsi qu'un indice visuel en option.
 
-✨ FONCTIONNALITÉS AVANCÉES
+✨ DES FONCTIONNALITÉS CONÇUES POUR PROGRESSER
 
-🎯 Double mode de réponse :
-• Choix multiple : Mode classique et rapide à 4 options.
-• Saisie directe : Écrivez le nom du pays pour stimuler votre mémoire et vos réflexes !
+🎯 Deux modes de réponse :
+• Mode choix multiple : Quiz rapide à 4 propositions avec des choix intelligents du même continent.
+• Mode clavier : Saisissez le nom du pays avec saisie semi-automatique et option Passer.
 
-🌐 Filtres par continents :
-Concentrez-vous sur le monde entier ou ciblez des continents spécifiques (Europe, Asie, Afrique, Amériques, Océanie).
+🌐 Filtres par continents et territoires :
+Jouez avec la planète entière ou sélectionnez parmi les 7 continents (Europe, Asie, Afrique, Amérique du Nord, Amérique du Sud, Océanie, Antarctique), et choisissez d'inclure ou non les territoires non membres de l'ONU.
+
+📊 Profil détaillé et Maîtrise des pays :
+Suivez votre précision globale, vos scores sur les 7 modes, le nombre de pays découverts, vos pays les mieux maîtrisés et ceux « À travailler », avec recherche et tri détaillés pour chaque pays rencontré.
 
 🏆 Classement mondial en direct :
-Gagnez des points dans les 7 modes, défiez les maîtres de la géographie et hissez-vous sur le podium mondial !
+Cumulez des points dans les 7 modes, montez sur le podium du Top 3 et touchez le profil des autres joueurs pour consulter leurs statistiques par mode.
 
-👶 Mode Enfant sécurisé :
-Protégé par code PIN, il désactive les liens externes et la compétition pour un apprentissage serein.
+🧳 Mode Voyageur et Synchronisation Cloud :
+Jouez immédiatement en tant que Voyageur sans inscription. Connectez-vous en un geste avec Google pour transférer vos points locaux dans le cloud et apparaître dans le classement.
 
-🌙 Thèmes Sombre & Clair :
-Interface moderne et confortable de jour comme de nuit.
+📴 Jeu hors ligne et synchronisation automatique :
+Jouez aux modes essentiels (drapeaux, capitales, distance, silhouettes, chemin frontalier et carte interactive) même sans connexion Internet. Vos scores sont enregistrés localement puis synchronisés automatiquement dès votre retour en ligne.
 
-📴 100% Jouable Hors-Ligne :
-Pas de Wi-Fi ? Aucun problème ! Jouez n'importe où, vos scores sont enregistrés localement et synchronisés dès votre reconnexion.
+🎨 Thèmes adaptatifs et 7 langues :
+Thèmes Système, Sombre et Clair avec retour haptique discret. Entièrement traduit en français, anglais, turc, allemand, espagnol, portugais et russe.
 
-🌍 7 langues incluses :
-Français, Anglais, Turc, Allemand, Espagnol, Portugais et Russe.
-
-Téléchargez GeoGame gratuitement dès aujourd'hui et commencez votre tour du monde ! 🚀
+Téléchargez GeoGame dès maintenant et testez votre maîtrise du monde ! 🌍
 
 --------------------------------------------------------------------------------
 
 Language: Spanish (Spain)
 App Name: GeoGame: Quiz de Geografía
-Short Description: ¡Domina banderas, capitales, mapas y fronteras en 7 divertidos modos de juego!
+Short Description: Domina banderas, capitales, escudos, fronteras y mapas en 7 modos de juego.
 Full Description:
 ¿Listo para explorar el planeta y poner a prueba tus conocimientos de geografía?
 
-GeoGame es un juego de preguntas de geografía de última generación que va mucho más allá de los cuestionarios habituales: combina agilidad visual, exploración de mapas y estrategia de acertijos en una experiencia fascinante.
+GeoGame combina trivia visual, mapas vectoriales interactivos y estrategia de rutas en 7 modos de juego únicos que abarcan 250 países y territorios. Amplía tu cultura general, domina el mapa mundial y compite por lo más alto de la clasificación global.
 
-Tanto si quieres dominar todas las banderas del mundo, memorizar capitales difíciles, descifrar escudos heráldicos o recorrer continentes en un mapa interactivo, ¡GeoGame lo tiene todo!
+🎮 7 MODOS DE JUEGO DE GEOGRAFÍA
 
-Ideal para estudiantes, viajeros, amantes de las trivias y mentes curiosas de todas las edades.
+🚩 1. CAZA DE BANDERAS
+Identifica países de todo el mundo por su bandera nacional. ¿Sabrás distinguir banderas casi idénticas como Rumania y Chad, o Mónaco e Indonesia?
 
-🎮 7 MODOS DE JUEGO ÚNICOS
+🏛️ 2. CAZA DE CAPITALES
+Descubre a qué país pertenece cada capital mostrada. Memoriza las capitales del mundo con partidas ágiles y entretenidas.
 
-🛡️ 1. ESCUDOS NACIONALES [¡NUEVO!]
-¡Explora la historia y la herencia real! Analiza los escudos oficiales y emblemas heráldicos para adivinar el país. ¡Águilas doradas, coronas y leones son tus mayores pistas!
+🛡️ 3. CAZA DE ESCUDOS
+Explora los escudos oficiales y emblemas nacionales de más de 220 países. Águilas, coronas, leones y blasones históricos son tus mejores pistas.
 
-🚩 2. QUIZ DE BANDERAS
-¡Cientos de banderas de todos los rincones del planeta! ¿Podrás distinguir banderas gemelas como Rumania vs. Chad, o Mónaco vs. Indonesia?
+🧭 4. CAZA DE DISTANCIA (Estilo Wordle)
+¡Adivina el país secreto! Con cada intento recibirás la distancia en kilómetros y la dirección de la brújula (8 rumbos) hacia el objetivo para acercarte paso a paso.
 
-🏛️ 3. QUIZ DE CAPITALES
-Espera, ¿la capital de Australia no es Sídney? Aprende y memoriza cada capital del mundo sin esfuerzo mediante partidas rápidas y divertidas.
+🗺️ 5. LÍNEA FRONTERIZA (Quiz de Siluetas)
+¿Puedes reconocer un país solo por su contorno? La bota de Italia es sencilla, pero ¿qué tal el resto del mundo?
 
-🧭 4. JUEGO DE DISTANCIA (Estilo Wordle)
-¡Adivina el país secreto! Con cada intento, recibe la distancia en tiempo real (en km) y la dirección de la brújula apuntando hacia el objetivo. ¡Aproxímate paso a paso!
+🛤️ 6. RUTA FRONTERIZA (Puzle de Estrategia)
+Viaja desde el país de origen hasta el destino cruzando únicamente países con frontera terrestre compartida. Observa tu recorrido en vivo sobre el mapa, deshaz movimientos si te equivocas e intenta igualar la ruta óptima.
 
-🗺️ 5. LÍNEAS FRONTERIZAS (Quiz de Siluetas)
-¿Puedes reconocer una nación solo por su contorno? La bota de Italia es fácil, pero ¿qué tal con el resto del mundo?
+🔍 7. BUSCAR EN EL MAPA (Mapa Mundial Interactivo)
+Desplázate y haz zoom en un mapa vectorial interactivo para tocar directamente el país solicitado. Incluye marcadores especiales para países pequeños e islas, además de una pista visual opcional.
 
-🛤️ 6. RUTA FRONTERIZA (Puzle de Navegación)
-¡Estrategia y geografía unidas! Viaja desde el país inicial hasta el país de destino tocando solo países vecinos con la menor cantidad de movimientos.
+✨ FUNCIONES DISEÑADAS PARA APRENDER Y COMPETIR
 
-🔍 7. ENCONTRAR EN EL MAPA (Mapa Interactivo)
-¡Toca directamente el país solicitado en un mapa mundial interactivo! Explora continentes, islas y océanos.
+🎯 Dos formas de jugar:
+• Modo opción múltiple: Rondas rápidas de 4 opciones con alternativas inteligentes del mismo continente.
+• Modo teclado: Escribe el nombre del país con búsqueda autocompletada y botón para pasar.
 
-✨ CARACTERÍSTICAS DESTACADAS
+🌐 Filtros por continentes y territorios:
+Juega con todo el mundo o personaliza tu selección entre los 7 continentes (Europa, Asia, África, América del Norte, América del Sur, Oceanía y Antártida), y elige si incluir territorios no miembros de la ONU.
 
-🎯 Doble modalidad de control:
-• Opción múltiple: Modo clásico y ágil de 4 botones.
-• Escribir y buscar: Escribe el nombre del país para poner a prueba tu memoria y reflejos.
-
-🌐 Filtros por continente:
-Juega con todo el mundo o selecciona continentes específicos (Europa, Asia, África, América, Oceanía).
+📊 Perfil detallado y Dominio de países:
+Consulta tu precisión global, el rendimiento en cada uno de los 7 modos, los países descubiertos, tus países mejor dominados y los que necesitan práctica, con buscador y filtros para cada país.
 
 🏆 Clasificación global en vivo:
-¡Acumula puntos en los 7 modos, compite contra maestros de la geografía y sube a lo más alto del podio!
+Suma puntos en los 7 modos, sube al podio del Top 3 y toca a otros jugadores para consultar sus estadísticas por modo de juego.
 
-👶 Modo Infantil seguro:
-Protegido por PIN, desactiva enlaces externos y competición para un aprendizaje familiar y seguro.
+🧳 Modo Viajero y sincronización en la nube:
+Empieza a jugar al instante como Viajero sin crear cuenta. Inicia sesión con Google en un toque cuando quieras para guardar tus puntos locales en la nube y entrar en la clasificación.
 
-🌙 Temas Oscuro y Claro:
-Interfaz moderna y cómoda tanto de día como de noche.
+📴 Juego sin conexión y sincronización automática:
+Disfruta de los modos principales (banderas, capitales, distancia, siluetas, ruta fronteriza y mapa interactivo) incluso sin internet. Tus puntuaciones se guardan de forma segura en el dispositivo y se sincronizan automáticamente al reconectarte.
 
-📴 100% Sin Conexión (Offline):
-¿Sin internet? ¡No pasa nada! Juega donde quieras; tus puntuaciones se guardan en el dispositivo y se sincronizan al conectarte.
+🎨 Diseño limpio y 7 idiomas:
+Temas Sistema, Oscuro y Claro con sutil respuesta háptica. Totalmente disponible en español, inglés, turco, alemán, francés, portugués y ruso.
 
-🌍 7 idiomas disponibles:
-Español, Inglés, Turco, Alemán, Francés, Portugués y Ruso.
-
-¡Descarga GeoGame gratis hoy y comienza tu gran aventura por el mundo! 🚀
+¡Descarga GeoGame hoy y descubre cuánto conoces el mundo! 🌍
 
 --------------------------------------------------------------------------------
 
 Language: Portuguese (Brazil)
 App Name: GeoGame: Quiz de Geografia
-Short Description: Domine bandeiras, capitais, fronteiras e mapas em 7 modos de jogo divertidos!
+Short Description: Domine bandeiras, capitais, brasões, fronteiras e mapas em 7 modos de jogo!
 Full Description:
 Pronto para explorar o planeta e testar seus conhecimentos de geografia?
 
-O GeoGame é um jogo de perguntas e respostas de geografia de última geração que vai muito além dos quizzes comuns: combina memória visual, exploração de mapas e estratégia de enigmas em uma experiência viciante!
+O GeoGame reúne quizzes visuais, mapas vetoriais interativos e quebra-cabeças de rota em 7 modos de jogo únicos com 250 países e territórios. Aprimore seus conhecimentos, domine o mapa-múndi e dispute posições no ranking global!
 
-Seja para dominar todas as bandeiras do mundo, memorizar capitais difíceis, decifrar brasões reais ou navegar por continentes em um mapa interativo, o GeoGame tem tudo!
+🎮 7 MODOS DE JOGO DE GEOGRAFIA
 
-Ideal para estudantes, viajantes, fãs de curiosidades e mentes curiosas de todas as idades.
+🚩 1. CAÇA ÀS BANDEIRAS
+Identifique países de todo o mundo pelas bandeiras nacionais. Você consegue diferenciar bandeiras quase idênticas como Romênia e Chade, ou Mônaco e Indonésia?
 
-🎮 7 MODOS DE JOGO INCRÍVEIS
+🏛️ 2. CAÇA ÀS CAPITAIS
+Veja o nome de uma capital e descubra a qual país ela pertence. Aprenda e memorize as capitais do mundo em rodadas rápidas e envolventes.
 
-🛡️ 1. QUIZ DE BRASÕES [NOVO!]
-Descubra a história e as tradições reais! Analise brasões e emblemas oficiais de países para identificá-los. Águias douradas, coroas e leões são suas maiores pistas!
+🛡️ 3. CAÇA AOS BRASÕES
+Conheça brasões oficiais e emblemas históricos de mais de 220 países. Águias, coroas, leões e escudos são as pistas certas para identificar cada nação.
 
-🚩 2. QUIZ DE BANDEIRAS
-Centenas de bandeiras de todos os cantos do planeta! Você consegue diferenciar bandeiras gêmeas como Romênia vs. Chade, ou Mônaco vs. Indonésia?
+🧭 4. CAÇA À DISTÂNCIA (Estilo Wordle)
+Adivinhe o país misterioso! A cada palpite, receba a distância em quilômetros e a direção da bússola (8 direções) apontando para o destino, aproximando-se passo a passo.
 
-🏛️ 3. QUIZ DE CAPITAIS
-Espere, a capital da Austrália não é Sydney? Aprenda e memorize todas as capitais do mundo sem esforço com rodadas rápidas e divertidas.
+🗺️ 5. LINHA DE FRONTEIRA (Quiz de Silhuetas)
+Você reconhece um país apenas pelo contorno das fronteiras? A bota da Itália é fácil — e quanto ao resto do mundo?
 
-🧭 4. JOGO DA DISTÂNCIA (Estilo Wordle)
-Adivinhe o país misterioso! A cada palpite, receba a distância em tempo real (em km) e a direção da bússola apontando para o alvo. Aproxime-se passo a passo!
+🛤️ 6. CAMINHO DE FRONTEIRAS (Quebra-Cabeça de Rota)
+Viaje do país inicial ao país de destino passando apenas por nações que fazem fronteira terrestre. Acompanhe o trajeto ao vivo no mapa, desfaça jogadas quando precisar e tente igualar o caminho ideal!
 
-🗺️ 5. LINHAS FRONTEIRIÇAS (Quiz de Silhuetas)
-Você consegue reconhecer um país apenas pelo seu contorno? A bota da Itália é fácil, mas e o resto do mundo?
+🔍 7. ENCONTRAR NO MAPA (Mapa-Múndi Interativo)
+Arraste e dê zoom em um mapa vetorial interativo para tocar diretamente no país pedido. Conta com marcadores dedicados para países pequenos e ilhas, além de dica visual opcional.
 
-🛤️ 6. ROTA FRONTEIRIÇA (Quebra-Cabeça)
-Geografia e estratégia juntas! Viaje do país inicial até o destino clicando apenas em fronteiras vizinhas no menor número de movimentos possível.
-
-🔍 7. ENCONTRAR NO MAPA (Mapa Interativo)
-Toque diretamente no país solicitado em um mapa mundial interativo! Explore oceanos, ilhas e continentes.
-
-✨ RECURSOS PODEROSOS
+✨ RECURSOS FEITOS PARA EVOLUIR E COMPETIR
 
 🎯 Dois modos de resposta:
-• Múltipla escolha: Modo clássico e rápido de 4 botões.
-• Digitar país: Digite o nome do país para desafiar seus reflexos e sua memória!
+• Modo de Escolha Múltipla: Partidas rápidas com 4 opções e alternativas inteligentes do mesmo continente.
+• Modo Teclado: Digite o nome do país com preenchimento automático e opção de pular.
 
-🌐 Filtros personalizados de continentes:
-Pratique com o mundo inteiro ou escolha continentes específicos (Europa, Ásia, África, Américas, Oceania).
+🌐 Filtros de continentes e territórios:
+Jogue com o mundo todo ou escolha entre os 7 continentes (Europa, Ásia, África, América do Norte, América do Sul, Oceania e Antártida), além de decidir se quer incluir territórios fora da ONU.
 
-🏆 Placar global em tempo real:
-Ganhe pontos em todos os 7 modos, dispute com mestres da geografia de todo o mundo e suba ao pódio!
+📊 Perfil detalhado e Domínio de países:
+Acompanhe sua taxa de acerto, o desempenho em cada um dos 7 modos, países descobertos, seus países com melhor desempenho e os que precisam de prática — com busca e ordenação por país.
 
-👶 Modo Infantil seguro:
-Protegido por PIN, desativa links externos e competição para um aprendizado tranquilo em família.
+🏆 Classificação global ao vivo:
+Acumule pontos nos 7 modos, alcance o pódio do Top 3 e toque em outros jogadores para ver as estatísticas deles por modo de jogo.
 
-🌙 Temas Claro e Escuro:
-Interface moderna e confortável tanto de dia quanto de noite.
+🧳 Modo Viajante e sincronização na nuvem:
+Comece a jogar imediatamente como Viajante sem precisar de cadastro. Entre com o Google em um toque quando quiser para transferir seus pontos locais para a nuvem e entrar no ranking.
 
-📴 100% Offline:
-Sem Wi-Fi? Sem problemas! Jogue onde quiser; seus pontos ficam salvos no aparelho e sincronizam assim que você se conectar.
+📴 Jogue offline com sincronização automática:
+Jogue os modos principais (bandeiras, capitais, distância, silhuetas, caminho de fronteiras e mapa interativo) mesmo sem internet. Seus pontos ficam salvos com segurança no aparelho e sincronizam automaticamente quando você se reconectar.
 
-🌍 7 idiomas disponíveis:
-Português, Inglês, Turco, Alemão, Francês, Espanhol e Russo.
+🎨 Visual moderno e 7 idiomas:
+Temas Sistema, Escuro e Claro com feedback tátil sutil. Totalmente localizado em português, inglês, turco, alemão, francês, espanhol e russo.
 
-Baixe o GeoGame gratuitamente hoje e embarque na sua aventura pelo mundo! 🚀
+Baixe o GeoGame agora e descubra o quanto você conhece o mundo! 🌍
 
 --------------------------------------------------------------------------------
 
 Language: Russian
 App Name: GeoGame: География и Флаги
-Short Description: Флаги, столицы, границы и карты мира в 7 увлекательных географических играх!
+Short Description: Флаги, столицы, гербы, границы и карта мира в 7 игровых режимах!
 Full Description:
 Готовы исследовать планету и проверить свои знания по географии?
 
-GeoGame — это географическая игра нового поколения, которая выходит далеко за рамки обычных викторин. Она сочетает визуальную эрудицию, исследование карты и логические головоломки в одной увлекательной игре!
+GeoGame объединяет визуальные викторины, интерактивные векторные карты и стратегические маршруты в 7 уникальных игровых режимах, охватывающих 250 стран и территорий. Расширяйте кругозор, изучайте карту мира и соревнуйтесь в глобальной таблице лидеров!
 
-Хотите выучить все флаги мира, запомнить сложные столицы, разгадать тайны государственных гербов или покорить континенты на интерактивной карте — в GeoGame есть всё!
+🎮 7 УНИКАЛЬНЫХ ГЕОГРАФИЧЕСКИХ РЕЖИМОВ
 
-Идеально подходит для школьников, студентов, путешественников и любителей викторин всех возрастов.
+🚩 1. ОХОТА ЗА ФЛАГАМИ
+Угадывайте страны со всего мира по их национальным флагам. Сможете отличить похожие флаги — например, Румынию от Чада или Монако от Индонезии?
 
-🎮 7 УНИКАЛЬНЫХ ИГРОВЫХ РЕЖИМОВ
+🏛️ 2. ОХОТА ЗА СТОЛИЦАМИ
+Определите страну по названию её столицы. Быстрые и увлекательные раунды помогут легко запомнить столицы всех государств мира.
 
-🛡️ 1. ВИКТОРИНА ПО ГЕРБАМ [НОВИНКА!]
-Прикоснитесь к истории! Изучайте официальные государственные гербы и символы, чтобы определить страну. Золотые орлы, короны и львы — ваши главные подсказки!
+🛡️ 3. ОХОТА ЗА ГЕРБАМИ
+Изучайте официальные государственные гербы и эмблемы более чем 220 стран. Орлы, короны, львы и геральдические щиты подскажут верный ответ.
 
-🚩 2. ВИКТОРИНА ПО ФЛАГАМ
-Сотни национальных флагов со всех уголков Земли! Сможете отличить похожие флаги, такие как Румыния и Чад, или Монако и Индонезия?
+🧭 4. ОХОТА ЗА РАССТОЯНИЕМ (В стиле Wordle)
+Угадайте загаданную страну! После каждой попытки вы видите расстояние в километрах и направление по компасу (8 направлений) до цели, шаг за шагом приближаясь к ответу.
 
-🏛️ 3. СТОЛИЦЫ МИРА
-Постойте, разве столица Австралии не Сидней? Запоминайте столицы всех стран легко и непринужденно благодаря динамичным раундам.
+🗺️ 5. КОНТУРЫ ГРАНИЦ (Викторина по силуэтам)
+Узнаете ли вы страну только по очертаниям её границ? Сапог Италии угадать просто — а как насчёт остальных стран мира?
 
-🧭 4. УГАДАЙ РАССТОЯНИЕ (В стиле Wordle)
-Угадайте секретную страну! С каждой попыткой получайте точное расстояние (в км) и направление компаса, указывающее прямо на цель. Приближайтесь шаг за шагом!
+🛤️ 6. ПОГРАНИЧНЫЙ ПУТЬ (Стратегическая головоломка)
+Добейтесь цели, переходя от стартовой страны к целевой только через государства с общей сухопутной границей. Следите за маршрутом на карте в реальном времени, отменяйте неверные ходы и стремитесь к оптимальному пути!
 
-🗺️ 5. ГРАНИЦЫ И СИЛУЭТЫ
-Узнаете страну только по её контурам? Сапог Италии угадать легко, но как насчет остальных стран мира?
+🔍 7. НАЙТИ НА КАРТЕ (Интерактивная карта мира)
+Перемещайте и масштабируйте интерактивную векторную карту мира, нажимая прямо на нужную страну. Для небольших государств и островов предусмотрены удобные маркеры, а при затруднении доступна визуальная подсказка.
 
-🛤️ 6. ПУТЬ ПО ГРАНИЦАМ (Стратегическая головоломка)
-География и стратегия! Добейтесь цели, перемещаясь от начальной страны к конечной только через сухопутные границы за минимальное число ходов.
+✨ ВОЗМОЖНОСТИ ДЛЯ ОБУЧЕНИЯ И СОРЕВНОВАНИЯ
 
-🔍 7. НАЙТИ НА КАРТЕ (Интерактивная карта)
-Находите загаданную страну, нажимая прямо на динамическую 3D-карту мира! Исследуйте океаны, континенты и острова.
+🎯 Два режима ввода:
+• Режим выбора варианта: динамичная викторина с 4 вариантами и продуманным подбором стран того же континента.
+• Режим ввода с клавиатуры: вводите название страны с автодополнением и используйте кнопку пропуска при необходимости.
 
-✨ ПРОДВИНУТЫЕ ВОЗМОЖНОСТИ
+🌐 Гибкие фильтры континентов и территорий:
+Играйте со всем миром или выбирайте любые из 7 континентов (Европа, Азия, Африка, Северная Америка, Южная Америка, Океания, Антарктида), а также включайте или отключайте территории без членства в ООН.
 
-🎯 Два режима ответов:
-• Выбор из 4 вариантов: Быстрая классическая викторина.
-• Ввод названия вручную: Проверьте память и скорость реакции!
-
-🌐 Фильтры по континентам:
-Играйте со всеми странами мира или выбирайте конкретные континенты (Европа, Азия, Африка, Америка, Океания).
+📊 Подробный профиль и анализ стран:
+Отслеживайте общую точность, статистику по всем 7 режимам, количество открытых стран, лучшие результаты и список стран для тренировки — с поиском и сортировкой по каждой стране.
 
 🏆 Глобальная таблица лидеров:
-Зарабатывайте очки во всех 7 режимах, соревнуйтесь с эрудитами со всего мира и займите место на пьедестале!
+Набирайте очки во всех 7 режимах, поднимайтесь на пьедестал топ-3 и открывайте профили других игроков, чтобы посмотреть их результаты по режимам.
 
-👶 Безопасный детский режим:
-Защита PIN-кодом отключает внешние ссылки и соревнование, создавая уютную и безопасную среду для детей.
+🧳 Режим путешественника и облачная синхронизация:
+Начинайте играть сразу без регистрации. В любой момент войдите через Google в одно касание, чтобы перенести локальные очки в облако и попасть в таблицу лидеров.
 
-🌙 Темная и светлая темы:
-Комфортный современный интерфейс для дневных и вечерних занятий.
+📴 Игра офлайн и автосинхронизация:
+Основные режимы — флаги, столицы, расстояние, силуэты, пограничный путь и интерактивная карта — доступны без интернета. Ваши очки надёжно сохраняются на устройстве и автоматически синхронизируются при подключении к сети.
 
-📴 100% Игра офлайн:
-Нет интернета? Не проблема! Играйте где угодно; ваши рекорды сохраняются на устройстве и автоматически синхронизируются при подключении к сети.
+🎨 Удобный интерфейс и 7 языков:
+Системная, тёмная и светлая темы, деликатная тактильная отдача и полная локализация на русском, английском, турецком, немецком, французском, испанском и португальском языках.
 
-🌍 7 языков:
-Русский, Английский, Турецкий, Немецкий, Французский, Испанский и Португальский.
-
-Скачайте GeoGame бесплатно сегодня и отправляйтесь в кругосветное путешествие! 🚀
+Скачайте GeoGame уже сегодня и проверьте, насколько хорошо вы знаете мир! 🌍
