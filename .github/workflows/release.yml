@@ -110,6 +110,60 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      # ── Gradle Maven Central mirror (avoids HTTP 429 on shared CI runners) ─
+      - name: Configure Gradle Maven Central mirror
+        run: |
+          GRADLE_HOME_DIR="${GRADLE_USER_HOME:-$HOME/.gradle}"
+          mkdir -p "$GRADLE_HOME_DIR/init.d"
+          cat <<'EOF' > "$GRADLE_HOME_DIR/init.d/maven-mirror.gradle"
+          import org.gradle.api.initialization.resolve.RepositoriesMode
+
+          def googleMirrorUrl = URI.create("https://maven-central.storage-download.googleapis.com/maven2/")
+          def allowProjectRepos = true
+
+          def prependGoogleMirror = { repos ->
+              if (repos.findByName("GoogleMavenCentralMirror") == null) {
+                  def mirror = repos.maven {
+                      name = "GoogleMavenCentralMirror"
+                      url = googleMirrorUrl
+                  }
+                  repos.remove(mirror)
+                  repos.addFirst(mirror)
+              }
+          }
+
+          gradle.beforeSettings { settings ->
+              settings.pluginManagement.repositories {
+                  maven {
+                      name = "GoogleMavenCentralMirror"
+                      url = googleMirrorUrl
+                  }
+                  google()
+                  gradlePluginPortal()
+              }
+          }
+
+          gradle.settingsEvaluated { settings ->
+              def drm = settings.dependencyResolutionManagement
+              def mode = drm.repositoriesMode.get()
+              allowProjectRepos = (mode == RepositoriesMode.PREFER_PROJECT)
+              if (!allowProjectRepos || !drm.repositories.isEmpty()) {
+                  prependGoogleMirror(drm.repositories)
+              }
+          }
+
+          gradle.beforeProject { project ->
+              prependGoogleMirror(project.buildscript.repositories)
+          }
+
+          gradle.afterProject { project ->
+              if (allowProjectRepos) {
+                  prependGoogleMirror(project.repositories)
+              }
+          }
+          EOF
+          echo "Configured Gradle Maven Central mirror at $GRADLE_HOME_DIR/init.d/maven-mirror.gradle"
+
       # ── Android Signing – Keystore ─────────────────────────
       # ANDROID_KEYSTORE_BASE64: base64-encoded .jks file (GitHub Secret)
       # android/key.properties: read by build.gradle.kts
