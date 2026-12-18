@@ -3,7 +3,6 @@ import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/l10n/l10n.dart';
 
 /// Oyun kartı widget'ı
-/// Ana ekranda oyunları listelemek için kullanılır
 class GameCard extends StatelessWidget {
   final GameMetadata metadata;
   final bool isGrid;
@@ -52,7 +51,7 @@ class GameCard extends StatelessWidget {
     );
   }
 
-  /// Arka plan görseli (Hata yönetimi ile)
+  /// Arka plan görseli
   Widget _buildBackgroundImage() {
     return Positioned.fill(
       child: ClipRRect(
@@ -60,8 +59,6 @@ class GameCard extends StatelessWidget {
         child: Image.asset(
           metadata.img,
           fit: BoxFit.cover,
-          color: Colors.black.withValues(alpha: 0.3),
-          colorBlendMode: BlendMode.darken,
         ),
       ),
     );
@@ -76,7 +73,7 @@ class GameCard extends StatelessWidget {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [Colors.transparent, Colors.black.withValues(alpha: 0.9)],
-          stops: const [0.5, 1.0],
+          stops: const [0.4, 1.0],
         ),
       ),
     );
@@ -93,8 +90,6 @@ class GameCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildTitleBadge(title),
-                const SizedBox(height: 8),
                 _buildTitle(title),
                 if (!isGrid || screenWidth > 1000) ...[
                   const SizedBox(height: 4),
@@ -104,25 +99,6 @@ class GameCard extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  /// Başlık badge'i
-  Widget _buildTitleBadge(String title) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: metadata.color,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Text(
-        title.toUpperCase(),
-        style: TextStyle(
-          color: Colors.white,
-          fontSize: isGrid ? 14 : 12,
-          fontWeight: FontWeight.bold,
-        ),
       ),
     );
   }
