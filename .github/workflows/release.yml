@@ -105,6 +105,27 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      # ── Pre-install Android NDK (retry on corrupt zip download) ──
+      - name: Pre-install Android NDK 28.2
+        run: |
+          NDK_VERSION="28.2.13676358"
+          NDK_DIR="$ANDROID_HOME/ndk/$NDK_VERSION"
+          if [ ! -d "$NDK_DIR" ] || [ ! -f "$NDK_DIR/source.properties" ]; then
+            for attempt in 1 2 3; do
+              echo "Installing NDK $NDK_VERSION (attempt $attempt)..."
+              rm -rf "$NDK_DIR" "$ANDROID_HOME/.temp"
+              if yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION"; then
+                echo "NDK $NDK_VERSION installed successfully."
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "::error::Failed to install NDK $NDK_VERSION after 3 attempts."
+                exit 1
+              fi
+              sleep 10
+            done
+          fi
+
       # ── Set up Gradle cache ───────────────────────────────
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -378,7 +399,6 @@ jobs:
           name: android-apk-${{ needs.android.outputs.version }}
           path: release-assets/
 
-
       # ── List release assets ───────────────────────────────
       - name: List release assets
         run: ls -lh release-assets/
@@ -411,7 +431,6 @@ jobs:
         with:
           name: android-aab-${{ needs.android.outputs.version }}
           path: play-assets/
-
 
       # ── Write Play Store service account JSON ─────────────
       # PLAY_SERVICE_ACCOUNT_JSON: full JSON content (GitHub Secret)
