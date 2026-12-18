@@ -208,3 +208,4 @@ lib/l10n/generated/
 # Antigravity & AI Agent tools
 .agents/
 
+!pubspec.lock
