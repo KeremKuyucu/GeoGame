@@ -109,18 +109,39 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      # ── Gradle Maven Central mirror (avoids HTTP 429 on shared CI runners) ─
+      # ── Gradle Maven Central & Flutter mirror (avoids HTTP 429 on shared CI runners) ─
       - name: Configure Gradle Maven Central mirror
         run: |
           GRADLE_HOME_DIR="${GRADLE_USER_HOME:-$HOME/.gradle}"
           mkdir -p "$GRADLE_HOME_DIR/init.d"
           cat <<'EOF' > "$GRADLE_HOME_DIR/init.d/maven-mirror.gradle"
+          import org.gradle.api.artifacts.repositories.MavenArtifactRepository
           import org.gradle.api.initialization.resolve.RepositoriesMode
 
           def googleMirrorUrl = URI.create("https://maven-central.storage-download.googleapis.com/maven2/")
+          def flutterRepoUrl = URI.create("https://storage.googleapis.com/download.flutter.io")
           def allowProjectRepos = true
 
-          def prependGoogleMirror = { repos ->
+          def rewriteAndPrependMirrors = { repos ->
+              // Mevcut Maven Central (repo.maven.apache.org) depolarını doğrudan Google mirror'ına çevir
+              repos.withType(MavenArtifactRepository).all { repo ->
+                  def urlStr = repo.url.toString()
+                  if (urlStr.contains("repo.maven.apache.org") || urlStr.contains("repo1.maven.org")) {
+                      repo.url = googleMirrorUrl
+                  }
+              }
+
+              // Flutter engine paketleri için resmi Google deposunu başa ekle
+              if (repos.findByName("FlutterDownloadRepo") == null) {
+                  def flutterRepo = repos.maven {
+                      name = "FlutterDownloadRepo"
+                      url = flutterRepoUrl
+                  }
+                  repos.remove(flutterRepo)
+                  repos.addFirst(flutterRepo)
+              }
+
+              // Google Maven Central mirror'ını en başa ekle
               if (repos.findByName("GoogleMavenCentralMirror") == null) {
                   def mirror = repos.maven {
                       name = "GoogleMavenCentralMirror"
@@ -137,6 +158,10 @@ jobs:
                       name = "GoogleMavenCentralMirror"
                       url = googleMirrorUrl
                   }
+                  maven {
+                      name = "FlutterDownloadRepo"
+                      url = flutterRepoUrl
+                  }
                   google()
                   gradlePluginPortal()
               }
@@ -147,21 +172,21 @@ jobs:
               def mode = drm.repositoriesMode.get()
               allowProjectRepos = (mode == RepositoriesMode.PREFER_PROJECT)
               if (!allowProjectRepos || !drm.repositories.isEmpty()) {
-                  prependGoogleMirror(drm.repositories)
+                  rewriteAndPrependMirrors(drm.repositories)
               }
           }
 
           gradle.beforeProject { project ->
-              prependGoogleMirror(project.buildscript.repositories)
+              rewriteAndPrependMirrors(project.buildscript.repositories)
           }
 
           gradle.afterProject { project ->
               if (allowProjectRepos) {
-                  prependGoogleMirror(project.repositories)
+                  rewriteAndPrependMirrors(project.repositories)
               }
           }
           EOF
-          echo "Configured Gradle Maven Central mirror at $GRADLE_HOME_DIR/init.d/maven-mirror.gradle"
+          echo "Configured Gradle Maven Central & Flutter mirrors at $GRADLE_HOME_DIR/init.d/maven-mirror.gradle"
 
       # ── Android Signing – Keystore ─────────────────────────
       # ANDROID_KEYSTORE_BASE64: base64-encoded .jks file (GitHub Secret)
