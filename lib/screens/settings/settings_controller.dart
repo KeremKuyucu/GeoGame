@@ -200,7 +200,7 @@ class SettingsController {
     }
   }
 
-  Future<void> openWebsite() => launchURL('https://geogame.keremkuyucu.com.tr');
+  Future<void> openWebsite() => launchURL('https://geogame.kuyucu.dev');
   Future<void> openGitHub() =>
       launchURL('https://github.com/KeremKuyucu/GeoGame');
 
