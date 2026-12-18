@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:geogame/l10n/l10n.dart';
 
 /// Profil ekranı için çevrimdışı (internet yok) durumu widget'ı
@@ -66,8 +66,7 @@ class ProfileOfflineView extends StatelessWidget {
   }
 
   /// Kullanıcının mevcut/önbellekteki adını ve avatarını gösteren kart
-  Widget _buildUserCard(
-      BuildContext context, String displayName, bool isDark) {
+  Widget _buildUserCard(BuildContext context, String displayName, bool isDark) {
     return Card(
       elevation: 6,
       shadowColor: Colors.black26,
@@ -89,14 +88,14 @@ class ProfileOfflineView extends StatelessWidget {
             Container(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: Colors.white.withValues(alpha: 0.8), width: 2.5),
+                border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.8), width: 2.5),
               ),
               child: CircleAvatar(
                 radius: 34,
                 backgroundColor: Colors.white24,
-                backgroundImage: avatarUrl.isNotEmpty
-                    ? NetworkImage(avatarUrl)
-                    : null,
+                backgroundImage:
+                    avatarUrl.isNotEmpty ? NetworkImage(avatarUrl) : null,
                 onBackgroundImageError: avatarUrl.isNotEmpty
                     ? (_, __) {
                         debugPrint('Offline avatar load fallback');
@@ -124,8 +123,8 @@ class ProfileOfflineView extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 10, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
                       color: Colors.amber.shade900.withValues(alpha: 0.35),
                       borderRadius: BorderRadius.circular(12),
@@ -317,7 +316,9 @@ class ProfileOfflineView extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
-                    color: isDark ? Colors.tealAccent.shade100 : Colors.teal.shade800,
+                    color: isDark
+                        ? Colors.tealAccent.shade100
+                        : Colors.teal.shade800,
                   ),
                 ),
               ],

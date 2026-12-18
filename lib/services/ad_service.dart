@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 /// Merkezi reklam yönetim servisi.
@@ -94,7 +94,8 @@ class AdService {
       ConsentInformation.instance.requestConsentInfoUpdate(
         params,
         () async {
-          ConsentForm.loadAndShowConsentFormIfRequired((loadAndShowError) async {
+          ConsentForm.loadAndShowConsentFormIfRequired(
+              (loadAndShowError) async {
             if (loadAndShowError != null) {
               debugPrint(
                 'AdService: Rıza formu hatası: ${loadAndShowError.message}',
@@ -155,8 +156,8 @@ class AdService {
   static Future<bool> isPrivacyOptionsRequired() async {
     if (!isSupported) return false;
     try {
-      final status =
-          await ConsentInformation.instance.getPrivacyOptionsRequirementStatus();
+      final status = await ConsentInformation.instance
+          .getPrivacyOptionsRequirementStatus();
       return status == PrivacyOptionsRequirementStatus.required;
     } catch (e) {
       debugPrint('AdService: isPrivacyOptionsRequired hatası: $e');
@@ -175,10 +176,11 @@ class AdService {
             'AdService: Gizlilik formu hatası: ${formError.message}',
           );
           if (context.mounted) {
-            final String message =
-                formError.message.toLowerCase().contains('not required')
-                    ? 'Bulunduğunuz bölgede (ör. Türkiye) GDPR / AB reklam onay formu zorunlu değildir.'
-                    : formError.message;
+            final String message = formError.message
+                    .toLowerCase()
+                    .contains('not required')
+                ? 'Bulunduğunuz bölgede (ör. Türkiye) GDPR / AB reklam onay formu zorunlu değildir.'
+                : formError.message;
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(message),

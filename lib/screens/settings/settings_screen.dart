@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:geogame/services/auth_service.dart';
 import 'package:geogame/services/ad_service.dart';
@@ -218,8 +218,8 @@ class _SettingsPageState extends State<SettingsPage> {
                     _controller.isPrivacyOptionsRequired) ...[
                   SettingsDivider(isDark: isDark),
                   ListTile(
-                    contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 4),
+                    contentPadding:
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                     leading: Container(
                       padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(

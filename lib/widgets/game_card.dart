@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/l10n/l10n.dart';
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:geogame/services/auth_service.dart';
 import 'package:geogame/l10n/l10n.dart';
@@ -123,9 +123,8 @@ class SettingsProfileCard extends StatelessWidget {
                     )
                   : null,
               onBackgroundImageError: hasAvatar ? (_, __) {} : null,
-              backgroundColor: isDark
-                  ? const Color(0xFF2C2C3E)
-                  : Colors.grey[200],
+              backgroundColor:
+                  isDark ? const Color(0xFF2C2C3E) : Colors.grey[200],
               child: !hasAvatar
                   ? Text(
                       AuthService.user.name.isNotEmpty

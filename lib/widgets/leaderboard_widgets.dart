@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/screens/leaderboard/leaderboard_controller.dart';
 
@@ -38,7 +38,8 @@ class LeaderboardPodium extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFFFB300).withValues(alpha: isDark ? 0.08 : 0.12),
+            color:
+                const Color(0xFFFFB300).withValues(alpha: isDark ? 0.08 : 0.12),
             blurRadius: 28,
             offset: const Offset(0, 10),
           ),
@@ -63,7 +64,8 @@ class LeaderboardPodium extends StatelessWidget {
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    const Color(0xFFFFD700).withValues(alpha: isDark ? 0.28 : 0.35),
+                    const Color(0xFFFFD700)
+                        .withValues(alpha: isDark ? 0.28 : 0.35),
                     Colors.transparent,
                   ],
                 ),
@@ -163,215 +165,220 @@ class LeaderboardPodiumItem extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             // Taç / Rozet İkonu
-          Container(
-            padding: EdgeInsets.all(isCenter ? 6 : 4),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: LinearGradient(
-                colors: gradientColors,
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: glowColor,
-                  blurRadius: isCenter ? 12 : 6,
-                  offset: const Offset(0, 2),
+            Container(
+              padding: EdgeInsets.all(isCenter ? 6 : 4),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: LinearGradient(
+                  colors: gradientColors,
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
                 ),
-              ],
-            ),
-            child: Icon(
-              rankIcon,
-              size: isCenter ? 20 : 15,
-              color: index == 1 ? Colors.blueGrey.shade800 : Colors.white,
-            ),
-          ),
-          const SizedBox(height: 4),
-
-          // Avatar & Glow Çerçevesi
-          Stack(
-            alignment: Alignment.center,
-            children: [
-              Container(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: LinearGradient(
-                    colors: gradientColors,
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
+                boxShadow: [
+                  BoxShadow(
+                    color: glowColor,
+                    blurRadius: isCenter ? 12 : 6,
+                    offset: const Offset(0, 2),
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: glowColor,
-                      blurRadius: isCenter ? 16 : 8,
-                      spreadRadius: isCenter ? 2 : 0,
-                    ),
-                  ],
-                ),
-                padding: const EdgeInsets.all(3),
-                child: CircleAvatar(
-                  radius: avatarRadius,
-                  backgroundImage: hasAvatar
-                      ? ResizeImage(
-                          NetworkImage(avatarUrl),
-                          width: (avatarRadius * 3).toInt(),
-                          height: (avatarRadius * 3).toInt(),
-                        )
-                      : null,
-                  onBackgroundImageError: hasAvatar ? (_, __) {} : null,
-                  backgroundColor: isDark
-                      ? const Color(0xFF2C2C3E)
-                      : Colors.white,
-                  child: !hasAvatar
-                      ? Text(
-                          name.isNotEmpty ? name[0].toUpperCase() : '?',
-                          style: TextStyle(
-                            fontSize: avatarRadius * 0.9,
-                            fontWeight: FontWeight.w900,
-                            color: color,
-                          ),
-                        )
-                      : null,
-                ),
+                ],
               ),
-              if (isMe)
-                Positioned(
-                  bottom: 0,
-                  child: Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFF6200EE), Color(0xFFFF2A6D)],
-                      ),
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: Colors.white, width: 1),
-                    ),
-                    child: Text(
-                      context.l10n.leaderboardYou.toUpperCase(),
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 9,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 0.5,
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: 6),
-
-          // İsim
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 2),
-            child: Text(
-              name,
-              style: TextStyle(
-                fontWeight: isCenter ? FontWeight.w900 : FontWeight.bold,
-                fontSize: isCenter ? 13 : 11,
-                color: isDark ? Colors.white : Colors.black87,
-              ),
-              overflow: TextOverflow.ellipsis,
-              maxLines: 1,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          const SizedBox(height: 2),
-
-          // Puan Hapı
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-            decoration: BoxDecoration(
-              color: isDark
-                  ? Colors.white.withValues(alpha: 0.08)
-                  : Colors.black.withValues(alpha: 0.05),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: color.withValues(alpha: 0.35),
-                width: 1,
+              child: Icon(
+                rankIcon,
+                size: isCenter ? 20 : 15,
+                color: index == 1 ? Colors.blueGrey.shade800 : Colors.white,
               ),
             ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
+            const SizedBox(height: 4),
+
+            // Avatar & Glow Çerçevesi
+            Stack(
+              alignment: Alignment.center,
               children: [
-                Icon(
-                  Icons.star_rounded,
-                  size: isCenter ? 13 : 11,
-                  color: color,
-                ),
-                const SizedBox(width: 3),
-                Text(
-                  '$score P',
-                  style: TextStyle(
-                    color: color,
-                    fontWeight: FontWeight.w900,
-                    fontSize: isCenter ? 12 : 10,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 8),
-
-          // Podyum Basamak Sütunu (3D Efektli & Şampiyonluk Numaralı)
-          Container(
-            height: pedestalHeight,
-            width: double.infinity,
-            decoration: BoxDecoration(
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: isDark
-                    ? [
-                        gradientColors.first.withValues(alpha: isCenter ? 0.40 : 0.25),
-                        gradientColors.last.withValues(alpha: isCenter ? 0.15 : 0.08),
-                      ]
-                    : [
-                        gradientColors.first.withValues(alpha: isCenter ? 0.70 : 0.50),
-                        gradientColors.last.withValues(alpha: isCenter ? 0.35 : 0.20),
-                      ],
-              ),
-              border: Border.all(
-                color: color.withValues(alpha: isDark ? 0.35 : 0.55),
-                width: isCenter ? 2.0 : 1.5,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: glowColor.withValues(alpha: isDark ? 0.2 : 0.15),
-                  blurRadius: 10,
-                  offset: const Offset(0, -2),
-                ),
-              ],
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  '${index + 1}',
-                  style: TextStyle(
-                    fontSize: isCenter ? 32 : 24,
-                    fontWeight: FontWeight.w900,
-                    color: isDark
-                        ? Colors.white.withValues(alpha: isCenter ? 0.95 : 0.8)
-                        : Colors.white,
-                    shadows: [
-                      Shadow(
-                        color: Colors.black.withValues(alpha: 0.4),
-                        blurRadius: 4,
-                        offset: const Offset(0, 2),
+                Container(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: LinearGradient(
+                      colors: gradientColors,
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: glowColor,
+                        blurRadius: isCenter ? 16 : 8,
+                        spreadRadius: isCenter ? 2 : 0,
                       ),
                     ],
                   ),
+                  padding: const EdgeInsets.all(3),
+                  child: CircleAvatar(
+                    radius: avatarRadius,
+                    backgroundImage: hasAvatar
+                        ? ResizeImage(
+                            NetworkImage(avatarUrl),
+                            width: (avatarRadius * 3).toInt(),
+                            height: (avatarRadius * 3).toInt(),
+                          )
+                        : null,
+                    onBackgroundImageError: hasAvatar ? (_, __) {} : null,
+                    backgroundColor:
+                        isDark ? const Color(0xFF2C2C3E) : Colors.white,
+                    child: !hasAvatar
+                        ? Text(
+                            name.isNotEmpty ? name[0].toUpperCase() : '?',
+                            style: TextStyle(
+                              fontSize: avatarRadius * 0.9,
+                              fontWeight: FontWeight.w900,
+                              color: color,
+                            ),
+                          )
+                        : null,
+                  ),
                 ),
+                if (isMe)
+                  Positioned(
+                    bottom: 0,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 6, vertical: 2),
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFF6200EE), Color(0xFFFF2A6D)],
+                        ),
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: Colors.white, width: 1),
+                      ),
+                      child: Text(
+                        context.l10n.leaderboardYou.toUpperCase(),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 9,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 0.5,
+                        ),
+                      ),
+                    ),
+                  ),
               ],
             ),
-          ),
-        ],
+            const SizedBox(height: 6),
+
+            // İsim
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 2),
+              child: Text(
+                name,
+                style: TextStyle(
+                  fontWeight: isCenter ? FontWeight.w900 : FontWeight.bold,
+                  fontSize: isCenter ? 13 : 11,
+                  color: isDark ? Colors.white : Colors.black87,
+                ),
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
+                textAlign: TextAlign.center,
+              ),
+            ),
+            const SizedBox(height: 2),
+
+            // Puan Hapı
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+              decoration: BoxDecoration(
+                color: isDark
+                    ? Colors.white.withValues(alpha: 0.08)
+                    : Colors.black.withValues(alpha: 0.05),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                  color: color.withValues(alpha: 0.35),
+                  width: 1,
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.star_rounded,
+                    size: isCenter ? 13 : 11,
+                    color: color,
+                  ),
+                  const SizedBox(width: 3),
+                  Text(
+                    '$score P',
+                    style: TextStyle(
+                      color: color,
+                      fontWeight: FontWeight.w900,
+                      fontSize: isCenter ? 12 : 10,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+
+            // Podyum Basamak Sütunu (3D Efektli & Şampiyonluk Numaralı)
+            Container(
+              height: pedestalHeight,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(16)),
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: isDark
+                      ? [
+                          gradientColors.first
+                              .withValues(alpha: isCenter ? 0.40 : 0.25),
+                          gradientColors.last
+                              .withValues(alpha: isCenter ? 0.15 : 0.08),
+                        ]
+                      : [
+                          gradientColors.first
+                              .withValues(alpha: isCenter ? 0.70 : 0.50),
+                          gradientColors.last
+                              .withValues(alpha: isCenter ? 0.35 : 0.20),
+                        ],
+                ),
+                border: Border.all(
+                  color: color.withValues(alpha: isDark ? 0.35 : 0.55),
+                  width: isCenter ? 2.0 : 1.5,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: glowColor.withValues(alpha: isDark ? 0.2 : 0.15),
+                    blurRadius: 10,
+                    offset: const Offset(0, -2),
+                  ),
+                ],
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    '${index + 1}',
+                    style: TextStyle(
+                      fontSize: isCenter ? 32 : 24,
+                      fontWeight: FontWeight.w900,
+                      color: isDark
+                          ? Colors.white
+                              .withValues(alpha: isCenter ? 0.95 : 0.8)
+                          : Colors.white,
+                      shadows: [
+                        Shadow(
+                          color: Colors.black.withValues(alpha: 0.4),
+                          blurRadius: 4,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
   }
 }
 
@@ -440,7 +447,8 @@ class LeaderboardUserCard extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: isMe
-                ? const Color(0xFF6200EE).withValues(alpha: isDark ? 0.35 : 0.20)
+                ? const Color(0xFF6200EE)
+                    .withValues(alpha: isDark ? 0.35 : 0.20)
                 : Colors.black.withValues(alpha: isDark ? 0.25 : 0.05),
             blurRadius: isMe ? 14 : 8,
             offset: const Offset(0, 3),
@@ -480,7 +488,8 @@ class LeaderboardUserCard extends StatelessWidget {
                             : Colors.black.withValues(alpha: 0.04)),
                     border: isTopTen
                         ? Border.all(
-                            color: const Color(0xFF7C4DFF).withValues(alpha: 0.6),
+                            color:
+                                const Color(0xFF7C4DFF).withValues(alpha: 0.6),
                             width: 1.2,
                           )
                         : null,
@@ -491,7 +500,9 @@ class LeaderboardUserCard extends StatelessWidget {
                       fontWeight: FontWeight.w900,
                       color: isTopTen
                           ? const Color(0xFF9E7BFF)
-                          : (isDark ? Colors.grey.shade400 : Colors.grey.shade700),
+                          : (isDark
+                              ? Colors.grey.shade400
+                              : Colors.grey.shade700),
                       fontSize: 15,
                     ),
                   ),
@@ -518,8 +529,7 @@ class LeaderboardUserCard extends StatelessWidget {
                             height: 80,
                           )
                         : null,
-                    onBackgroundImageError:
-                        hasAvatar ? (_, __) {} : null,
+                    onBackgroundImageError: hasAvatar ? (_, __) {} : null,
                     backgroundColor:
                         Theme.of(context).primaryColor.withValues(alpha: 0.18),
                     child: !hasAvatar
@@ -563,7 +573,10 @@ class LeaderboardUserCard extends StatelessWidget {
                                   horizontal: 7, vertical: 2),
                               decoration: BoxDecoration(
                                 gradient: const LinearGradient(
-                                  colors: [Color(0xFF6200EE), Color(0xFFFF2A6D)],
+                                  colors: [
+                                    Color(0xFF6200EE),
+                                    Color(0xFFFF2A6D)
+                                  ],
                                 ),
                                 borderRadius: BorderRadius.circular(8),
                               ),
@@ -594,7 +607,9 @@ class LeaderboardUserCard extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
-                              color: isDark ? Colors.grey.shade400 : Colors.grey.shade700,
+                              color: isDark
+                                  ? Colors.grey.shade400
+                                  : Colors.grey.shade700,
                             ),
                           ),
                         ],

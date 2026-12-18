@@ -1,6 +1,6 @@
 // lib/widgets/feedback_dialog.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:geogame/services/auth_service.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';

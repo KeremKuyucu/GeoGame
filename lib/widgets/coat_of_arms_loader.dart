@@ -1,6 +1,6 @@
 // lib/widgets/coat_of_arms_loader.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Arma (Coat of Arms) görsellerini yükleyen yardımcı widget.
 class CoatOfArmsLoader {

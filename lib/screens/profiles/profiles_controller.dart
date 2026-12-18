@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:geogame/models/game_metadata.dart';
@@ -161,7 +161,8 @@ class ProfilesController {
     for (var type in GameType.values) {
       final String mode = type.key;
       final dynamic rawModeStat = modesData[mode];
-      final modeStat = rawModeStat is Map ? Map<String, dynamic>.from(rawModeStat) : {};
+      final modeStat =
+          rawModeStat is Map ? Map<String, dynamic>.from(rawModeStat) : {};
 
       result['score_$mode'] = modeStat['score'] ?? 0;
       result['${mode}_correct'] = modeStat['correct'] ?? 0;

@@ -1,5 +1,5 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:geogame/models/countries.dart';
 import 'package:geogame/models/game/border_path_data.dart';

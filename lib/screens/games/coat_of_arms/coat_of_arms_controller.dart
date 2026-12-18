@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:geogame/models/countries.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
@@ -27,8 +27,8 @@ class CoatOfArmsGameController {
   Color get accentColor => const Color(0xFF7B1FA2);
 
   String get targetCoatOfArmsUrl => Country.targetCountry.coatOfArmsUrl;
-  String get targetCountryName =>
-      Country.targetCountry.getLocalizedName(SettingsController.settings.language);
+  String get targetCountryName => Country.targetCountry
+      .getLocalizedName(SettingsController.settings.language);
 
   bool get isButtonMode => SettingsController.gameFilter.isButtonMode;
 

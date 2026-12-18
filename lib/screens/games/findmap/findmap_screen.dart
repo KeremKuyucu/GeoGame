@@ -1,6 +1,6 @@
 import 'dart:math';
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:vector_math/vector_math_64.dart' as vector;
 import 'package:geogame/screens/settings/settings_controller.dart';
@@ -327,7 +327,8 @@ class _FindMapGameState extends State<FindMapGame>
       });
     }
 
-    final String? targetIso = _showHint ? _controller.targetCountry?.iso3 : null;
+    final String? targetIso =
+        _showHint ? _controller.targetCountry?.iso3 : null;
     final Path? targetPath =
         targetIso != null ? _controller.transformedPaths[targetIso] : null;
 

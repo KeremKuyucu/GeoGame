@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:theme_mode_builder/theme_mode_builder.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:geogame/models/app_settings.dart';
 import 'package:geogame/models/countries.dart';
@@ -19,6 +18,8 @@ export 'package:geogame/models/countries.dart' show GameFilter;
 class SettingsController {
   static AppSettings settings = AppSettings();
   static GameFilter gameFilter = GameFilter();
+  static final ValueNotifier<ThemeMode> themeModeNotifier =
+      ValueNotifier<ThemeMode>(ThemeMode.system);
   static String get language => settings.language;
   static List<Country> get filteredCountries => Country.filter(gameFilter);
 
@@ -70,20 +71,19 @@ class SettingsController {
   void setButtonMode(bool value) =>
       _save(() => gameFilter.isButtonMode = value);
 
-
   static Future<void> applyTheme([String? mode]) async {
     final theme = mode ?? settings.themeMode;
     try {
       switch (theme) {
         case 'dark':
-          await ThemeModeBuilderConfig.setDark();
+          themeModeNotifier.value = ThemeMode.dark;
           break;
         case 'light':
-          await ThemeModeBuilderConfig.setLight();
+          themeModeNotifier.value = ThemeMode.light;
           break;
         case 'system':
         default:
-          await ThemeModeBuilderConfig.setSystem();
+          themeModeNotifier.value = ThemeMode.system;
           break;
       }
     } catch (e) {
@@ -110,14 +110,21 @@ class SettingsController {
     await Localization.setLocale(normalized);
   }
 
-  void setEuropeFilter(bool value) => _updatePool(() => gameFilter.europe = value);
+  void setEuropeFilter(bool value) =>
+      _updatePool(() => gameFilter.europe = value);
   void setAsiaFilter(bool value) => _updatePool(() => gameFilter.asia = value);
-  void setAfricaFilter(bool value) => _updatePool(() => gameFilter.africa = value);
-  void setNorthAmericaFilter(bool value) => _updatePool(() => gameFilter.northAmerica = value);
-  void setSouthAmericaFilter(bool value) => _updatePool(() => gameFilter.southAmerica = value);
-  void setOceaniaFilter(bool value) => _updatePool(() => gameFilter.oceania = value);
-  void setAntarcticaFilter(bool value) => _updatePool(() => gameFilter.antarctic = value);
-  void setIncludeNonUN(bool value) => _updatePool(() => gameFilter.includeNonUN = value);
+  void setAfricaFilter(bool value) =>
+      _updatePool(() => gameFilter.africa = value);
+  void setNorthAmericaFilter(bool value) =>
+      _updatePool(() => gameFilter.northAmerica = value);
+  void setSouthAmericaFilter(bool value) =>
+      _updatePool(() => gameFilter.southAmerica = value);
+  void setOceaniaFilter(bool value) =>
+      _updatePool(() => gameFilter.oceania = value);
+  void setAntarcticaFilter(bool value) =>
+      _updatePool(() => gameFilter.antarctic = value);
+  void setIncludeNonUN(bool value) =>
+      _updatePool(() => gameFilter.includeNonUN = value);
 
   static void _save(void Function() update) {
     update();
@@ -194,7 +201,8 @@ class SettingsController {
   }
 
   Future<void> openWebsite() => launchURL('https://geogame.keremkuyucu.com.tr');
-  Future<void> openGitHub() => launchURL('https://github.com/KeremKuyucu/GeoGame');
+  Future<void> openGitHub() =>
+      launchURL('https://github.com/KeremKuyucu/GeoGame');
 
   void showFeedbackDialog(BuildContext context) {
     showDialog(

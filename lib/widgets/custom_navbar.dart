@@ -1,5 +1,5 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:geogame/l10n/l10n.dart';
 
 /// Modern Yüzen Cam (Floating Glassmorphism) Navigasyon Barı
@@ -16,8 +16,10 @@ class CustomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final activeColor = isDark ? const Color(0xFFBB86FC) : const Color(0xFF6200EE);
-    final inactiveColor = isDark ? const Color(0xFF8E8E96) : const Color(0xFF6C6C74);
+    final activeColor =
+        isDark ? const Color(0xFFBB86FC) : const Color(0xFF6200EE);
+    final inactiveColor =
+        isDark ? const Color(0xFF8E8E96) : const Color(0xFF6C6C74);
 
     final l10n = context.l10n;
     final items = [
@@ -87,7 +89,8 @@ class CustomNavBar extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(vertical: 4),
                         decoration: BoxDecoration(
                           color: isSelected
-                              ? activeColor.withValues(alpha: isDark ? 0.18 : 0.12)
+                              ? activeColor.withValues(
+                                  alpha: isDark ? 0.18 : 0.12)
                               : Colors.transparent,
                           borderRadius: BorderRadius.circular(22),
                         ),

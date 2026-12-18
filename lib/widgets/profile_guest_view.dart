@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/game_log_service.dart';
@@ -88,7 +88,8 @@ class ProfilesGuestView extends StatelessWidget {
                             : Colors.teal.shade50.withValues(alpha: 0.7),
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(
-                          color: Colors.teal.withValues(alpha: isDark ? 0.35 : 0.45),
+                          color: Colors.teal
+                              .withValues(alpha: isDark ? 0.35 : 0.45),
                           width: 1.5,
                         ),
                       ),
@@ -128,7 +129,9 @@ class ProfilesGuestView extends StatelessWidget {
                                       : context.l10n.profileGuestScoreInfo,
                                   style: TextStyle(
                                     fontSize: 12.5,
-                                    color: isDark ? Colors.grey.shade300 : Colors.grey.shade700,
+                                    color: isDark
+                                        ? Colors.grey.shade300
+                                        : Colors.grey.shade700,
                                     height: 1.35,
                                   ),
                                 ),
@@ -149,7 +152,8 @@ class ProfilesGuestView extends StatelessWidget {
                     icon: const Icon(Icons.login_rounded),
                     label: Text(
                       context.l10n.authLogin,
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                      style: const TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.bold),
                     ),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.teal,
