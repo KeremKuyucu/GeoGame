@@ -9,12 +9,14 @@ belirlenen kanala (internal, alpha, beta, production) dağıtır.
 """
 
 import argparse
+import base64
+import json
 import os
 import re
 import socket
 import sys
 import time
-from typing import List, Dict, Optional
+from typing import Dict, List, Optional
 
 try:
     from google.oauth2 import service_account
@@ -42,14 +44,14 @@ def parse_release_notes(notes_file: str) -> List[Dict[str, str]]:
         return []
 
     try:
-        with open(notes_file, "r", encoding="utf-8") as f:
+        with open(notes_file, "r", encoding="utf-8-sig") as f:
             content = f.read()
     except Exception as e:
         print(f"   [!] UYARI: Sürüm notu dosyası okunamadı: {e}")
         return []
 
-    # <en-US>...</en-US> etiketlerini eşleştir
-    pattern = r"<([a-zA-Z]{2}-[a-zA-Z]{2})>\s*(.*?)\s*</\1>"
+    # <en-US>, <tr-TR>, <es-419>, <zh-Hans-CN> gibi BCP-47 etiketlerini eşleştir
+    pattern = r"<([a-zA-Z]{2,3}-(?:[a-zA-Z]{2,4}|[0-9]{3})(?:-[a-zA-Z0-9]{2,4})?)>\s*(.*?)\s*</\1>"
     matches = re.findall(pattern, content, re.DOTALL)
 
     release_notes = []
@@ -83,14 +85,13 @@ def load_service_account_info(service_account_path: str) -> Dict:
     if raw_bytes.startswith(b"\xef\xbb\xbf"):
         raw_bytes = raw_bytes[3:]
     elif raw_bytes.startswith(b"\xff\xfe"):
-        raw_bytes = raw_bytes[2:].decode("utf-16", errors="replace").encode("utf-8")
+        raw_bytes = raw_bytes[2:].decode("utf-16-le", errors="replace").encode("utf-8")
     elif raw_bytes.startswith(b"\xfe\xff"):
         raw_bytes = raw_bytes[2:].decode("utf-16-be", errors="replace").encode("utf-8")
 
     text = raw_bytes.decode("utf-8-sig", errors="replace").strip().lstrip("\ufeff")
 
     if not text.startswith("{"):
-        import base64
         try:
             decoded = base64.b64decode(text).decode("utf-8-sig", errors="replace").strip().lstrip("\ufeff")
             if decoded.startswith("{"):
@@ -98,7 +99,6 @@ def load_service_account_info(service_account_path: str) -> Dict:
         except Exception:
             pass
 
-    import json
     return json.loads(text)
 
 
@@ -126,6 +126,11 @@ def upload_aab(
     if not os.path.isfile(aab_path):
         print(f"[X] HATA: AAB dosyası bulunamadı: {aab_path}", file=sys.stderr)
         return 1
+
+    if status == "inProgress":
+        if user_fraction is None or not (0.0 < user_fraction < 1.0):
+            print("[X] HATA: --status inProgress için --user-fraction değeri 0.0 ile 1.0 arasında olmalıdır.", file=sys.stderr)
+            return 1
 
     # Soket zaman aşımını genişlet (60s yerine 300s)
     socket.setdefaulttimeout(timeout)
@@ -181,7 +186,7 @@ def upload_aab(
                 if upload_status:
                     pct = int(upload_status.progress() * 100)
                     if pct != last_pct:
-                        uploaded_mb = getattr(upload_status, 'resumable_progress', 0) / (1024 * 1024)
+                        uploaded_mb = getattr(upload_status, "resumable_progress", 0) / (1024 * 1024)
                         if uploaded_mb > 0:
                             print(f"   ... Yükleme: %{pct} ({uploaded_mb:.1f} / {file_size_mb:.1f} MB)", flush=True)
                         else:
@@ -214,6 +219,10 @@ def upload_aab(
             print(f"   ... Yükleme: %100 ({file_size_mb:.1f} / {file_size_mb:.1f} MB)", flush=True)
 
         version_code = response.get("versionCode") if isinstance(response, dict) else None
+        if version_code is None:
+            print(f"[X] HATA: Google Play API yanıtından versionCode alınamadı: {response}", file=sys.stderr)
+            return 1
+
         print(f"   [OK] AAB başarıyla yüklendi! Sürüm Kodu (VersionCode): {version_code}")
 
         # 3. Sürüm notlarını hazırla
@@ -263,11 +272,9 @@ def upload_aab(
     except HttpError as e:
         print(f"\n[X] Google Play API Hatası (HTTP {e.resp.status})", flush=True)
         try:
-            import json
             err_data = json.loads(e.content.decode("utf-8"))
             err_obj = err_data.get("error", {})
             err_msg = err_obj.get("message", str(e))
-            err_status = err_obj.get("status", "")
             print(f"   Hata Mesajı: {err_msg}")
         except Exception:
             print(f"   Detay: {e}")
@@ -306,8 +313,8 @@ def main():
     )
     parser.add_argument(
         "--package-name",
-        default="com.keremkuyucu.geogame",
-        help="Uygulama paket adı (Varsayılan: com.keremkuyucu.geogame)"
+        required=True,
+        help="Uygulama paket adı (ör: com.keremkuyucu.geogame)"
     )
     parser.add_argument(
         "--track",
