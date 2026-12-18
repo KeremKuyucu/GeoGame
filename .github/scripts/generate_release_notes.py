@@ -11,6 +11,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -31,26 +32,32 @@ def get_current_version() -> str:
 
 def get_git_context(version: str) -> tuple[str, str, str]:
     """
-    Hedef sürümden önceki son tag'i ve iki sürüm arasındaki
+    Hedef sürümden önceki son ulaşılabilir tag'i ve iki sürüm arasındaki
     detaylı commit geçmişini ve dosya diff istatistiklerini döndürür.
     Returns: (last_tag, commit_log, diff_stat)
     """
     last_tag = ""
-    target_tags = {f"v{version}", version}
+    base_ver = version.split("+")[0].lstrip("v")
+    target_prefixes = (f"v{base_ver}", base_ver)
+
+    def is_target_tag(tag_name: str) -> bool:
+        clean = tag_name.strip()
+        if clean in target_prefixes:
+            return True
+        return any(clean.startswith(f"{p}+") for p in target_prefixes)
 
     try:
-        # Tarihe göre sıralı tag listesini al
-        all_tags = subprocess.check_output(
-            ["git", "tag", "--sort=-creatordate"],
+        # HEAD'in atalarındaki tag'leri en yeniden eskiye listele (kopuk/eski branch tag'lerini eler)
+        merged_tags = subprocess.check_output(
+            ["git", "tag", "--merged", "HEAD", "--sort=-creatordate"],
             cwd=PROJECT_ROOT,
             stderr=subprocess.DEVNULL,
             text=True
         ).strip().splitlines()
 
-        # Hedef sürüm tag'i hariç en güncel önceki tag'i bul
-        for t in all_tags:
+        for t in merged_tags:
             t = t.strip()
-            if t and t not in target_tags:
+            if t and not is_target_tag(t):
                 last_tag = t
                 break
     except Exception:
@@ -58,7 +65,7 @@ def get_git_context(version: str) -> tuple[str, str, str]:
 
     if not last_tag:
         try:
-            # Fallback: HEAD'in bir önceki ebeveynine göre en yakın tag
+            # Fallback: HEAD^'ten itibaren ulaşılabilir en yakın tag
             last_tag = subprocess.check_output(
                 ["git", "describe", "--tags", "--abbrev=0", "HEAD^"],
                 cwd=PROJECT_ROOT,
@@ -76,10 +83,10 @@ def get_git_context(version: str) -> tuple[str, str, str]:
         rev_range = "HEAD~15..HEAD"
         print("[*] No previous tag detected; inspecting recent commits (HEAD~15..HEAD)")
 
-    # 1. Commit Log (Başlık + gövde açıklamaları)
+    # 1. Commit Log (Yan dalları ve devasa geçmiş dökümlerini önlemek için --first-parent ve -n 50)
     try:
         commit_log = subprocess.check_output(
-            ["git", "log", rev_range, "--format=- %s%n  %b", "--no-merges"],
+            ["git", "log", rev_range, "--first-parent", "-n", "50", "--format=- %s%n  %b", "--no-merges"],
             cwd=PROJECT_ROOT,
             stderr=subprocess.DEVNULL,
             text=True
@@ -87,7 +94,7 @@ def get_git_context(version: str) -> tuple[str, str, str]:
     except Exception:
         try:
             commit_log = subprocess.check_output(
-                ["git", "log", "-n", "15", "--format=- %s%n  %b", "--no-merges"],
+                ["git", "log", "-n", "15", "--first-parent", "--format=- %s%n  %b", "--no-merges"],
                 cwd=PROJECT_ROOT,
                 stderr=subprocess.DEVNULL,
                 text=True
@@ -162,22 +169,22 @@ You MUST strictly follow the format, style, and tone of this official repository
 
 Strict Rules for GitHub Notes:
 1. English ONLY:
-   - Generate release notes purely in English. Do NOT include any Turkish section, translations, or separators.
+  - Generate release notes purely in English. Do NOT include any Turkish section, translations, or separators.
 2. Title Format:
-   - Start directly with: "## <Short Release Title in English>" (e.g., "## Architecture Refactoring & Build Automation").
-   - DO NOT repeat or include the version number (e.g., do NOT write "GeoGame v{version}" or "Version {version}") in the title or anywhere in the body, as GitHub Release already displays the version number in its header.
+  - Start directly with: "## <Short Release Title in English>" (e.g., "## Architecture Refactoring & Build Automation").
+  - DO NOT repeat or include the version number (e.g., do NOT write "GeoGame v{version}" or "Version {version}") in the title or anywhere in the body, as GitHub Release already displays the version number in its header.
 3. Categories and Order:
-   - "> **⚠️ Breaking Changes**":
-     - Place this blockquote at the very top ONLY if there are breaking changes (e.g., breaking API alterations, migration requirements, minimum SDK bumps):
+  - "> **⚠️ Breaking Changes**":
+    - Place this blockquote at the very top ONLY if there are breaking changes (e.g., breaking API alterations, migration requirements, minimum SDK bumps):
        > **⚠️ Breaking Changes**
        > - Description of breaking change
-     - CRITICAL: If there are NO breaking changes, COMPLETELY OMIT AND SKIP this block entirely. Do NOT output the header, do NOT write "(if any)", and do NOT write "None".
-   - "### 🚀 Features & Improvements":
-     - Group into bold topic categories (e.g., "* **Feature or Improvement Name:**").
-     - Include detailed sub-bullets explaining the technical architecture, key classes/files, and user impact.
-     - DO NOT invent generic filler (such as "minor UI glitches" or "routine maintenance") if specific features or workflows were added in the commits!
-   - "### 🐛 Bug Fixes":
-     - Specific bug fixes with brief cause and resolution. If none, write "* None."
+- CRITICAL: If there are NO breaking changes, COMPLETELY OMIT AND SKIP this block entirely. Do NOT output the header, do NOT write "(if any)", and do NOT write "None".
+- "### 🚀 Features & Improvements":
+  - Group into bold topic categories (e.g., "* **Feature or Improvement Name:**").
+  - Include detailed sub-bullets explaining the technical architecture, key classes/files, and user impact.
+  - DO NOT invent generic filler (such as "minor UI glitches" or "routine maintenance") if specific features or workflows were added in the commits!
+- "### 🐛 Bug Fixes":
+  - Specific bug fixes with brief cause and resolution. If none, write "* None."
 4. Do NOT output instruction remnants such as "(if any)" or "(varsa)".
 
 ============================================================
@@ -229,15 +236,25 @@ Respond ONLY with a valid JSON object with exactly two keys:
             data=json.dumps(payload).encode("utf-8"),
             headers={"Content-Type": "application/json"}
         )
-        try:
-            with urllib.request.urlopen(req, timeout=45) as resp:
-                resp_json = json.loads(resp.read().decode("utf-8"))
-                text_content = resp_json["candidates"][0]["content"]["parts"][0]["text"]
-                data = json.loads(text_content)
-                return data["github_notes"].strip(), data["play_store_notes"].strip()
-        except Exception as e:
-            last_error = e
-            print(f"[!] Model {model} request failed: {e}. Trying fallback if available...")
+        for attempt in range(2):
+            try:
+                with urllib.request.urlopen(req, timeout=90) as resp:
+                    resp_json = json.loads(resp.read().decode("utf-8"))
+                    text_content = resp_json["candidates"][0]["content"]["parts"][0]["text"]
+                    data = json.loads(text_content)
+                    return data["github_notes"].strip(), data["play_store_notes"].strip()
+            except urllib.error.HTTPError as e:
+                last_error = e
+                print(f"[!] Model {model} (attempt {attempt + 1}) failed: {e}")
+                if e.code in (429, 500, 503) and attempt == 0:
+                    print("[*] Temporary server/rate limit error. Waiting 10 seconds before retry...")
+                    time.sleep(10)
+                    continue
+                break
+            except Exception as e:
+                last_error = e
+                print(f"[!] Model {model} (attempt {attempt + 1}) failed: {e}. Trying fallback if available...")
+                break
 
     raise RuntimeError(f"Gemini API request failed on all models: {last_error}")
 
