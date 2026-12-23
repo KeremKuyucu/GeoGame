@@ -132,6 +132,7 @@
   "gameFindmapHideHint": "Скрыть подсказку",
   "gameFindmapShowHint": "Показать подсказку",
   "gameFindmapResetView": "Сбросить вид",
+  "gameFindmapWebPerformanceWarning": "Пожалуйста, установите приложение для лучшей производительности.",
   "directionsNorth": "Север",
   "directionsNorthEast": "Северо-восток",
   "directionsEast": "Восток",
@@ -215,14 +216,5 @@
   "leaderboardYou": "Вы",
   "leaderboardYourRank": "Ваш рейтинг",
   "leaderboardTopPlayers": "Лучшие игроки",
-  "leaderboardPlayer": "Игрок",
-  "bonusActivated": "🎉 Бонус 2x к очкам активен! (добавлено 5 минут)",
-  "bonusAdNotReady": "Реклама загружается, повторите попытку чуть позже.",
-  "bonusTooltipActive": "Бонус 2x к очкам активен! Нажмите, чтобы продлить (+5 мин)",
-  "bonusTooltipInactive": "Посмотрите рекламу и получайте вдвое больше очков 5 минут!",
-  "settingsAdConsentNotRequired": "Форма согласия на рекламу по GDPR / ЕС в вашем регионе не требуется.",
-  "settingsGoogleAccount": "Аккаунт Google",
-  "gameBorderlineMapLoadError": "Не удалось загрузить данные карты",
-  "profileOfflineBadge": "Не в сети",
-  "profileOfflineBackupActive": "Локальное резервирование включено"
+  "leaderboardPlayer": "Игрок"
 }

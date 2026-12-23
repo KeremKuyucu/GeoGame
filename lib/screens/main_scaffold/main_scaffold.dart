@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import 'package:geogame/widgets/custom_navbar.dart';
 import 'package:geogame/app_routes.dart';

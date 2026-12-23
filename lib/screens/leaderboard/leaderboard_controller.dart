@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:geogame/models/game_metadata.dart';
@@ -60,8 +60,7 @@ class LeaderboardController {
       final Map<String, dynamic> userMap = {
         'rank': _toInt(row['rank']),
         'uid': row['uid']?.toString() ?? '',
-        'name': (row['full_name'] != null &&
-                row['full_name'].toString().trim().isNotEmpty)
+        'name': (row['full_name'] != null && row['full_name'].toString().trim().isNotEmpty)
             ? row['full_name'].toString()
             : Localization.current.leaderboardPlayer,
         'avatar_url': row['avatar_url']?.toString() ?? '',

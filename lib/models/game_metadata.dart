@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:geogame/l10n/generated/app_localizations.dart';
 
 enum GameType {
@@ -68,8 +68,7 @@ final List<GameMetadata> gameMetadataList = [
     iconData: Icons.location_city,
     rules: [
       GameRule(
-          icon: Icons.info_outline,
-          text: (l10n) => l10n.gameCapitalRuleWelcome),
+          icon: Icons.info_outline, text: (l10n) => l10n.gameCapitalRuleWelcome),
       GameRule(
           icon: Icons.videogame_asset,
           text: (l10n) => l10n.gameCapitalRuleHowToPlay),

@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/l10n/l10n.dart';
@@ -81,13 +81,10 @@ class _GameIntroScreenState extends State<GameIntroScreen>
 
   void _startAnimations() async {
     await Future.delayed(const Duration(milliseconds: 100));
-    if (!mounted) return;
     _iconController.forward();
     await Future.delayed(const Duration(milliseconds: 300));
-    if (!mounted) return;
     _contentController.forward();
     await Future.delayed(const Duration(milliseconds: 200));
-    if (!mounted) return;
     _rulesController.forward();
   }
 

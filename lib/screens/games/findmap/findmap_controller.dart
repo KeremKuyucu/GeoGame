@@ -1,5 +1,5 @@
 import 'dart:math';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:vector_math/vector_math_64.dart' as vector;
 
 import 'package:geogame/models/countries.dart';
@@ -72,9 +72,7 @@ class FindMapGameController {
     smallCountries.clear();
     smallCountryCenters.clear();
     transformedPaths.clear();
-    transformedPathBounds.clear();
     transformedSmallCountryCenters.clear();
-    combinedWorldPath = Path();
     _lastMapSize = null;
 
     for (var entry in countryPaths.entries) {
@@ -131,9 +129,7 @@ class FindMapGameController {
 
   Matrix4 mapMatrix = Matrix4.identity();
   Map<String, Path> transformedPaths = {};
-  Map<String, Rect> transformedPathBounds = {};
   Map<String, Offset> transformedSmallCountryCenters = {};
-  Path combinedWorldPath = Path();
   Size? _lastMapSize;
 
   void prepareMapMatrix(Size size) {
@@ -143,9 +139,7 @@ class FindMapGameController {
 
     _lastMapSize = size;
     transformedPaths.clear();
-    transformedPathBounds.clear();
     transformedSmallCountryCenters.clear();
-    combinedWorldPath = Path();
 
     Rect? combinedBounds;
     for (final bounds in _pathBounds.values) {
@@ -187,8 +181,6 @@ class FindMapGameController {
       // Transform Path
       final transformedPath = path.transform(mapMatrix.storage);
       transformedPaths[iso] = transformedPath;
-      transformedPathBounds[iso] = transformedPath.getBounds();
-      combinedWorldPath.addPath(transformedPath, Offset.zero);
 
       // Küçük ülke ise merkezini de transform et
       if (smallCountryCenters.containsKey(iso)) {

@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:geogame/l10n/l10n.dart';
 
 class CustomNotification extends StatelessWidget {
@@ -14,8 +14,7 @@ class CustomNotification extends StatelessWidget {
   // --- STATIC HELPER METHOD ---
   // Bu metot sayesinde uygulamanın herhangi bir yerinden tek satırda çağırabilirsin.
   // Kullanımı: CustomNotification.show(context, baslik: "Hata", metin: "Giriş başarısız");
-  static void show(BuildContext context,
-      {required String baslik, required String metin}) {
+  static void show(BuildContext context, {required String baslik, required String metin}) {
     showDialog(
       context: context,
       builder: (context) => CustomNotification(
@@ -36,8 +35,7 @@ class CustomNotification extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: Colors
-              .blue, // İstersen Theme.of(context).primaryColor yapabilirsin
+          color: Colors.blue, // İstersen Theme.of(context).primaryColor yapabilirsin
           borderRadius: BorderRadius.circular(10),
         ),
         child: Column(
@@ -45,10 +43,7 @@ class CustomNotification extends StatelessWidget {
           children: [
             Text(
               baslik,
-              style: const TextStyle(
-                  fontSize: 18,
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold),
+              style: const TextStyle(fontSize: 18, color: Colors.white, fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 10),

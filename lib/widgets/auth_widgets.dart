@@ -1,5 +1,5 @@
 import 'dart:ui';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/screens/auth/auth_controller.dart';

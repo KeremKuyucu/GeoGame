@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:geogame/services/auth_service.dart';
@@ -170,8 +170,7 @@ class _AuthPageState extends State<AuthPage>
                             icon: Icons.emoji_events_rounded,
                             iconColor: const Color(0xFFFFB74D),
                             title: context.l10n.authFeatureLeaderboardTitle,
-                            description:
-                                context.l10n.authFeatureLeaderboardDesc,
+                            description: context.l10n.authFeatureLeaderboardDesc,
                           ),
                           _AuthFeatureItem(
                             icon: Icons.cloud_done_rounded,

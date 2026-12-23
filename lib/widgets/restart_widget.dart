@@ -1,6 +1,6 @@
 // lib/widgets/restart_widget.dart
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class RestartWidget extends StatefulWidget {
   final Widget child;

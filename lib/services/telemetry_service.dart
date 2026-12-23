@@ -9,8 +9,8 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 class TelemetryService {
   static const String _uidKey = 'app_unique_id';
-  static const String _logApiUrl = 'https://kuyucu.dev/api/logs';
-  static const String _errorLogApiUrl = 'https://kuyucu.dev/api/error-logs';
+  static const String _logApiUrl = 'https://keremkuyucu.com.tr/api/logs';
+  static const String _errorLogApiUrl = 'https://keremkuyucu.com.tr/api/error-logs';
   static const Duration _requestTimeout = Duration(seconds: 5);
   static final http.Client _client = http.Client();
 
@@ -151,7 +151,7 @@ class TelemetryService {
     }
   }
 
-  /// Hata kayıtlarını 'https://kuyucu.dev/api/error-logs' uç noktasına gönderir.
+  /// Hata kayıtlarını 'https://keremkuyucu.com.tr/api/error-logs' uç noktasına gönderir.
   static Future<void> sendError({
     required String event,
     required String message,

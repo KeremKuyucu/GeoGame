@@ -33,6 +33,6 @@ GeoGame is licensed under the **GNU General Public License v3.0** (see [LICENSE]
 
 ## ⚖️ Legal & Privacy
 GeoGame uses the shared Kerem Kuyucu Authentication Service. For privacy, terms, and account deletion policies, please refer to the official pages:
-* [Privacy Policy](https://kuyucu.dev/auth/eng/privacy)
-* [Terms of Service](https://kuyucu.dev/auth/eng/tos)
-* [Delete Account](https://kuyucu.dev/auth/eng/delete-account)
+* [Privacy Policy](https://keremkuyucu.com.tr/auth/eng/privacy)
+* [Terms of Service](https://keremkuyucu.com.tr/auth/eng/tos)
+* [Delete Account](https://keremkuyucu.com.tr/auth/eng/delete-account)
