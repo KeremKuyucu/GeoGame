@@ -167,7 +167,6 @@
   "gameFindmapHideHint": "Hide Hint",
   "gameFindmapShowHint": "Show Hint",
   "gameFindmapResetView": "Reset View",
-  "gameFindmapWebPerformanceWarning": "Please install the app for better performance.",
   "directionsNorth": "North",
   "directionsNorthEast": "Northeast",
   "directionsEast": "East",
@@ -286,5 +285,14 @@
   "leaderboardYou": "You",
   "leaderboardYourRank": "Your Rank",
   "leaderboardTopPlayers": "Top Players",
-  "leaderboardPlayer": "Player"
+  "leaderboardPlayer": "Player",
+  "bonusActivated": "🎉 2x score bonus active! (+5 minutes added)",
+  "bonusAdNotReady": "The ad is loading, please try again shortly.",
+  "bonusTooltipActive": "2x score bonus active! Tap to extend it (+5 min)",
+  "bonusTooltipInactive": "Watch an ad and earn 2x points for 5 minutes!",
+  "settingsAdConsentNotRequired": "The GDPR / EU ad consent form is not required in your region.",
+  "settingsGoogleAccount": "Google Account",
+  "gameBorderlineMapLoadError": "Map data could not be loaded",
+  "profileOfflineBadge": "Offline",
+  "profileOfflineBackupActive": "Local backup active"
 }

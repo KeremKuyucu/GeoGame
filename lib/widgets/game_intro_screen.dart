@@ -81,10 +81,13 @@ class _GameIntroScreenState extends State<GameIntroScreen>
 
   void _startAnimations() async {
     await Future.delayed(const Duration(milliseconds: 100));
+    if (!mounted) return;
     _iconController.forward();
     await Future.delayed(const Duration(milliseconds: 300));
+    if (!mounted) return;
     _contentController.forward();
     await Future.delayed(const Duration(milliseconds: 200));
+    if (!mounted) return;
     _rulesController.forward();
   }
 

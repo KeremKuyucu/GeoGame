@@ -132,7 +132,6 @@
   "gameFindmapHideHint": "İpucunu Gizle",
   "gameFindmapShowHint": "İpucunu Göster",
   "gameFindmapResetView": "Görünümü Sıfırla",
-  "gameFindmapWebPerformanceWarning": "Kasma sorunları için lütfen uygulamayı yükleyin.",
   "directionsNorth": "Kuzey",
   "directionsNorthEast": "Kuzeydoğu",
   "directionsEast": "Doğu",
@@ -216,5 +215,14 @@
   "leaderboardYou": "Sen",
   "leaderboardYourRank": "Senin Sıralaman",
   "leaderboardTopPlayers": "Zirvedekiler",
-  "leaderboardPlayer": "Oyuncu"
+  "leaderboardPlayer": "Oyuncu",
+  "bonusActivated": "🎉 2x Puan Bonusu Aktif! (+5 dakika eklendi)",
+  "bonusAdNotReady": "Reklam hazırlanıyor, lütfen birazdan tekrar deneyin.",
+  "bonusTooltipActive": "2x Puan Bonusu Aktif! Süreyi uzatmak için dokun (+5 dk)",
+  "bonusTooltipInactive": "Ödüllü reklam izle, 5 dakika 2x puan kazan!",
+  "settingsAdConsentNotRequired": "Bulunduğunuz bölgede GDPR / AB reklam onay formu zorunlu değildir.",
+  "settingsGoogleAccount": "Google Hesabı",
+  "gameBorderlineMapLoadError": "Harita verisi yüklenemedi",
+  "profileOfflineBadge": "Çevrimdışı",
+  "profileOfflineBackupActive": "Yerel yedekleme aktif"
 }
