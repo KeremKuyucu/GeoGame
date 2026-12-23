@@ -94,6 +94,13 @@ To build and run the project locally:
 
 ---
 
+## 📦 Releases
+
+* **Testing:** Pushing a `v*` tag builds the app and publishes it to the Google Play internal track, a Vercel preview, and a GitHub pre-release.
+* **Production:** Run the **GeoGame – Promote to Production** workflow in GitHub Actions with the tested tag to release that build on Google Play, the live web app, and GitHub.
+
+---
+
 ## ⚖️ Legal & Privacy
 
 GeoGame uses the shared [Kerem Kuyucu Auth](https://kuyucu.dev/auth) service. All policies are maintained centrally:

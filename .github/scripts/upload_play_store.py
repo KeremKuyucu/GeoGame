@@ -6,6 +6,9 @@ Bu script, derlenen Android App Bundle (.aab) dosyasını Google Play Console'a
 Service Account kimlik doğrulaması ile otomatik olarak yükler, RELEASE_PLAY_STORE_*.md
 dosyasındaki çok dilli sürüm notlarını ayrıştırıp ilgili sürüme ekler ve
 belirlenen kanala (internal, alpha, beta, production) dağıtır.
+
+--promote-version-code ile yeni yükleme yapmadan, internal kanalında test edilmiş
+bir sürümü sürüm notlarıyla birlikte başka bir kanala geçirir.
 """
 
 import argparse
@@ -102,6 +105,101 @@ def load_service_account_info(service_account_path: str) -> Dict:
     return json.loads(text)
 
 
+def connect(service_account_path: str):
+    """Google Play API istemcisini oluşturur."""
+    print(">> Google Play Console Bağlantısı Kuruluyor...")
+    sa_info = load_service_account_info(service_account_path)
+    credentials = service_account.Credentials.from_service_account_info(
+        sa_info,
+        scopes=SCOPES
+    )
+    service = build("androidpublisher", "v3", credentials=credentials, cache_discovery=False)
+    print(f"   [OK] Kimlik doğrulandı: {sa_info.get('client_email', 'bilinmiyor')}")
+    return service
+
+
+def print_http_error(e: HttpError) -> None:
+    print(f"\n[X] Google Play API Hatası (HTTP {e.resp.status})", flush=True)
+    try:
+        err_data = json.loads(e.content.decode("utf-8"))
+        print(f"   Hata Mesajı: {err_data.get('error', {}).get('message', str(e))}")
+    except Exception:
+        print(f"   Detay: {e}")
+
+
+def discard_edit(service, package_name: str, edit_id: str) -> None:
+    """Commit edilmemiş açık bir edit kaldıysa temizler."""
+    try:
+        print("   [i] Açık kalan edit oturumu temizleniyor...")
+        service.edits().delete(packageName=package_name, editId=edit_id).execute()
+    except Exception:
+        pass
+
+
+def promote_version(
+    service_account_path: str,
+    package_name: str,
+    version_code: int,
+    track: str,
+    source_track: str = "internal",
+    timeout: int = DEFAULT_TIMEOUT_SECONDS
+) -> int:
+    """
+    source_track kanalındaki sürümü yeniden yüklemeden track kanalına geçirir.
+    Sürüm kaynak kanalda yayında değilse hiçbir şeyi değiştirmeden hata döner.
+    """
+    socket.setdefaulttimeout(timeout)
+    try:
+        service = connect(service_account_path)
+    except Exception as e:
+        print(f"[X] HATA: Kimlik doğrulama veya API bağlantısı başarısız: {e}", file=sys.stderr)
+        return 1
+
+    edit_id = None
+    try:
+        edit_id = service.edits().insert(packageName=package_name, body={}).execute(num_retries=3)["id"]
+        source = service.edits().tracks().get(
+            packageName=package_name,
+            editId=edit_id,
+            track=source_track
+        ).execute(num_retries=3)
+        tested = next(
+            (
+                r for r in source.get("releases", [])
+                if r.get("status") == "completed" and str(version_code) in r.get("versionCodes", [])
+            ),
+            None
+        )
+        if tested is None:
+            print(f"[X] HATA: v{version_code} '{source_track}' kanalında yayında değil; geçiş yapılmadı.", file=sys.stderr)
+            return 1
+
+        release_data = {"versionCodes": [str(version_code)], "status": "completed"}
+        if tested.get("releaseNotes"):
+            release_data["releaseNotes"] = tested["releaseNotes"]
+
+        print(f">> v{version_code}: '{source_track}' → '{track}' geçiriliyor...")
+        service.edits().tracks().update(
+            packageName=package_name,
+            editId=edit_id,
+            track=track,
+            body={"track": track, "releases": [release_data]}
+        ).execute(num_retries=3)
+        service.edits().commit(packageName=package_name, editId=edit_id).execute(num_retries=3)
+        edit_id = None
+        print(f"\n[OK] v{version_code} '{track}' kanalına geçirildi.")
+        return 0
+    except HttpError as e:
+        print_http_error(e)
+        return 1
+    except Exception as e:
+        print(f"\n[X] Beklenmeyen Hata: {e}", flush=True)
+        return 1
+    finally:
+        if edit_id:
+            discard_edit(service, package_name, edit_id)
+
+
 def upload_aab(
     service_account_path: str,
     package_name: str,
@@ -135,15 +233,8 @@ def upload_aab(
     # Soket zaman aşımını genişlet (60s yerine 300s)
     socket.setdefaulttimeout(timeout)
 
-    print(">> Google Play Console Bağlantısı Kuruluyor...")
     try:
-        sa_info = load_service_account_info(service_account_path)
-        credentials = service_account.Credentials.from_service_account_info(
-            sa_info,
-            scopes=SCOPES
-        )
-        service = build("androidpublisher", "v3", credentials=credentials, cache_discovery=False)
-        print(f"   [OK] Kimlik doğrulandı: {sa_info.get('client_email', 'bilinmiyor')}")
+        service = connect(service_account_path)
     except Exception as e:
         print(f"[X] HATA: Kimlik doğrulama veya API bağlantısı başarısız: {e}", file=sys.stderr)
         return 1
@@ -270,26 +361,14 @@ def upload_aab(
         return 0
 
     except HttpError as e:
-        print(f"\n[X] Google Play API Hatası (HTTP {e.resp.status})", flush=True)
-        try:
-            err_data = json.loads(e.content.decode("utf-8"))
-            err_obj = err_data.get("error", {})
-            err_msg = err_obj.get("message", str(e))
-            print(f"   Hata Mesajı: {err_msg}")
-        except Exception:
-            print(f"   Detay: {e}")
+        print_http_error(e)
         return 1
     except Exception as e:
         print(f"\n[X] Beklenmeyen Hata: {e}", flush=True)
         return 1
     finally:
-        # Commit edilmemiş açık bir edit kaldıysa temizle
         if edit_id:
-            try:
-                print("   [i] Açık kalan edit oturumu temizleniyor...")
-                service.edits().delete(packageName=package_name, editId=edit_id).execute()
-            except Exception:
-                pass
+            discard_edit(service, package_name, edit_id)
 
 
 def main():
@@ -301,10 +380,15 @@ def main():
     parser = argparse.ArgumentParser(
         description="Google Play Console AAB Yükleme ve Dağıtım Aracı"
     )
-    parser.add_argument(
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument(
         "--aab",
-        required=True,
         help="Yüklenecek .aab dosyasının yolu"
+    )
+    source.add_argument(
+        "--promote-version-code",
+        type=int,
+        help="Yükleme yapmadan internal kanalından --track kanalına geçirilecek sürüm kodu"
     )
     parser.add_argument(
         "--service-account",
@@ -357,6 +441,15 @@ def main():
     )
 
     args = parser.parse_args()
+
+    if args.promote_version_code is not None:
+        sys.exit(promote_version(
+            service_account_path=args.service_account,
+            package_name=args.package_name,
+            version_code=args.promote_version_code,
+            track=args.track,
+            timeout=args.timeout
+        ))
 
     exit_code = upload_aab(
         service_account_path=args.service_account,
