@@ -208,6 +208,7 @@ class LeaderboardController {
           final isDark = Theme.of(context).brightness == Brightness.dark;
           return Scaffold(
             extendBodyBehindAppBar: true,
+            backgroundColor: Colors.transparent,
             appBar: AppBar(
               title: Text(
                 name,
@@ -219,6 +220,8 @@ class LeaderboardController {
               ),
               centerTitle: true,
               backgroundColor: Colors.transparent,
+              surfaceTintColor: Colors.transparent,
+              scrolledUnderElevation: 0,
               elevation: 0,
             ),
             body: Container(

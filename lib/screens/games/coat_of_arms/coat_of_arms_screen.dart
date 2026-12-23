@@ -44,6 +44,8 @@ class _CoatOfArmsGameState extends State<CoatOfArmsGame>
 
   Future<void> _initializeGame() async {
     await _controller.initializeGame();
+    if (!mounted) return;
+    setState(() {});
     _animController.forward(from: 0.0);
   }
 
@@ -107,6 +109,7 @@ class _CoatOfArmsGameState extends State<CoatOfArmsGame>
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(12),
                     child: CoatOfArmsLoader.buildCoatOfArmsImage(
+                      iso2: _controller.targetIso2,
                       url: _controller.targetCoatOfArmsUrl,
                       height: 230,
                     ),

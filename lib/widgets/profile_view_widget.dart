@@ -160,17 +160,16 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
         showCountrySection ? _extractCountryStats() : <_CountryStatItem>[];
     final int discoveredCount = allCountryStats.length;
 
-    return SingleChildScrollView(
-      physics: const AlwaysScrollableScrollPhysics(
-        parent: BouncingScrollPhysics(),
-      ),
-      padding: EdgeInsets.fromLTRB(
-        16.0,
-        kToolbarHeight + MediaQuery.of(context).padding.top + 10.0,
-        16.0,
-        110.0,
-      ),
-      child: Column(
+    return SizedBox.expand(
+      child: SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(
+          16.0,
+          kToolbarHeight + MediaQuery.of(context).padding.top + 10.0,
+          16.0,
+          110.0,
+        ),
+        child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           // 1. Profil Başlık Hero Kartı (Canlı Cam Efektli & Şampiyonluk Rozetli)
@@ -200,6 +199,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
             _buildDetailedStatsCard(isDark),
           ],
         ],
+        ),
       ),
     );
   }

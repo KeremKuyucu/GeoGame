@@ -37,8 +37,11 @@ class _LeaderboardState extends State<Leaderboard> {
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
 
+    final double topInset = kToolbarHeight + MediaQuery.of(context).padding.top;
+
     return Scaffold(
       extendBodyBehindAppBar: true,
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: Row(
           mainAxisSize: MainAxisSize.min,
@@ -81,6 +84,8 @@ class _LeaderboardState extends State<Leaderboard> {
         automaticallyImplyLeading: false,
         centerTitle: true,
         backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        scrolledUnderElevation: 0,
         elevation: 0,
         actions: [
           Container(
@@ -146,6 +151,8 @@ class _LeaderboardState extends State<Leaderboard> {
             : RefreshIndicator(
                 color: const Color(0xFFFF2A6D),
                 backgroundColor: isDark ? const Color(0xFF2C2C3E) : Colors.white,
+                edgeOffset: topInset,
+                displacement: 32,
                 onRefresh: () async {
                   await _controller.fetchLeaderboard();
                   if (mounted) setState(() {});
@@ -159,16 +166,12 @@ class _LeaderboardState extends State<Leaderboard> {
                     : _controller.users.isEmpty
                         ? const LeaderboardEmptyState()
                         : CustomScrollView(
-                            physics: const AlwaysScrollableScrollPhysics(
-                              parent: BouncingScrollPhysics(),
-                            ),
+                            physics: const AlwaysScrollableScrollPhysics(),
                             slivers: [
                               // AppBar boşluğu
                               SliverToBoxAdapter(
                                 child: SizedBox(
-                                  height: kToolbarHeight +
-                                      MediaQuery.of(context).padding.top +
-                                      8,
+                                  height: topInset + 8,
                                 ),
                               ),
 

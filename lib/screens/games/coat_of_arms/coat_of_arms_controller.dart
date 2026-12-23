@@ -26,6 +26,7 @@ class CoatOfArmsGameController {
 
   Color get accentColor => const Color(0xFF7B1FA2);
 
+  String get targetIso2 => Country.targetCountry.iso2;
   String get targetCoatOfArmsUrl => Country.targetCountry.coatOfArmsUrl;
   String get targetCountryName =>
       Country.targetCountry.getLocalizedName(SettingsController.settings.language);

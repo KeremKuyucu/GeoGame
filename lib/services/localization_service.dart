@@ -72,7 +72,7 @@ abstract final class Localization {
   static Future<void> setLocale(String languageCode) async {
     final resolved = normalizeCode(languageCode);
     SettingsController.settings.language = resolved;
-    localeNotifier.value = Locale(resolved);
     await PreferencesService.saveConfig();
+    localeNotifier.value = Locale(resolved);
   }
 }

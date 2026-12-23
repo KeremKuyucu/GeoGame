@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:theme_mode_builder/theme_mode_builder.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:geogame/models/app_settings.dart';
 import 'package:geogame/models/countries.dart';
@@ -19,6 +18,8 @@ export 'package:geogame/models/countries.dart' show GameFilter;
 class SettingsController {
   static AppSettings settings = AppSettings();
   static GameFilter gameFilter = GameFilter();
+  static final ValueNotifier<ThemeMode> themeModeNotifier =
+      ValueNotifier<ThemeMode>(ThemeMode.system);
   static String get language => settings.language;
   static List<Country> get filteredCountries => Country.filter(gameFilter);
 
@@ -72,28 +73,26 @@ class SettingsController {
 
 
   static Future<void> applyTheme([String? mode]) async {
-    final theme = mode ?? settings.themeMode;
-    try {
-      switch (theme) {
-        case 'dark':
-          await ThemeModeBuilderConfig.setDark();
-          break;
-        case 'light':
-          await ThemeModeBuilderConfig.setLight();
-          break;
-        case 'system':
-        default:
-          await ThemeModeBuilderConfig.setSystem();
-          break;
-      }
-    } catch (e) {
-      debugPrint('⚠️ applyTheme hatası: $e');
+    final normalized = AppSettings.normalizeThemeMode(mode ?? settings.themeMode);
+    settings.themeMode = normalized;
+    switch (normalized) {
+      case 'dark':
+        themeModeNotifier.value = ThemeMode.dark;
+        break;
+      case 'light':
+        themeModeNotifier.value = ThemeMode.light;
+        break;
+      case 'system':
+      default:
+        themeModeNotifier.value = ThemeMode.system;
+        break;
     }
   }
 
   Future<void> setThemeMode(String value) async {
-    settings.themeMode = value;
-    await applyTheme(value);
+    final normalized = AppSettings.normalizeThemeMode(value);
+    settings.themeMode = normalized;
+    await applyTheme(normalized);
     await PreferencesService.saveConfig();
   }
 
