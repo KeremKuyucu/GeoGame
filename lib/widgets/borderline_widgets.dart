@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/screens/games/borderline/borderline_controller.dart';
 
 /// Harita container widget'ı
@@ -46,7 +47,7 @@ class BorderLineMapContainer extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  'Harita verisi yüklenemedi',
+                  context.l10n.gameBorderlineMapLoadError,
                   style: TextStyle(
                     color: controller.isDark ? Colors.white38 : Colors.grey,
                   ),
