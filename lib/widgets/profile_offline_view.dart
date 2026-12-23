@@ -133,18 +133,18 @@ class ProfileOfflineView extends StatelessWidget {
                         width: 1,
                       ),
                     ),
-                    child: const Row(
+                    child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(
+                        const Icon(
                           Icons.cloud_off_rounded,
                           size: 13,
                           color: Colors.amberAccent,
                         ),
-                        SizedBox(width: 6),
+                        const SizedBox(width: 6),
                         Text(
-                          'Çevrimdışı',
-                          style: TextStyle(
+                          context.l10n.profileOfflineBadge,
+                          style: const TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
                             color: Colors.amberAccent,
@@ -312,7 +312,7 @@ class ProfileOfflineView extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  'Yerel yedekleme aktif',
+                  context.l10n.profileOfflineBackupActive,
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,

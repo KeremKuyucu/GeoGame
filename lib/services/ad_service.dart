@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:geogame/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
@@ -179,7 +180,7 @@ class AdService {
             final String message = formError.message
                     .toLowerCase()
                     .contains('not required')
-                ? 'Bulunduğunuz bölgede (ör. Türkiye) GDPR / AB reklam onay formu zorunlu değildir.'
+                ? context.l10n.settingsAdConsentNotRequired
                 : formError.message;
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
