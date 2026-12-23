@@ -44,6 +44,8 @@ class _FlagGameState extends State<FlagGame>
 
   Future<void> _initializeGame() async {
     await _controller.initializeGame();
+    if (!mounted) return;
+    setState(() {});
     _animController.forward(from: 0.0);
   }
 

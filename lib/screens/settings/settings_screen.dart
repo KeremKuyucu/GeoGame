@@ -91,6 +91,7 @@ class _SettingsPageState extends State<SettingsPage> {
         centerTitle: true,
         elevation: 0,
         backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
         scrolledUnderElevation: 0,
       ),
       body: Container(
@@ -167,7 +168,9 @@ class _SettingsPageState extends State<SettingsPage> {
                 SettingsThemeTile(
                   controller: _controller,
                   isDark: isDark,
-                  onThemeChanged: () => setState(() {}),
+                  onThemeChanged: () {
+                    if (mounted) setState(() {});
+                  },
                 ),
                 SettingsDivider(isDark: isDark),
                 ListTile(
@@ -212,7 +215,9 @@ class _SettingsPageState extends State<SettingsPage> {
                 SettingsLanguageTile(
                   controller: _controller,
                   isDark: isDark,
-                  onLanguageChanged: () => setState(() {}),
+                  onLanguageChanged: () {
+                    if (mounted) setState(() {});
+                  },
                 ),
                 if (AdService.isSupported &&
                     _controller.isPrivacyOptionsRequired) ...[

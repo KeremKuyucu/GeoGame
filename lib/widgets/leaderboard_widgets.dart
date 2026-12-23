@@ -635,51 +635,64 @@ class LeaderboardEmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 32),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: 100,
-              height: 100,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(
-                  colors: [
-                    const Color(0xFFFFB300).withValues(alpha: 0.3),
-                    const Color(0xFFFF2A6D).withValues(alpha: 0.15),
-                  ],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFFFFB300).withValues(alpha: 0.2),
-                    blurRadius: 24,
+    return CustomScrollView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      slivers: [
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: Center(
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(
+                32,
+                kToolbarHeight + MediaQuery.of(context).padding.top + 16,
+                32,
+                110,
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 100,
+                    height: 100,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: LinearGradient(
+                        colors: [
+                          const Color(0xFFFFB300).withValues(alpha: 0.3),
+                          const Color(0xFFFF2A6D).withValues(alpha: 0.15),
+                        ],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xFFFFB300).withValues(alpha: 0.2),
+                          blurRadius: 24,
+                        ),
+                      ],
+                    ),
+                    child: const Icon(
+                      Icons.emoji_events_rounded,
+                      size: 50,
+                      color: Color(0xFFFFB300),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  Text(
+                    context.l10n.leaderboardNoData,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      color: isDark ? Colors.white : Colors.black87,
+                    ),
                   ),
                 ],
               ),
-              child: const Icon(
-                Icons.emoji_events_rounded,
-                size: 50,
-                color: Color(0xFFFFB300),
-              ),
             ),
-            const SizedBox(height: 24),
-            Text(
-              context.l10n.leaderboardNoData,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                color: isDark ? Colors.white : Colors.black87,
-              ),
-            ),
-          ],
+          ),
         ),
-      ),
+      ],
     );
   }
 }
@@ -694,83 +707,96 @@ class LeaderboardOfflineView extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return Center(
-      child: SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.symmetric(horizontal: 28.0, vertical: 32.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: 96,
-              height: 96,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(
-                  colors: isDark
-                      ? [
-                          Colors.pink.shade900.withValues(alpha: 0.6),
-                          Colors.pink.shade700.withValues(alpha: 0.3),
-                        ]
-                      : [Colors.pink.shade100, Colors.pink.shade50],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.pink.withValues(alpha: 0.3),
-                    blurRadius: 28,
-                    spreadRadius: 2,
+    return CustomScrollView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      slivers: [
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: Center(
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(
+                28.0,
+                kToolbarHeight + MediaQuery.of(context).padding.top + 24.0,
+                28.0,
+                110.0,
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 96,
+                    height: 96,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: LinearGradient(
+                        colors: isDark
+                            ? [
+                                Colors.pink.shade900.withValues(alpha: 0.6),
+                                Colors.pink.shade700.withValues(alpha: 0.3),
+                              ]
+                            : [Colors.pink.shade100, Colors.pink.shade50],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.pink.withValues(alpha: 0.3),
+                          blurRadius: 28,
+                          spreadRadius: 2,
+                        ),
+                      ],
+                    ),
+                    child: const Icon(
+                      Icons.wifi_off_rounded,
+                      size: 46,
+                      color: Colors.pinkAccent,
+                    ),
                   ),
+                  const SizedBox(height: 24),
+                  Text(
+                    context.l10n.leaderboardOfflineTitle,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 0.3,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    context.l10n.leaderboardOfflineDesc,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: isDark ? Colors.grey.shade400 : Colors.grey.shade600,
+                      height: 1.5,
+                    ),
+                  ),
+                  const SizedBox(height: 28),
+                  if (onRetry != null)
+                    ElevatedButton.icon(
+                      icon: const Icon(Icons.refresh_rounded),
+                      label: Text(context.l10n.commonRetry),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFFFF2A6D),
+                        foregroundColor: Colors.white,
+                        elevation: 6,
+                        shadowColor:
+                            const Color(0xFFFF2A6D).withValues(alpha: 0.45),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 32, vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                      ),
+                      onPressed: onRetry,
+                    ),
                 ],
               ),
-              child: const Icon(
-                Icons.wifi_off_rounded,
-                size: 46,
-                color: Colors.pinkAccent,
-              ),
             ),
-            const SizedBox(height: 24),
-            Text(
-              context.l10n.leaderboardOfflineTitle,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 0.3,
-              ),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              context.l10n.leaderboardOfflineDesc,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 14,
-                color: isDark ? Colors.grey.shade400 : Colors.grey.shade600,
-                height: 1.5,
-              ),
-            ),
-            const SizedBox(height: 28),
-            if (onRetry != null)
-              ElevatedButton.icon(
-                icon: const Icon(Icons.refresh_rounded),
-                label: Text(context.l10n.commonRetry),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFFF2A6D),
-                  foregroundColor: Colors.white,
-                  elevation: 6,
-                  shadowColor: const Color(0xFFFF2A6D).withValues(alpha: 0.45),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(18),
-                  ),
-                ),
-                onPressed: onRetry,
-              ),
-          ],
+          ),
         ),
-      ),
+      ],
     );
   }
 }

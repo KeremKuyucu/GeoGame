@@ -43,6 +43,8 @@ class _CapitalGameState extends State<CapitalGame>
 
   Future<void> _initializeGame() async {
     await _controller.initializeGame();
+    if (!mounted) return;
+    setState(() {});
     _animController.forward(from: 0.0);
   }
 

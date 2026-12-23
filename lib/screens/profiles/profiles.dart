@@ -93,6 +93,8 @@ class _ProfilesState extends State<Profiles> {
         ),
         centerTitle: true,
         backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        scrolledUnderElevation: 0,
         elevation: 0,
         actions: actions,
       );
@@ -122,9 +124,12 @@ class _ProfilesState extends State<Profiles> {
       );
     }
 
+    final double topInset = kToolbarHeight + MediaQuery.of(context).padding.top;
+
     if (_controller.isLoading) {
       return Scaffold(
         extendBodyBehindAppBar: true,
+        backgroundColor: Colors.transparent,
         appBar: buildCustomAppBar(),
         body: Container(
           decoration: BoxDecoration(
@@ -150,6 +155,7 @@ class _ProfilesState extends State<Profiles> {
     if (_controller.isOffline && _controller.userStats == null) {
       return Scaffold(
         extendBodyBehindAppBar: true,
+        backgroundColor: Colors.transparent,
         appBar: buildCustomAppBar(actions: [buildRefreshAction()]),
         body: Container(
           decoration: BoxDecoration(
@@ -162,6 +168,8 @@ class _ProfilesState extends State<Profiles> {
           child: RefreshIndicator(
             color: const Color(0xFFFF2A6D),
             backgroundColor: isDark ? const Color(0xFF2C2C3E) : Colors.white,
+            edgeOffset: topInset,
+            displacement: 32,
             onRefresh: () async {
               await _controller.fetchUserProfile();
               if (mounted) setState(() {});
@@ -180,6 +188,7 @@ class _ProfilesState extends State<Profiles> {
 
     return Scaffold(
       extendBodyBehindAppBar: true,
+      backgroundColor: Colors.transparent,
       appBar: buildCustomAppBar(actions: [buildRefreshAction()]),
       body: Container(
         decoration: BoxDecoration(
@@ -192,6 +201,8 @@ class _ProfilesState extends State<Profiles> {
         child: RefreshIndicator(
           color: const Color(0xFFFF2A6D),
           backgroundColor: isDark ? const Color(0xFF2C2C3E) : Colors.white,
+          edgeOffset: topInset,
+          displacement: 32,
           onRefresh: () async {
             await _controller.fetchUserProfile();
             if (mounted) setState(() {});

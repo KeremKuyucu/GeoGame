@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:theme_mode_builder/theme_mode_builder.dart';
 
 import 'package:geogame/app_routes.dart';
+import 'package:geogame/screens/settings/settings_controller.dart';
 import 'package:geogame/screens/splash_screen/splash_screen.dart';
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/localization_service.dart';
@@ -18,8 +18,9 @@ class Geogame extends StatelessWidget {
     return ValueListenableBuilder<Locale>(
       valueListenable: Localization.localeNotifier,
       builder: (BuildContext context, Locale locale, _) {
-        return ThemeModeBuilder(
-          builder: (BuildContext context, ThemeMode themeMode) {
+        return ValueListenableBuilder<ThemeMode>(
+          valueListenable: SettingsController.themeModeNotifier,
+          builder: (BuildContext context, ThemeMode themeMode, _) {
             return MaterialApp(
               scaffoldMessengerKey: messengerKey,
               debugShowCheckedModeBanner: false,

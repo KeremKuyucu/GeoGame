@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:geogame/app.dart';
 import 'package:geogame/config/supabase_config.dart';
+import 'package:geogame/screens/settings/settings_controller.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/services/preferences_service.dart';
 import 'package:geogame/services/telemetry_service.dart';
@@ -22,6 +23,7 @@ void main() async {
   ]);
 
   await Localization.init();
+  await SettingsController.applyTheme();
 
   runApp(
     const RestartWidget(
