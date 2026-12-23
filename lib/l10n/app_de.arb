@@ -215,5 +215,14 @@
   "leaderboardYou": "Du",
   "leaderboardYourRank": "Deine Platzierung",
   "leaderboardTopPlayers": "Top-Spieler",
-  "leaderboardPlayer": "Spieler"
+  "leaderboardPlayer": "Spieler",
+  "bonusActivated": "🎉 2x-Punktebonus aktiv! (+5 Minuten hinzugefügt)",
+  "bonusAdNotReady": "Die Werbung wird geladen, bitte versuche es gleich noch einmal.",
+  "bonusTooltipActive": "2x-Punktebonus aktiv! Zum Verlängern tippen (+5 Min.)",
+  "bonusTooltipInactive": "Sieh dir eine Werbung an und erhalte 5 Minuten lang doppelte Punkte!",
+  "settingsAdConsentNotRequired": "Das DSGVO-/EU-Einwilligungsformular für Werbung ist in deiner Region nicht erforderlich.",
+  "settingsGoogleAccount": "Google-Konto",
+  "gameBorderlineMapLoadError": "Kartendaten konnten nicht geladen werden",
+  "profileOfflineBadge": "Offline",
+  "profileOfflineBackupActive": "Lokale Sicherung aktiv"
 }

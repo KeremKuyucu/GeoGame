@@ -215,5 +215,14 @@
   "leaderboardYou": "Vous",
   "leaderboardYourRank": "Votre Rang",
   "leaderboardTopPlayers": "Meilleurs Joueurs",
-  "leaderboardPlayer": "Joueur"
+  "leaderboardPlayer": "Joueur",
+  "bonusActivated": "🎉 Bonus de points x2 actif ! (+5 minutes ajoutées)",
+  "bonusAdNotReady": "La publicité est en cours de chargement, veuillez réessayer dans un instant.",
+  "bonusTooltipActive": "Bonus de points x2 actif ! Touchez pour le prolonger (+5 min)",
+  "bonusTooltipInactive": "Regardez une publicité et gagnez 2x plus de points pendant 5 minutes !",
+  "settingsAdConsentNotRequired": "Le formulaire de consentement publicitaire RGPD / UE n'est pas requis dans votre région.",
+  "settingsGoogleAccount": "Compte Google",
+  "gameBorderlineMapLoadError": "Impossible de charger les données de la carte",
+  "profileOfflineBadge": "Hors ligne",
+  "profileOfflineBackupActive": "Sauvegarde locale active"
 }
