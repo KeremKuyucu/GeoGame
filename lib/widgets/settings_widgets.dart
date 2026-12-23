@@ -165,15 +165,15 @@ class SettingsProfileCard extends StatelessWidget {
                             : Colors.blue.shade50,
                         borderRadius: BorderRadius.circular(6),
                       ),
-                      child: const Row(
+                      child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.account_circle_outlined,
+                          const Icon(Icons.account_circle_outlined,
                               size: 14, color: Colors.blueAccent),
-                          SizedBox(width: 4),
+                          const SizedBox(width: 4),
                           Text(
-                            'Google Account',
-                            style: TextStyle(
+                            context.l10n.settingsGoogleAccount,
+                            style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
                               color: Colors.blueAccent,
