@@ -1,14 +1,18 @@
 # ============================================================
 # GeoGame – GitHub Actions Release Pipeline
 # ============================================================
+# Builds a version for testing. Nothing here reaches production:
+# run promote.yml ("GeoGame – Promote to Production") for that.
+#
 # Triggers:
-#   - Push of a version tag (v1.x.x)
+#   - Push of a version tag (v1.x.x) → Play internal track, Vercel preview,
+#     GitHub pre-release
 #   - Manual dispatch (workflow_dispatch)
 #
 # Jobs (web runs after android; release runs after both):
 #   android  – APK + AAB build & sign  (ubuntu-latest)
-#   web      – Flutter web build + Vercel deploy (ubuntu-latest, requires android)
-#   release  – GitHub Release + Play Store upload
+#   web      – Flutter web build + Vercel preview deploy (ubuntu-latest, requires android)
+#   release  – GitHub pre-release + Play Store upload
 #              runs after all platform jobs succeed
 # ============================================================
 
@@ -24,22 +28,21 @@ on:
       play_track:
         description: 'Play Store track'
         required: true
-        default: 'production'
+        default: 'internal'
         type: choice
         options:
           - internal
           - alpha
           - beta
-          - production
       upload_to_play:
         description: 'Upload AAB to Play Store?'
         required: true
         default: 'true'
         type: boolean
       create_github_release:
-        description: 'Create / update GitHub Release?'
+        description: 'Create / update GitHub pre-release?'
         required: true
-        default: 'true'
+        default: 'false'
         type: boolean
 
 # ── Concurrency: cancel in-progress runs for the same ref ───────────────────
@@ -279,7 +282,7 @@ jobs:
   # JOB: web
   # ============================================================
   web:
-    name: Web (Flutter → Vercel)
+    name: Web (Flutter → Vercel preview)
     runs-on: ubuntu-latest
     needs: android
 
@@ -305,23 +308,30 @@ jobs:
       - name: Build Flutter web (release)
         run: flutter build web --release
 
-      # ── Deploy to Vercel (production) ──────────────────────
+      # ── Deploy to Vercel (preview) ─────────────────────────
       # Copies project.json to build/web/.vercel and deploys via official Vercel CLI
-      - name: Deploy to Vercel
+      - name: Deploy to Vercel preview
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           mkdir -p build/web/.vercel
           cp web/.vercel/project.json build/web/.vercel/project.json
-          npx --yes vercel deploy ./build/web --prod --yes --token "$VERCEL_TOKEN"
+          CLEAN_TOKEN=$(printf '%s' "$VERCEL_TOKEN" | sed 's/^\xef\xbb\xbf//' | tr -d '[:space:]')
+          if [ -z "$CLEAN_TOKEN" ]; then
+            echo "::error::VERCEL_TOKEN is missing or empty."
+            exit 1
+          fi
+          PREVIEW_URL=$(npx --yes vercel deploy ./build/web --yes --token "$CLEAN_TOKEN")
+          echo "Preview: $PREVIEW_URL"
+          echo "### 🌐 Web preview: $PREVIEW_URL" >> "$GITHUB_STEP_SUMMARY"
 
   # ============================================================
   # JOB: release
   # Runs after all platform jobs succeed.
-  # Creates/updates GitHub Release and optionally uploads to Play Store.
+  # Creates/updates a GitHub pre-release and uploads to a Play Store test track.
   # ============================================================
   release:
-    name: GitHub Release & Play Store
+    name: GitHub Pre-release & Play Store
     runs-on: ubuntu-latest
     needs: [android, web]
     # Only run on tag pushes or when explicitly requested via manual dispatch
@@ -365,9 +375,16 @@ jobs:
             echo "Release notes already exist in repository: $NOTES_FILE and $PLAY_NOTES"
           elif [ -n "$GEMINI_API_KEY" ]; then
             echo "Release notes missing or incomplete. Generating automatically with Gemini API for v${VERSION}..."
-            python .github/scripts/generate_release_notes.py --engine gemini --version "$VERSION"
+            python .github/scripts/generate_release_notes.py --engine gemini --version "$VERSION" \
+              || echo "::warning::Release notes could not be generated; continuing with standard release info."
           else
             echo "GEMINI_API_KEY not configured and release notes not present; using standard release info."
+          fi
+
+          # Play Store'a hiç not gitmemesi yerine sabit metin kullanılır
+          if [ ! -f "$PLAY_NOTES" ]; then
+            cp .github/RELEASE_FALLBACK_PLAYSTORE.md "$PLAY_NOTES"
+            echo "Using the fixed Play Store release notes."
           fi
 
       # ── Determine version & tag ───────────────────────────
@@ -417,7 +434,7 @@ jobs:
           files: |
             release-assets/*.apk
           draft: false
-          prerelease: false
+          prerelease: true
           generate_release_notes: ${{ steps.meta.outputs.has_notes != 'true' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -477,7 +494,7 @@ jobs:
           github.event.inputs.upload_to_play == 'true'
         run: |
           VERSION="${{ needs.android.outputs.version }}"
-          TRACK="${{ github.event.inputs.play_track || 'production' }}"
+          TRACK="${{ github.event.inputs.play_track || 'internal' }}"
           NOTES_FILE="RELEASE_PLAY_STORE_${VERSION}.md"
           NOTES_ARG=""
           if [ -f "$NOTES_FILE" ]; then
