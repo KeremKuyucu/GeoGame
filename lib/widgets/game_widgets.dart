@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import 'package:geogame/models/countries.dart';
 import 'package:geogame/l10n/l10n.dart';
@@ -100,16 +100,15 @@ class _BonusButtonState extends State<_BonusButton> {
 
   Future<void> _handleTap() async {
     final scaffoldMessenger = ScaffoldMessenger.of(context);
-    final l10n = context.l10n;
     final shown = await AdService.showRewardedAd(
       onRewarded: () {
         BonusService.activate();
         if (mounted) {
           scaffoldMessenger.showSnackBar(
             SnackBar(
-              content: Text(
-                l10n.bonusActivated,
-                style: const TextStyle(fontWeight: FontWeight.bold),
+              content: const Text(
+                '🎉 2x Puan Bonusu Aktif! (+5 dakika eklendi)',
+                style: TextStyle(fontWeight: FontWeight.bold),
               ),
               backgroundColor: Colors.amber.shade800,
               duration: const Duration(seconds: 2),
@@ -126,7 +125,9 @@ class _BonusButtonState extends State<_BonusButton> {
     if (!shown && mounted) {
       scaffoldMessenger.showSnackBar(
         SnackBar(
-          content: Text(l10n.bonusAdNotReady),
+          content: const Text(
+            'Reklam hazırlanıyor, lütfen birazdan tekrar deneyin.',
+          ),
           duration: const Duration(seconds: 2),
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
@@ -146,8 +147,8 @@ class _BonusButtonState extends State<_BonusButton> {
         padding: const EdgeInsets.only(right: 12),
         child: Tooltip(
           message: isActive
-              ? context.l10n.bonusTooltipActive
-              : context.l10n.bonusTooltipInactive,
+              ? '2x Puan Bonusu Aktif! Süreyi uzatmak için dokun (+5 dk)'
+              : 'Ödüllü reklam izle, 5 dakika 2x puan kazan!',
           child: Material(
             color: Colors.transparent,
             child: InkWell(

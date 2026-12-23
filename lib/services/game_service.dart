@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:collection/collection.dart';
 
 import 'package:geogame/app.dart';
@@ -58,7 +58,8 @@ class GameService {
 
     final multiplier = _poolMultiplier();
     final scores = getInitialScores(type, multiplier);
-    debugPrint('🎯 Havuz çarpanı: ${multiplier.toStringAsFixed(2)}x '
+    debugPrint(
+        '🎯 Havuz çarpanı: ${multiplier.toStringAsFixed(2)}x '
         '(${Country.activePool.length}/${Country.all.length} ülke) '
         '→ start=${scores['start']}, min=${scores['min']}, maxPenalty=${scores['maxPenalty']}');
 
@@ -85,7 +86,7 @@ class GameService {
   /// - Minimum sınır              → 0.3x
   static double _poolMultiplier() {
     final total = Country.all.length;
-    final pool = Country.activePool.length;
+    final pool  = Country.activePool.length;
     if (total == 0) return 1.0;
     final ratio = pool / total;
     return (ratio * 0.7 + 0.3).clamp(0.3, 1.0);
@@ -96,18 +97,18 @@ class GameService {
       case GameType.distance:
         return {
           'start': (300 * multiplier).round().clamp(60, 300),
-          'min': (100 * multiplier).round().clamp(20, 100),
+          'min':   (100 * multiplier).round().clamp(20, 100),
           'maxPenalty': 20,
         };
       case GameType.borderpath:
         return {
           'start': (100 * multiplier).round().clamp(20, 100),
-          'min': (40 * multiplier).round().clamp(8, 40),
+          'min':   (40  * multiplier).round().clamp(8,  40),
         };
       default: // capital, flag, borderline, findmap, coatofarms
         return {
-          'start': (50 * multiplier).round().clamp(10, 50),
-          'min': (20 * multiplier).round().clamp(4, 20),
+          'start': (50  * multiplier).round().clamp(10, 50),
+          'min':   (20  * multiplier).round().clamp(4,  20),
         };
     }
   }
@@ -125,7 +126,9 @@ class GameService {
           Country.activePool.where((c) => c.coatOfArmsUrl.isNotEmpty).toList();
       available = pool.length >= 4
           ? pool
-          : Country.all.where((c) => c.coatOfArmsUrl.isNotEmpty).toList();
+          : Country.all
+              .where((c) => c.coatOfArmsUrl.isNotEmpty)
+              .toList();
     } else {
       available = Country.activePool;
     }
@@ -208,8 +211,7 @@ class GameService {
         final remainingSameContinent = sameContinentCandidates
             .where((c) => !distractors.any((d) => d.iso3 == c.iso3))
             .toList();
-        final neededFromSame =
-            math.min(3 - distractors.length, remainingSameContinent.length);
+        final neededFromSame = math.min(3 - distractors.length, remainingSameContinent.length);
         if (neededFromSame > 0) {
           distractors.addAll(
               remainingSameContinent.pickRandomCount(neededFromSame, _random));
@@ -460,7 +462,8 @@ class GameService {
     return distances;
   }
 
-  static Future<void> completeBorderPathGame(int moves, int optimalMoves,
+  static Future<void> completeBorderPathGame(
+      int moves, int optimalMoves,
       {Country? targetCountry, Country? startCountry}) async {
     final country = targetCountry ?? Country.targetCountry;
     final countryName =
@@ -646,7 +649,7 @@ class GameService {
 }
 
 // ============================================================================
-// HELPER EXTENSIONS
+// HELPER EXTENSIONS 
 // ============================================================================
 
 extension ListRandomExtension<T> on List<T> {

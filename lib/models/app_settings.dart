@@ -1,23 +1,10 @@
 import 'dart:ui';
-import 'package:material_ui/material_ui.dart';
 
 /// Uygulama genel ayarlarını (tema, dil, telemetri) temsil eden model
 class AppSettings {
   String themeMode; // 'system', 'light', 'dark'
   String language;
   bool telemetryEnabled;
-
-  /// MaterialApp'in doğrudan kullanacağı ThemeMode karşılığı
-  ThemeMode get flutterThemeMode {
-    switch (themeMode) {
-      case 'dark':
-        return ThemeMode.dark;
-      case 'light':
-        return ThemeMode.light;
-      default:
-        return ThemeMode.system;
-    }
-  }
 
   /// Geriye dönük uyumluluk ve anlık kontrol için darkTheme:
   bool get darkTheme {
@@ -36,20 +23,8 @@ class AppSettings {
     bool? darkTheme,
     this.language = '',
     this.telemetryEnabled = true,
-  }) : themeMode = _normalizeThemeMode(
-          darkTheme != null ? (darkTheme ? 'dark' : 'light') : themeMode,
-        );
-
-  static String _normalizeThemeMode(String raw) {
-    switch (raw.toLowerCase().trim()) {
-      case 'dark':
-        return 'dark';
-      case 'light':
-        return 'light';
-      default:
-        return 'system';
-    }
-  }
+  }) : themeMode =
+            darkTheme != null ? (darkTheme ? 'dark' : 'light') : themeMode;
 
   factory AppSettings.fromMap(Map<String, dynamic> map) {
     String mode = 'system';
@@ -62,11 +37,9 @@ class AppSettings {
     }
 
     return AppSettings(
-      themeMode: _normalizeThemeMode(mode),
+      themeMode: mode,
       language: map['language']?.toString() ?? '',
-      telemetryEnabled: map['telemetryEnabled'] is bool
-          ? map['telemetryEnabled'] as bool
-          : true,
+      telemetryEnabled: map['telemetryEnabled'] ?? true,
     );
   }
 

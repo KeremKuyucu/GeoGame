@@ -1,5 +1,5 @@
 import 'dart:ui';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:geogame/models/countries.dart';
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
@@ -211,8 +211,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
         borderRadius: BorderRadius.circular(26),
         boxShadow: [
           BoxShadow(
-            color:
-                const Color(0xFF6200EE).withValues(alpha: isDark ? 0.35 : 0.22),
+            color: const Color(0xFF6200EE).withValues(alpha: isDark ? 0.35 : 0.22),
             blurRadius: 24,
             offset: const Offset(0, 8),
           ),
@@ -266,8 +265,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color:
-                              const Color(0xFFFFB300).withValues(alpha: 0.35),
+                          color: const Color(0xFFFFB300).withValues(alpha: 0.35),
                           blurRadius: 14,
                           spreadRadius: 2,
                         ),
@@ -278,17 +276,17 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                       backgroundImage: widget.avatarUrl.isNotEmpty
                           ? NetworkImage(widget.avatarUrl)
                           : null,
-                      onBackgroundImageError:
-                          widget.avatarUrl.isNotEmpty ? (_, __) {} : null,
-                      backgroundColor:
-                          isDark ? const Color(0xFF261845) : Colors.white,
+                      onBackgroundImageError: widget.avatarUrl.isNotEmpty
+                          ? (_, __) {}
+                          : null,
+                      backgroundColor: isDark
+                          ? const Color(0xFF261845)
+                          : Colors.white,
                       child: widget.avatarUrl.isEmpty
                           ? Icon(
                               Icons.person_rounded,
                               size: 38,
-                              color: isDark
-                                  ? Colors.white70
-                                  : const Color(0xFF6200EE),
+                              color: isDark ? Colors.white70 : const Color(0xFF6200EE),
                             )
                           : null,
                     ),
@@ -474,8 +472,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
           child: Container(
-            padding:
-                const EdgeInsets.symmetric(vertical: 12.0, horizontal: 6.0),
+            padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 6.0),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(18),
               color: isDark
@@ -714,9 +711,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 16.0),
                           child: Divider(
-                            color: isDark
-                                ? Colors.white10
-                                : Colors.black.withValues(alpha: 0.06),
+                            color: isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.06),
                             height: 1,
                           ),
                         ),
@@ -795,7 +790,8 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
           borderRadius: BorderRadius.circular(8),
           child: LinearProgressIndicator(
             value: successRate,
-            backgroundColor: isDark ? Colors.black38 : Colors.grey.shade200,
+            backgroundColor:
+                isDark ? Colors.black38 : Colors.grey.shade200,
             valueColor: AlwaysStoppedAnimation<Color>(color),
             minHeight: 8,
           ),
@@ -1043,8 +1039,9 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                             : null,
                         isDense: true,
                         filled: true,
-                        fillColor:
-                            isDark ? Colors.black26 : Colors.grey.shade100,
+                        fillColor: isDark
+                            ? Colors.black26
+                            : Colors.grey.shade100,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(16),
                           borderSide: BorderSide.none,
@@ -1202,20 +1199,16 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                         decoration: BoxDecoration(
                           color: isDark
                               ? (isWeakSection
-                                  ? const Color(0xFFFF5252)
-                                      .withValues(alpha: 0.12)
-                                  : const Color(0xFF6200EE)
-                                      .withValues(alpha: 0.14))
+                                  ? const Color(0xFFFF5252).withValues(alpha: 0.12)
+                                  : const Color(0xFF6200EE).withValues(alpha: 0.14))
                               : (isWeakSection
                                   ? const Color(0xFFFFEBEE)
                                   : const Color(0xFFF3E8FF)),
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
                             color: isWeakSection
-                                ? const Color(0xFFFF5252)
-                                    .withValues(alpha: 0.35)
-                                : const Color(0xFF7C4DFF)
-                                    .withValues(alpha: 0.35),
+                                ? const Color(0xFFFF5252).withValues(alpha: 0.35)
+                                : const Color(0xFF7C4DFF).withValues(alpha: 0.35),
                           ),
                         ),
                         child: Column(
@@ -1319,9 +1312,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
-              color: isDark
-                  ? Colors.white10
-                  : Colors.black.withValues(alpha: 0.05),
+              color: isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.05),
               border: Border.all(
                 color: isDark ? Colors.white12 : Colors.black12,
               ),

@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import 'package:geogame/models/countries.dart';
 import 'package:geogame/screens/splash_screen/splash_screen.dart';
@@ -19,6 +19,7 @@ import 'package:geogame/screens/auth/auth_screen.dart';
 class AppRoutes {
   static final Map<String, WidgetBuilder> routes = {
     '/home': (context) => const MainScaffold(),
+
     '/game/capital': (context) => const CapitalGame(),
     '/game/flag': (context) => const FlagGame(),
     '/game/distance': (context) => const DistanceGame(),
@@ -26,10 +27,12 @@ class AppRoutes {
     '/game/borderpath': (context) => const BorderPathGame(),
     '/game/findmap': (context) => const FindMapGame(),
     '/game/coatofarms': (context) => const CoatOfArmsGame(),
+
     '/games': (context) => const MainScreen(),
     '/leaderboard': (context) => const Leaderboard(),
     '/profile': (context) => const Profiles(),
     '/settings': (context) => const SettingsPage(),
+
     '/auth': (context) => const AuthPage(),
   };
 

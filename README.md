@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/keremkuyucu/GeoGame/releases"><img src="https://img.shields.io/github/v/release/keremkuyucu/GeoGame?style=for-the-badge&color=gold&label=Version" alt="Version"/></a>
   <a href="https://github.com/keremkuyucu/GeoGame/releases"><img src="https://img.shields.io/github/downloads/keremkuyucu/GeoGame/total?logo=github&style=for-the-badge&color=blue&label=Downloads" alt="Downloads"/></a>
-  <a href="https://geogame.kuyucu.dev"><img src="https://img.shields.io/badge/Web_Version-Online-success?style=for-the-badge&logo=googlechrome&color=purple" alt="Web Version"/></a>
+  <a href="https://geogame.keremkuyucu.com.tr"><img src="https://img.shields.io/badge/Web_Version-Online-success?style=for-the-badge&logo=googlechrome&color=purple" alt="Web Version"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/keremkuyucu/GeoGame?style=for-the-badge&color=orange&label=License" alt="License"/></a>
 </p>
 
@@ -25,7 +25,7 @@
 
 ## 🚀 Play & Download
 
-* 🌐 [**Official Web App**](https://geogame.kuyucu.dev) – Play instantly in your browser.
+* 🌐 [**Official Web App**](https://geogame.keremkuyucu.com.tr) – Play instantly in your browser.
 * 📦 [**GitHub Releases**](https://github.com/keremkuyucu/GeoGame/releases/latest) – Download Android APKs.
 * 📱 [**Google Play Store**](https://play.google.com/store/apps/details?id=com.keremkuyucu.geogame) – Get it on your Android device.
 
@@ -94,20 +94,13 @@ To build and run the project locally:
 
 ---
 
-## 📦 Releases
-
-* **Testing:** Pushing a `v*` tag builds the app and publishes it to the Google Play internal track, a Vercel preview, and a GitHub pre-release.
-* **Production:** Run the **GeoGame – Promote to Production** workflow in GitHub Actions with the tested tag to release that build on Google Play, the live web app, and GitHub.
-
----
-
 ## ⚖️ Legal & Privacy
 
-GeoGame uses the shared [Kerem Kuyucu Auth](https://kuyucu.dev/auth) service. All policies are maintained centrally:
+GeoGame uses the shared [Kerem Kuyucu Auth](https://keremkuyucu.com.tr/auth) service. All policies are maintained centrally:
 
-* 🔒 [**Privacy Policy**](https://kuyucu.dev/auth/eng/privacy)
-* 📄 [**Terms of Service**](https://kuyucu.dev/auth/eng/tos)
-* 🗑️ [**Delete Account**](https://kuyucu.dev/auth/eng/delete-account)
+* 🔒 [**Privacy Policy**](https://keremkuyucu.com.tr/auth/eng/privacy)
+* 📄 [**Terms of Service**](https://keremkuyucu.com.tr/auth/eng/tos)
+* 🗑️ [**Delete Account**](https://keremkuyucu.com.tr/auth/eng/delete-account)
 
 ---
 

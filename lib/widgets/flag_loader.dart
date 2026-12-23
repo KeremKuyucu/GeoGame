@@ -1,6 +1,6 @@
 // lib/widgets/flag_loader.dart
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 /// Bayrak görsellerini yükleyen yardımcı widget.
@@ -29,8 +29,7 @@ class FlagLoader {
   /// Senkron olarak yerel asset kontrolü (manifest önbelleklenmişse çalışır).
   static bool isFlagCachedSync(String iso2) {
     if (_cachedFlagAssets == null) return false;
-    return _cachedFlagAssets!
-        .contains('assets/flags/${iso2.toLowerCase()}.webp');
+    return _cachedFlagAssets!.contains('assets/flags/${iso2.toLowerCase()}.webp');
   }
 
   /// Bayrak widget'ını async olarak yükler.

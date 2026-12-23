@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import 'package:geogame/widgets/leaderboard_widgets.dart';
 import 'package:geogame/l10n/l10n.dart';
@@ -26,8 +26,7 @@ class _LeaderboardState extends State<Leaderboard> {
             content: Text(_controller.errorMessage!),
             backgroundColor: Colors.redAccent,
             behavior: SnackBarBehavior.floating,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           ),
         );
       }
@@ -129,8 +128,7 @@ class _LeaderboardState extends State<Leaderboard> {
                       ),
                       child: const CircularProgressIndicator(
                         strokeWidth: 3,
-                        valueColor:
-                            AlwaysStoppedAnimation<Color>(Color(0xFFFF2A6D)),
+                        valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFFF2A6D)),
                       ),
                     ),
                     const SizedBox(height: 18),
@@ -147,8 +145,7 @@ class _LeaderboardState extends State<Leaderboard> {
               )
             : RefreshIndicator(
                 color: const Color(0xFFFF2A6D),
-                backgroundColor:
-                    isDark ? const Color(0xFF2C2C3E) : Colors.white,
+                backgroundColor: isDark ? const Color(0xFF2C2C3E) : Colors.white,
                 onRefresh: () async {
                   await _controller.fetchLeaderboard();
                   if (mounted) setState(() {});
@@ -224,10 +221,8 @@ class _LeaderboardState extends State<Leaderboard> {
                                               horizontal: 8, vertical: 2),
                                           decoration: BoxDecoration(
                                             color: isDark
-                                                ? Colors.white
-                                                    .withValues(alpha: 0.08)
-                                                : Colors.black
-                                                    .withValues(alpha: 0.05),
+                                                ? Colors.white.withValues(alpha: 0.08)
+                                                : Colors.black.withValues(alpha: 0.05),
                                             borderRadius:
                                                 BorderRadius.circular(10),
                                           ),
