@@ -146,6 +146,56 @@ abstract final class GameLogService {
     });
   }
 
+  static Future<void> _upsert(List<QuestionLog> logs, String uid) => _supabase
+      .from('question_logs')
+      .upsert(
+        [for (final log in logs) log.toSupabasePayload(uid)],
+        onConflict: 'question_id',
+        ignoreDuplicates: true,
+      )
+      .timeout(const Duration(seconds: 10));
+
+  /// Sunucunun veriyi kabul etmediğini gösteren kodlar: geçersiz değer (22),
+  /// kısıt ihlali (23), satır izni (42501) ve tetikleyici hatası (P0).
+  static bool _isRejectedData(PostgrestException e) =>
+      RegExp(r'^(22|23|P0|42501)').hasMatch(e.code ?? '');
+
+  /// Kayıtları gönderir ve sunucuya ulaşanların ID'lerini döner.
+  ///
+  /// Toplu istek ya hep ya hiç işler: sunucu tek bir oyun türünü reddederse
+  /// diğer modların puanları da takılır. Bu durumda her tür ayrı gönderilir,
+  /// yalnızca reddedilen tür kuyrukta kalır.
+  static Future<Set<String>> _send(List<QuestionLog> logs, String uid) async {
+    try {
+      await _upsert(logs, uid);
+      return {for (final log in logs) log.questionId};
+    } on PostgrestException catch (e) {
+      final types = {for (final log in logs) log.gameType};
+      if (types.length < 2 || !_isRejectedData(e)) rethrow;
+
+      final sentIds = <String>{};
+      for (final type in types) {
+        final group = logs.where((log) => log.gameType == type).toList();
+        try {
+          await _upsert(group, uid);
+          sentIds.addAll(group.map((log) => log.questionId));
+        } on PostgrestException catch (e) {
+          debugPrint('❌ Question log rejected ($type): $e');
+          TelemetryService.sendError(
+            event: 'question_log_sync_error',
+            message: e.message,
+            metadata: {'code': e.code, 'game_type': type},
+          );
+        } catch (e) {
+          // Bağlantı koptu; gönderilenler yine de kuyruktan silinsin.
+          debugPrint('❌ Question log sync stopped: $e');
+          break;
+        }
+      }
+      return sentIds;
+    }
+  }
+
   /// Toplu (Batch) sync: Bekleyen logları backend'e gönderir.
   /// Ağ isteği sırasında yeni soru logları eklense dahi veri kaybı oluşmaz;
   /// sadece başarıyla gönderilen ID'ler kuyruktan silinir.
@@ -179,22 +229,10 @@ abstract final class GameLogService {
       debugPrint(
           '🔄 Sync: ${pendingBatch.length} question log toplu gönderiliyor');
 
-      final payloadList =
-          pendingBatch.map((log) => log.toSupabasePayload(uid)).toList();
-
-      // 2. Ağ çağrısı (Supabase batch upsert)
-      await _supabase
-          .from('question_logs')
-          .upsert(
-            payloadList,
-            onConflict: 'question_id',
-            ignoreDuplicates: true,
-          )
-          .timeout(const Duration(seconds: 10));
+      // 2. Ağ çağrısı
+      final sentIds = await _send(pendingBatch, uid);
 
       // 3. SADECE başarıyla gönderilen question_id'leri kuyruktan temizle
-      final sentIds = pendingBatch.map((l) => l.questionId).toSet();
-
       await _synchronized(() async {
         final prefs = await SharedPreferences.getInstance();
         final currentRaw = prefs.getStringList(_unsentLogsKey) ?? <String>[];
