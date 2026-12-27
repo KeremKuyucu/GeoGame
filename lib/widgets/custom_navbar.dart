@@ -1,6 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:geogame/l10n/l10n.dart';
+import 'package:geogame/theme/app_theme.dart';
 
 /// Modern Yüzen Cam (Floating Glassmorphism) Navigasyon Barı
 class CustomNavBar extends StatelessWidget {
@@ -16,8 +17,9 @@ class CustomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final activeColor = isDark ? const Color(0xFFBB86FC) : const Color(0xFF6200EE);
-    final inactiveColor = isDark ? const Color(0xFF8E8E96) : const Color(0xFF6C6C74);
+    final activeColor = isDark ? AppColors.primaryLight : AppColors.primary;
+    final inactiveColor =
+        isDark ? const Color(0xFF8E8E96) : const Color(0xFF6C6C74);
 
     final l10n = context.l10n;
     final items = [
@@ -45,7 +47,7 @@ class CustomNavBar extends StatelessWidget {
         height: 68,
         margin: const EdgeInsets.fromLTRB(18, 0, 18, 12),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(30),
+          borderRadius: BorderRadius.circular(AppRadius.xl),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: isDark ? 0.45 : 0.09),
@@ -55,13 +57,13 @@ class CustomNavBar extends StatelessWidget {
           ],
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(30),
+          borderRadius: BorderRadius.circular(AppRadius.xl),
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(30),
+                borderRadius: BorderRadius.circular(AppRadius.xl),
                 color: isDark
                     ? const Color(0xFF161622).withValues(alpha: 0.68)
                     : Colors.white.withValues(alpha: 0.70),
@@ -87,9 +89,10 @@ class CustomNavBar extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(vertical: 4),
                         decoration: BoxDecoration(
                           color: isSelected
-                              ? activeColor.withValues(alpha: isDark ? 0.18 : 0.12)
+                              ? activeColor.withValues(
+                                  alpha: isDark ? 0.18 : 0.12)
                               : Colors.transparent,
-                          borderRadius: BorderRadius.circular(22),
+                          borderRadius: BorderRadius.circular(AppRadius.lg),
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -108,14 +111,19 @@ class CustomNavBar extends StatelessWidget {
                             const SizedBox(height: 3),
                             AnimatedDefaultTextStyle(
                               duration: const Duration(milliseconds: 200),
-                              style: TextStyle(
-                                color: isSelected ? activeColor : inactiveColor,
-                                fontSize: 11,
-                                fontWeight: isSelected
-                                    ? FontWeight.w700
-                                    : FontWeight.w500,
-                                letterSpacing: 0.2,
-                              ),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .labelMedium!
+                                  .copyWith(
+                                    color: isSelected
+                                        ? activeColor
+                                        : inactiveColor,
+                                    fontSize: AppFont.xs,
+                                    fontWeight: isSelected
+                                        ? FontWeight.w700
+                                        : FontWeight.w500,
+                                    letterSpacing: 0.2,
+                                  ),
                               child: Text(
                                 item.label,
                                 maxLines: 1,

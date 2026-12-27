@@ -7,6 +7,7 @@ import 'package:geogame/screens/settings/settings_controller.dart';
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/telemetry_service.dart';
 import 'package:geogame/widgets/custom_notification.dart';
+import 'package:geogame/theme/app_theme.dart';
 
 class FeedbackDialog extends StatefulWidget {
   const FeedbackDialog({super.key});
@@ -116,7 +117,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
 
     return Dialog(
       backgroundColor: isDark ? const Color(0xFF1E1E1E) : Colors.white,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
       child: Padding(
         padding: const EdgeInsets.all(20.0),
         child: SingleChildScrollView(
@@ -127,7 +128,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
               Text(
                 context.l10n.feedbackTitle,
                 style: const TextStyle(
-                  fontSize: 22,
+                  fontSize: AppFont.xl,
                   fontWeight: FontWeight.bold,
                   color: Colors.blueAccent,
                 ),
@@ -155,7 +156,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
                       foregroundColor: Colors.white,
                       backgroundColor: Colors.redAccent,
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8)),
+                          borderRadius: BorderRadius.circular(AppRadius.sm)),
                     ),
                     child: Text(context.l10n.commonCancel),
                   ),
@@ -166,7 +167,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
                       backgroundColor: Colors.green,
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8)),
+                          borderRadius: BorderRadius.circular(AppRadius.sm)),
                     ),
                     child: _isLoading
                         ? const SizedBox(
@@ -199,7 +200,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
         filled: true,
         fillColor: isDark ? const Color(0xFF2C2C2C) : Colors.grey.shade100,
         border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(AppRadius.sm),
             borderSide: BorderSide.none),
         contentPadding:
             const EdgeInsets.symmetric(vertical: 12, horizontal: 15),

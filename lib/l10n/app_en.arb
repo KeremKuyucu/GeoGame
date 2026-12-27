@@ -294,5 +294,28 @@
   "settingsGoogleAccount": "Google Account",
   "gameBorderlineMapLoadError": "Map data could not be loaded",
   "profileOfflineBadge": "Offline",
-  "profileOfflineBackupActive": "Local backup active"
+  "profileOfflineBackupActive": "Local backup active",
+  "gameCommonStreak": "Streak: {count}",
+  "@gameCommonStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gameCommonHowToPlay": "How to play",
+  "gameCommonModeChoice": "Multiple choice",
+  "gameCommonModeTyping": "Typing mode",
+  "gameDistanceClosest": "CLOSEST GUESS",
+  "homeContinue": "Continue",
+  "homeModeOfTheDay": "Mode of the day",
+  "homeAllModes": "All games",
+  "leaderboardPlayerCount": "{count, plural, =1{1 player} other{{count} players}}",
+  "@leaderboardPlayerCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

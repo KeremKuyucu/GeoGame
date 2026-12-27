@@ -224,5 +224,14 @@
   "settingsGoogleAccount": "Conta do Google",
   "gameBorderlineMapLoadError": "Não foi possível carregar os dados do mapa",
   "profileOfflineBadge": "Offline",
-  "profileOfflineBackupActive": "Backup local ativo"
+  "profileOfflineBackupActive": "Backup local ativo",
+  "gameCommonStreak": "Sequência: {count}",
+  "gameCommonHowToPlay": "Como jogar",
+  "gameCommonModeChoice": "Escolha múltipla",
+  "gameCommonModeTyping": "Modo de escrita",
+  "gameDistanceClosest": "PALPITE MAIS PRÓXIMO",
+  "homeContinue": "Continuar",
+  "homeModeOfTheDay": "Modo do dia",
+  "homeAllModes": "Todos os jogos",
+  "leaderboardPlayerCount": "{count, plural, =1{1 jogador} other{{count} jogadores}}"
 }

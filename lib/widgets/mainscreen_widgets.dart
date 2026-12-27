@@ -3,66 +3,100 @@ import 'package:flutter/material.dart';
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/widgets/game_card.dart';
 import 'package:geogame/screens/mainscreen/main_screen_controller.dart';
+import 'package:geogame/services/last_game_service.dart';
 import 'package:geogame/l10n/l10n.dart';
+import 'package:geogame/theme/app_theme.dart';
 
-/// Grid görünümü widget'ı
-class MainScreenGameGrid extends StatelessWidget {
+/// Lobi içeriği: üstte öne çıkan oyun, altında diğer modlar.
+class MainScreenGames extends StatelessWidget {
   final MainScreenController controller;
-  final double? topPadding;
+  final double topPadding;
+  final Widget? banner;
 
-  const MainScreenGameGrid({
+  const MainScreenGames({
     super.key,
     required this.controller,
-    this.topPadding,
+    required this.topPadding,
+    this.banner,
   });
+
+  static const double _maxContentWidth = 1100;
 
   @override
   Widget build(BuildContext context) {
-    return GridView.builder(
-      padding: EdgeInsets.fromLTRB(20, topPadding ?? 100, 20, 95),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: 20,
-        mainAxisSpacing: 20,
-        childAspectRatio: 1.8,
-      ),
-      itemCount: gameMetadataList.length,
-      itemBuilder: (context, index) => GameCard(
-        metadata: gameMetadataList[index],
-        isGrid: true,
-        onTap: () => controller.startGame(gameMetadataList[index]),
-      ),
-    );
-  }
-}
+    final l10n = context.l10n;
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
 
-/// Liste görünümü widget'ı
-class MainScreenGameList extends StatelessWidget {
-  final MainScreenController controller;
-  final double? topPadding;
+    return ValueListenableBuilder<GameType?>(
+      valueListenable: LastGameService.notifier,
+      builder: (context, lastPlayed, _) {
+        final featured = lastPlayed ?? LastGameService.modeOfTheDay();
+        final others =
+            gameMetadataList.where((m) => m.type != featured).toList();
 
-  const MainScreenGameList({
-    super.key,
-    required this.controller,
-    this.topPadding,
-  });
+        return LayoutBuilder(
+          builder: (context, constraints) {
+            final double width = constraints.maxWidth;
+            final bool isWide = width > 700;
+            final double side = width > _maxContentWidth + 40
+                ? (width - _maxContentWidth) / 2
+                : 20;
 
-  @override
-  Widget build(BuildContext context) {
-    return ListView.builder(
-      padding: EdgeInsets.fromLTRB(20, topPadding ?? 100, 20, 95),
-      itemCount: gameMetadataList.length,
-      itemBuilder: (context, index) => Padding(
-        padding: const EdgeInsets.only(bottom: 25),
-        child: SizedBox(
-          height: 200,
-          child: GameCard(
-            metadata: gameMetadataList[index],
-            isGrid: false,
-            onTap: () => controller.startGame(gameMetadataList[index]),
-          ),
-        ),
-      ),
+            return CustomScrollView(
+              slivers: [
+                SliverToBoxAdapter(child: SizedBox(height: topPadding)),
+                if (banner != null) SliverToBoxAdapter(child: banner),
+                SliverPadding(
+                  padding: EdgeInsets.symmetric(horizontal: side),
+                  sliver: SliverToBoxAdapter(
+                    child: SizedBox(
+                      height: isWide ? 280 : 200,
+                      child: GameCard(
+                        metadata: GameMetadata.of(featured),
+                        heroLabel: lastPlayed != null
+                            ? l10n.homeContinue
+                            : l10n.homeModeOfTheDay,
+                        onTap: () =>
+                            controller.startGame(GameMetadata.of(featured)),
+                      ),
+                    ),
+                  ),
+                ),
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(side + 2, 24, side, 12),
+                  sliver: SliverToBoxAdapter(
+                    child: Text(
+                      l10n.homeAllModes,
+                      style: TextStyle(
+                        fontSize: AppFont.lg,
+                        fontWeight: FontWeight.w800,
+                        color: isDark ? Colors.white : AppColors.ink,
+                      ),
+                    ),
+                  ),
+                ),
+                SliverPadding(
+                  // Alt boşluk yüzen gezinme çubuğu için.
+                  padding: EdgeInsets.fromLTRB(side, 0, side, 110),
+                  sliver: SliverGrid.builder(
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: isWide ? 3 : 2,
+                      crossAxisSpacing: 14,
+                      mainAxisSpacing: 14,
+                      mainAxisExtent: isWide ? 190 : 124,
+                    ),
+                    itemCount: others.length,
+                    itemBuilder: (context, index) => GameCard(
+                      metadata: others[index],
+                      onTap: () => controller.startGame(others[index]),
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 }
@@ -85,7 +119,7 @@ class LoginWarningBanner extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: isDark ? Colors.black45 : Colors.white70,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         border: Border.all(
           color: Colors.orange.shade300.withValues(alpha: 0.5),
         ),
@@ -110,17 +144,17 @@ class LoginWarningBanner extends StatelessWidget {
               context.l10n.authWarningNoAccount,
               style: const TextStyle(
                 fontWeight: FontWeight.w600,
-                fontSize: 13,
+                fontSize: AppFont.sm,
               ),
             ),
           ),
           TextButton(
             style: TextButton.styleFrom(
               foregroundColor: Colors.white,
-              backgroundColor: const Color(0xff6200ee),
+              backgroundColor: AppColors.primary,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(AppRadius.sm),
               ),
             ),
             onPressed: onLoginPressed,

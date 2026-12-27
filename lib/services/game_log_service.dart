@@ -19,6 +19,10 @@ abstract final class GameLogService {
   static Future<void> _lock = Future.value();
   static bool _isSyncing = false;
 
+  /// Her test kendi sahte saatinde çalışır; sıra öncekine bağlı kalmasın.
+  @visibleForTesting
+  static void debugResetLock() => _lock = Future.value();
+
   static Future<T> _synchronized<T>(Future<T> Function() action) {
     final completer = Completer<T>();
     _lock = _lock.then((_) async {

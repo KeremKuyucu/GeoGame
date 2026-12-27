@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 
-import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/l10n/l10n.dart';
+import 'package:geogame/models/game_metadata.dart';
+import 'package:geogame/screens/settings/settings_controller.dart';
+import 'package:geogame/theme/app_theme.dart';
+import 'package:geogame/theme/game_palette.dart';
 
-/// Oyuna girmeden önce gösterilen animasyonlu giriş ekranı
+/// Oyuna girmeden önce kuralları gösteren tanıtım ekranı.
 class GameIntroScreen extends StatefulWidget {
   final GameMetadata metadata;
   final VoidCallback onStart;
@@ -18,370 +21,367 @@ class GameIntroScreen extends StatefulWidget {
   State<GameIntroScreen> createState() => _GameIntroScreenState();
 }
 
-class _GameIntroScreenState extends State<GameIntroScreen>
-    with TickerProviderStateMixin {
-  late AnimationController _iconController;
-  late AnimationController _contentController;
-  late AnimationController _rulesController;
+class _GameIntroScreenState extends State<GameIntroScreen> {
+  static const double _maxContentWidth = 600;
 
-  late Animation<double> _iconScale;
-  late Animation<double> _iconRotation;
-  late Animation<double> _contentFade;
-  late Animation<Offset> _contentSlide;
-  late Animation<double> _rulesFade;
-
-  @override
-  void initState() {
-    super.initState();
-
-    // İkon animasyonu
-    _iconController = AnimationController(
-      duration: const Duration(milliseconds: 800),
-      vsync: this,
-    );
-
-    _iconScale = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _iconController, curve: Curves.elasticOut),
-    );
-
-    _iconRotation = Tween<double>(begin: -0.5, end: 0.0).animate(
-      CurvedAnimation(parent: _iconController, curve: Curves.easeOutBack),
-    );
-
-    // İçerik animasyonu
-    _contentController = AnimationController(
-      duration: const Duration(milliseconds: 600),
-      vsync: this,
-    );
-
-    _contentFade = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _contentController, curve: Curves.easeOut),
-    );
-
-    _contentSlide = Tween<Offset>(
-      begin: const Offset(0, 0.3),
-      end: Offset.zero,
-    ).animate(
-      CurvedAnimation(parent: _contentController, curve: Curves.easeOutCubic),
-    );
-
-    // Kurallar animasyonu
-    _rulesController = AnimationController(
-      duration: const Duration(milliseconds: 500),
-      vsync: this,
-    );
-
-    _rulesFade = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _rulesController, curve: Curves.easeOut),
-    );
-
-    // Animasyonları sırayla başlat
-    _startAnimations();
-  }
-
-  void _startAnimations() async {
-    await Future.delayed(const Duration(milliseconds: 100));
-    if (!mounted) return;
-    _iconController.forward();
-    await Future.delayed(const Duration(milliseconds: 300));
-    if (!mounted) return;
-    _contentController.forward();
-    await Future.delayed(const Duration(milliseconds: 200));
-    if (!mounted) return;
-    _rulesController.forward();
-  }
-
-  @override
-  void dispose() {
-    _iconController.dispose();
-    _contentController.dispose();
-    _rulesController.dispose();
-    super.dispose();
-  }
+  /// Mesafe hep yazarak, Haritada Bul hep dokunarak oynanır.
+  bool get _hasAnswerModes =>
+      widget.metadata.type != GameType.distance &&
+      widget.metadata.type != GameType.findmap;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final String title = widget.metadata.title(l10n);
-    final String desc = widget.metadata.description(l10n);
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final palette = GamePalette.of(
+      widget.metadata.type,
+      isDark: Theme.of(context).brightness == Brightness.dark,
+    );
+    final steps = widget.metadata.rules
+        .where((r) => r.kind == GameRuleKind.step)
+        .toList();
+    final notes = widget.metadata.rules
+        .where((r) => r.kind != GameRuleKind.step)
+        .toList();
 
     return Scaffold(
-      body: Container(
+      body: DecoratedBox(
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              widget.metadata.color.withValues(alpha: isDark ? 0.8 : 0.9),
-              isDark
-                  ? Colors.black
-                  : widget.metadata.color.withValues(alpha: 0.6),
-            ],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: palette.background,
           ),
         ),
-        child: SafeArea(
-          child: Column(
-            children: [
-              // Geri butonu
-              Align(
-                alignment: Alignment.topLeft,
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: IconButton(
-                    onPressed: () => Navigator.pop(context),
-                    icon:
-                        const Icon(Icons.close, color: Colors.white, size: 28),
-                  ),
-                ),
-              ),
-
-              // Ana içerik
-              Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Column(
-                    children: [
-                      const SizedBox(height: 20),
-
-                      // Animasyonlu ikon
-                      AnimatedBuilder(
-                        animation: _iconController,
-                        builder: (context, child) {
-                          return Transform.scale(
-                            scale: _iconScale.value,
-                            child: Transform.rotate(
-                              angle: _iconRotation.value,
-                              child: Container(
-                                width: 120,
-                                height: 120,
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withValues(alpha: 0.2),
-                                  shape: BoxShape.circle,
-                                  border: Border.all(
-                                    color: Colors.white.withValues(alpha: 0.4),
-                                    width: 3,
-                                  ),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color:
-                                          Colors.black.withValues(alpha: 0.3),
-                                      blurRadius: 20,
-                                      offset: const Offset(0, 10),
-                                    ),
-                                  ],
-                                ),
-                                child: Icon(
-                                  widget.metadata.iconData,
-                                  size: 60,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-
-                      const SizedBox(height: 30),
-
-                      // Başlık ve açıklama
-                      SlideTransition(
-                        position: _contentSlide,
-                        child: FadeTransition(
-                          opacity: _contentFade,
-                          child: Column(
-                            children: [
-                              Text(
-                                title.toUpperCase(),
-                                style: const TextStyle(
-                                  fontSize: 32,
-                                  fontWeight: FontWeight.w900,
-                                  color: Colors.white,
-                                  letterSpacing: 3,
-                                  shadows: [
-                                    Shadow(
-                                      color: Colors.black26,
-                                      blurRadius: 10,
-                                      offset: Offset(0, 4),
-                                    ),
-                                  ],
-                                ),
-                                textAlign: TextAlign.center,
-                              ),
-                              const SizedBox(height: 12),
-                              Text(
-                                desc,
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: Colors.white.withValues(alpha: 0.9),
-                                  height: 1.4,
-                                ),
-                                textAlign: TextAlign.center,
-                              ),
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    _IntroHeader(metadata: widget.metadata),
+                    ConstrainedBox(
+                      constraints:
+                          const BoxConstraints(maxWidth: _maxContentWidth),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (_hasAnswerModes) ...[
+                              _buildModeSwitch(l10n, palette),
+                              const SizedBox(height: 24),
                             ],
-                          ),
-                        ),
-                      ),
-
-                      const SizedBox(height: 40),
-
-                      // Kurallar kartı
-                      FadeTransition(
-                        opacity: _rulesFade,
-                        child: Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.all(20),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.15),
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.2),
-                              width: 1,
-                            ),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Icon(
-                                    Icons.info_outline,
-                                    color: Colors.white.withValues(alpha: 0.9),
-                                    size: 22,
-                                  ),
-                                  const SizedBox(width: 10),
-                                  Text(
-                                    l10n.gameCommonRules,
-                                    style: const TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                ],
+                            Text(
+                              l10n.gameCommonHowToPlay,
+                              style: TextStyle(
+                                fontSize: AppFont.lg,
+                                fontWeight: FontWeight.w800,
+                                color: palette.text,
                               ),
-                              const SizedBox(height: 16),
-                              ...widget.metadata.rules.asMap().entries.map(
-                                (entry) {
-                                  return TweenAnimationBuilder<double>(
-                                    tween: Tween(begin: 0.0, end: 1.0),
-                                    duration: Duration(
-                                      milliseconds: 400 + (entry.key * 100),
-                                    ),
-                                    curve: Curves.easeOut,
-                                    builder: (context, value, child) {
-                                      return Opacity(
-                                        opacity: value,
-                                        child: Transform.translate(
-                                          offset: Offset(20 * (1 - value), 0),
-                                          child: child,
-                                        ),
-                                      );
-                                    },
-                                    child: Padding(
-                                      padding:
-                                          const EdgeInsets.only(bottom: 12),
-                                      child: Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Container(
-                                            padding: const EdgeInsets.all(6),
-                                            decoration: BoxDecoration(
-                                              color: Colors.white
-                                                  .withValues(alpha: 0.2),
-                                              borderRadius:
-                                                  BorderRadius.circular(8),
-                                            ),
-                                            child: Icon(
-                                              entry.value.icon,
-                                              size: 18,
-                                              color: Colors.white,
-                                            ),
-                                          ),
-                                          const SizedBox(width: 12),
-                                          Expanded(
-                                            child: Text(
-                                              entry.value.text(l10n),
-                                              style: TextStyle(
-                                                fontSize: 14,
-                                                color: Colors.white
-                                                    .withValues(alpha: 0.9),
-                                                height: 1.4,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  );
-                                },
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-
-                      const SizedBox(height: 30),
-                    ],
-                  ),
-                ),
-              ),
-
-              // Başla butonu
-              Padding(
-                padding: const EdgeInsets.all(24),
-                child: AnimatedBuilder(
-                  animation: _rulesController,
-                  builder: (context, child) {
-                    return Transform.scale(
-                      scale: 0.8 + (0.2 * _rulesFade.value),
-                      child: Opacity(
-                        opacity: _rulesFade.value,
-                        child: child,
-                      ),
-                    );
-                  },
-                  child: SizedBox(
-                    width: double.infinity,
-                    height: 56,
-                    child: ElevatedButton(
-                      onPressed: widget.onStart,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.white,
-                        foregroundColor: widget.metadata.color,
-                        elevation: 8,
-                        shadowColor: Colors.black.withValues(alpha: 0.3),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.play_arrow_rounded,
-                            size: 28,
-                            color: widget.metadata.color,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            l10n.gameIntroStartGame,
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              color: widget.metadata.color,
                             ),
-                          ),
-                        ],
+                            const SizedBox(height: 14),
+                            for (final (index, rule) in steps.indexed)
+                              _RuleStep(
+                                number: index + 1,
+                                text: rule.text(l10n),
+                                isLast: index == steps.length - 1,
+                                palette: palette,
+                              ),
+                            const SizedBox(height: 18),
+                            for (final rule in notes)
+                              _RuleNote(
+                                rule: rule,
+                                text: rule.text(l10n),
+                                palette: palette,
+                              ),
+                          ],
+                        ),
                       ),
                     ),
+                  ],
+                ),
+              ),
+            ),
+            _buildStartButton(l10n, palette),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildModeSwitch(AppLocalizations l10n, GamePalette palette) {
+    return SizedBox(
+      width: double.infinity,
+      child: SegmentedButton<bool>(
+        showSelectedIcon: false,
+        style: SegmentedButton.styleFrom(
+          backgroundColor: palette.card,
+          foregroundColor: palette.textMuted,
+          selectedBackgroundColor: palette.base,
+          selectedForegroundColor: Colors.white,
+          side: BorderSide(color: palette.cardBorder),
+          minimumSize: const Size(0, 48),
+          textStyle: Theme.of(context).textTheme.labelLarge!.copyWith(
+                fontSize: AppFont.sm,
+                fontWeight: FontWeight.w700,
+              ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.md),
+          ),
+        ),
+        segments: [
+          ButtonSegment(
+            value: true,
+            icon: const Icon(Icons.grid_view_rounded, size: 18),
+            label: Text(l10n.gameCommonModeChoice),
+          ),
+          ButtonSegment(
+            value: false,
+            icon: const Icon(Icons.keyboard_rounded, size: 18),
+            label: Text(l10n.gameCommonModeTyping),
+          ),
+        ],
+        selected: {SettingsController.gameFilter.isButtonMode},
+        onSelectionChanged: (selection) => setState(
+          () => SettingsController().setButtonMode(selection.first),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStartButton(AppLocalizations l10n, GamePalette palette) {
+    return SafeArea(
+      top: false,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: _maxContentWidth),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+          child: SizedBox(
+            width: double.infinity,
+            height: 58,
+            child: FilledButton.icon(
+              onPressed: widget.onStart,
+              style: FilledButton.styleFrom(
+                backgroundColor: palette.base,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppRadius.lg),
+                ),
+                textStyle: Theme.of(context).textTheme.labelLarge!.copyWith(
+                      fontSize: AppFont.lg,
+                      fontWeight: FontWeight.w800,
+                    ),
+              ),
+              icon: const Icon(Icons.play_arrow_rounded, size: 28),
+              label: Text(l10n.gameIntroStartGame),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Oyunun kapak görseli, adı ve tek cümlelik açıklaması.
+class _IntroHeader extends StatelessWidget {
+  final GameMetadata metadata;
+
+  const _IntroHeader({required this.metadata});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final double height =
+        (MediaQuery.sizeOf(context).height * 0.38).clamp(220.0, 380.0);
+
+    return SizedBox(
+      height: height,
+      width: double.infinity,
+      child: ClipRRect(
+        borderRadius:
+            const BorderRadius.vertical(bottom: Radius.circular(AppRadius.xl)),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset(metadata.img, fit: BoxFit.cover),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.black.withValues(alpha: 0.30),
+                    Colors.transparent,
+                    Colors.black.withValues(alpha: 0.82),
+                  ],
+                  stops: const [0.0, 0.35, 1.0],
+                ),
+              ),
+            ),
+            Positioned(
+              left: 20,
+              right: 20,
+              bottom: 20,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    metadata.title(l10n),
+                    style: const TextStyle(
+                      fontSize: AppFont.display,
+                      fontWeight: FontWeight.w900,
+                      color: Colors.white,
+                      height: 1.1,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    metadata.description(l10n),
+                    style: TextStyle(
+                      fontSize: AppFont.md,
+                      color: Colors.white.withValues(alpha: 0.92),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SafeArea(
+              child: Align(
+                alignment: Alignment.topLeft,
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: IconButton.filled(
+                    onPressed: () => Navigator.pop(context),
+                    tooltip: l10n.commonClose,
+                    style: IconButton.styleFrom(
+                      backgroundColor: Colors.black.withValues(alpha: 0.45),
+                      foregroundColor: Colors.white,
+                    ),
+                    icon: const Icon(Icons.close_rounded),
                   ),
                 ),
               ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Numaralı oynanış adımı; adımlar ince bir çizgiyle bağlanır.
+class _RuleStep extends StatelessWidget {
+  final int number;
+  final String text;
+  final bool isLast;
+  final GamePalette palette;
+
+  const _RuleStep({
+    required this.number,
+    required this.text,
+    required this.isLast,
+    required this.palette,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Column(
+            children: [
+              Container(
+                width: 30,
+                height: 30,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: palette.base,
+                  shape: BoxShape.circle,
+                ),
+                child: Text(
+                  '$number',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: AppFont.sm,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+              if (!isLast)
+                Expanded(
+                  child: Container(
+                    width: 2,
+                    margin: const EdgeInsets.symmetric(vertical: 4),
+                    color: palette.accent.withValues(alpha: 0.25),
+                  ),
+                ),
             ],
           ),
-        ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Padding(
+              padding: EdgeInsets.only(top: 4, bottom: isLast ? 0 : 18),
+              child: Text(
+                text,
+                style: TextStyle(
+                  fontSize: AppFont.md,
+                  height: 1.4,
+                  color: palette.text,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Puanlama ve ipucu kutusu.
+class _RuleNote extends StatelessWidget {
+  final GameRule rule;
+  final String text;
+  final GamePalette palette;
+
+  const _RuleNote({
+    required this.rule,
+    required this.text,
+    required this.palette,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isScore = rule.kind == GameRuleKind.score;
+
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: palette.card,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        border: Border.all(color: palette.cardBorder),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            isScore ? Icons.star_rounded : Icons.lightbulb_rounded,
+            size: 26,
+            color: isScore ? AppColors.gold : palette.accent,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              text,
+              style: TextStyle(
+                fontSize: AppFont.sm,
+                height: 1.4,
+                color: palette.textMuted,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

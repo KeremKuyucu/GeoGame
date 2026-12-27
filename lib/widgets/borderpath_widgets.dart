@@ -5,80 +5,83 @@ import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/widgets/flag_loader.dart';
 import 'package:geogame/screens/games/borderpath/borderpath_controller.dart';
+import 'package:geogame/theme/app_theme.dart';
+import 'package:geogame/theme/game_palette.dart';
 
-/// Başlangıç/Bitiş kartı
-class BorderPathStartEndCard extends StatelessWidget {
+/// Başlangıç, hedef, hamle sayısı ve gidilen yol
+class BorderPathHeader extends StatelessWidget {
   final BorderPathGameController controller;
+  final VoidCallback onUndo;
 
-  const BorderPathStartEndCard({super.key, required this.controller});
+  const BorderPathHeader({
+    super.key,
+    required this.controller,
+    required this.onUndo,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final palette = controller.palette;
+    final l10n = context.l10n;
+
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.fromLTRB(16, 14, 8, 8),
       decoration: BoxDecoration(
-        color: controller.cardBg,
-        borderRadius: BorderRadius.circular(15),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.1),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        color: palette.card,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        border: Border.all(color: palette.cardBorder),
+        boxShadow: palette.shadow,
       ),
       child: Column(
         children: [
           Row(
             children: [
               Expanded(
-                child: _CountryInfo(
-                  label: context.l10n.gameBorderpathLabelStart,
+                child: _Endpoint(
+                  label: l10n.gameBorderpathLabelStart,
                   country: controller.startCountry!,
-                  color: Colors.green,
-                  textColor: controller.textColor,
+                  color: palette.isDark
+                      ? AppColors.successBright
+                      : AppColors.success,
+                  palette: palette,
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: Icon(
-                  Icons.arrow_forward,
-                  color: controller.textColor.withValues(alpha: 0.5),
-                  size: 30,
-                ),
-              ),
+              Icon(Icons.arrow_forward_rounded, color: palette.textMuted),
+              const SizedBox(width: 12),
               Expanded(
-                child: _CountryInfo(
-                  label: context.l10n.gameBorderpathLabelTarget,
+                child: _Endpoint(
+                  label: l10n.gameBorderpathLabelTarget,
                   country: controller.targetCountry!,
-                  color: Colors.red,
-                  textColor: controller.textColor,
+                  color: palette.isDark
+                      ? AppColors.dangerBright
+                      : AppColors.danger,
+                  palette: palette,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 15),
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: Colors.blue.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                _InfoChip(
-                  label: context.l10n.gameBorderpathLabelMoves,
-                  value: '${controller.movesCount}',
-                  icon: Icons.numbers,
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  '${l10n.gameBorderpathLabelMoves}: ${controller.movesCount}'
+                  '   ${l10n.gameBorderpathLabelOptimal}: '
+                  '${controller.optimalPathLength}',
+                  style: TextStyle(
+                    fontSize: AppFont.sm,
+                    fontWeight: FontWeight.w600,
+                    color: palette.textMuted,
+                  ),
                 ),
-                _InfoChip(
-                  label: context.l10n.gameBorderpathLabelOptimal,
-                  value: '${controller.optimalPathLength}',
-                  icon: Icons.route,
-                ),
-              ],
-            ),
+              ),
+              IconButton(
+                onPressed: controller.canUndo ? onUndo : null,
+                tooltip: l10n.gameBorderpathUndoMove,
+                color: palette.accent,
+                icon: const Icon(Icons.undo_rounded),
+              ),
+            ],
           ),
         ],
       ),
@@ -86,63 +89,57 @@ class BorderPathStartEndCard extends StatelessWidget {
   }
 }
 
-class _CountryInfo extends StatelessWidget {
+class _Endpoint extends StatelessWidget {
   final String label;
   final Country country;
   final Color color;
-  final Color textColor;
+  final GamePalette palette;
 
-  const _CountryInfo({
+  const _Endpoint({
     required this.label,
     required this.country,
     required this.color,
-    required this.textColor,
+    required this.palette,
   });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(
-          label,
-          style: TextStyle(
-              fontSize: 12, fontWeight: FontWeight.bold, color: color),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          country.getLocalizedName(Localization.currentLanguage),
-          textAlign: TextAlign.center,
-          style: TextStyle(
-              fontSize: 16, fontWeight: FontWeight.bold, color: textColor),
-        ),
-      ],
-    );
-  }
-}
-
-class _InfoChip extends StatelessWidget {
-  final String label;
-  final String value;
-  final IconData icon;
-
-  const _InfoChip(
-      {required this.label, required this.value, required this.icon});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(icon, size: 16, color: Colors.blue),
-        const SizedBox(width: 5),
-        Text('$label: ', style: const TextStyle(fontSize: 14)),
-        Text(value,
-            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
+        FlagWidget(iso2: country.iso2, flagUrl: country.flagUrl, size: 34),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: AppFont.xs,
+                  fontWeight: FontWeight.w700,
+                  color: color,
+                ),
+              ),
+              Text(
+                country.getLocalizedName(Localization.currentLanguage),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: AppFont.md,
+                  fontWeight: FontWeight.w800,
+                  color: palette.text,
+                  height: 1.15,
+                ),
+              ),
+            ],
+          ),
+        ),
       ],
     );
   }
 }
 
-/// Harita alanı
+/// Harita alanı; altında gidilen yol şeridi durur
 class BorderPathMapArea extends StatelessWidget {
   final BorderPathGameController controller;
 
@@ -150,156 +147,117 @@ class BorderPathMapArea extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = controller.palette;
+
     return Container(
-      height: MediaQuery.of(context).size.height * 0.45,
+      width: double.infinity,
       decoration: BoxDecoration(
-        color: controller.isDark ? Colors.black26 : Colors.white54,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: controller.isDark
-              ? Colors.white10
-              : Colors.indigo.withValues(alpha: 0.1),
-          width: 2,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.1),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
+        color: palette.card.withValues(alpha: palette.isDark ? 0.6 : 0.7),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        border: Border.all(color: palette.cardBorder),
+      ),
+      child: Column(
+        children: [
+          Expanded(child: _buildMap(context, palette)),
+          BorderPathTrail(controller: controller),
         ],
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(18),
-        child: controller.isLoadingMaps
-            ? Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    CircularProgressIndicator(
-                      color: controller.isDark ? Colors.white : Colors.indigo,
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      context.l10n.gameBorderpathLoadingMap,
-                      style: TextStyle(
-                          color: controller.textColor.withValues(alpha: 0.7)),
-                    ),
-                  ],
-                ),
-              )
-            : InteractiveViewer(
-                panEnabled: true,
-                boundaryMargin: const EdgeInsets.all(20),
-                minScale: 0.5,
-                maxScale: 5.0,
-                child: RepaintBoundary(
-                  child: CustomPaint(
-                    isComplex: true,
-                    willChange: false,
-                    painter: PathMapPainter(
-                      paths: controller.countryPaths,
-                      currentPath: controller.currentPath,
-                      availableNeighbors: controller.availableNeighbors,
-                      targetCountry: controller.targetCountry!,
-                      isDark: controller.isDark,
-                    ),
-                    child: Container(),
+    );
+  }
+
+  Widget _buildMap(BuildContext context, GamePalette palette) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppRadius.lg),
+      child: controller.isLoadingMaps
+          ? Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  CircularProgressIndicator(
+                    color: controller.isDark
+                        ? Colors.white
+                        : controller.palette.accent,
                   ),
+                  const SizedBox(height: 10),
+                  Text(
+                    context.l10n.gameBorderpathLoadingMap,
+                    style: TextStyle(
+                        color: controller.palette.text.withValues(alpha: 0.7)),
+                  ),
+                ],
+              ),
+            )
+          : InteractiveViewer(
+              panEnabled: true,
+              boundaryMargin: const EdgeInsets.all(20),
+              minScale: 0.5,
+              maxScale: 5.0,
+              child: RepaintBoundary(
+                child: CustomPaint(
+                  isComplex: true,
+                  willChange: false,
+                  painter: PathMapPainter(
+                    paths: controller.countryPaths,
+                    currentPath: controller.currentPath,
+                    availableNeighbors: controller.availableNeighbors,
+                    targetCountry: controller.targetCountry!,
+                    isDark: controller.isDark,
+                    pathColor: palette.accent,
+                  ),
+                  child: Container(),
                 ),
               ),
-      ),
+            ),
     );
   }
 }
 
-/// Mevcut yol kartı
-class BorderPathCurrentPath extends StatelessWidget {
+/// Gidilen yolun yatay kayan şeridi. Son adım hep görünür kalır.
+class BorderPathTrail extends StatelessWidget {
   final BorderPathGameController controller;
 
-  const BorderPathCurrentPath({super.key, required this.controller});
+  const BorderPathTrail({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: controller.cardBg,
-        borderRadius: BorderRadius.circular(15),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.1),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Icon(Icons.timeline, color: Colors.indigo),
-              const SizedBox(width: 10),
-              Text(
-                context.l10n.gameBorderpathCurrentPath,
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: controller.textColor,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 15),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: controller.currentPath.asMap().entries.map((entry) {
-              final index = entry.key;
-              final country = entry.value;
-              final isStart = index == 0;
-              final isEnd = country.iso3 == controller.targetCountry!.iso3;
+    final palette = controller.palette;
+    final path = controller.currentPath;
 
-              return Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                decoration: BoxDecoration(
-                  color: isEnd
-                      ? Colors.red.withValues(alpha: 0.2)
-                      : isStart
-                          ? Colors.green.withValues(alpha: 0.2)
-                          : Colors.blue.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: isEnd
-                        ? Colors.red
-                        : isStart
-                            ? Colors.green
-                            : Colors.blue,
-                    width: 2,
+    return Semantics(
+      label: context.l10n.gameBorderpathCurrentPath,
+      child: SizedBox(
+        height: 48,
+        width: double.infinity,
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          reverse: true,
+          padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+          child: Row(
+            children: [
+              for (final (index, country) in path.indexed) ...[
+                if (index > 0)
+                  Icon(Icons.chevron_right_rounded, color: palette.textMuted),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  height: 36,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: palette.accent.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
+                  ),
+                  child: Text(
+                    country.getLocalizedName(Localization.currentLanguage),
+                    style: TextStyle(
+                      color: palette.text,
+                      fontSize: AppFont.sm,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      '${index + 1}.',
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: controller.textColor),
-                    ),
-                    const SizedBox(width: 5),
-                    Text(
-                      country.getLocalizedName(Localization.currentLanguage),
-                      style: TextStyle(color: controller.textColor),
-                    ),
-                  ],
-                ),
-              );
-            }).toList(),
+              ],
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -318,98 +276,62 @@ class BorderPathNeighborsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!controller.isButtonMode) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(bottom: 15.0),
-            child: Text(
-              context.l10n.gameBorderpathNeighborsLabel,
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: controller.textColor,
-              ),
-            ),
-          ),
-          _buildKeyboardModeUI(context),
-        ],
-      );
-    }
+    if (!controller.isButtonMode) return _buildKeyboardModeUI(context);
+
+    final palette = controller.palette;
+    final neighbors = controller.availableNeighbors;
 
     return Container(
-      padding: const EdgeInsets.all(20),
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
       decoration: BoxDecoration(
-        color: controller.cardBg,
-        borderRadius: BorderRadius.circular(15),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.1),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        color: palette.card,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        border: Border.all(color: palette.cardBorder),
+        boxShadow: palette.shadow,
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              const Icon(Icons.explore, color: Colors.indigo),
-              const SizedBox(width: 10),
-              Text(
-                '${context.l10n.gameBorderpathNeighborsLabel} (${controller.availableNeighbors.length})',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: controller.textColor,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 15),
-          if (controller.availableNeighbors.isEmpty)
-            Center(
-              child: Text(
-                context.l10n.gameBorderpathNoNeighborsLeft,
-                style: const TextStyle(
-                    color: Colors.red, fontStyle: FontStyle.italic),
-              ),
-            )
-          else
-            Wrap(
-              spacing: 10,
-              runSpacing: 10,
-              children: controller.availableNeighbors.map((country) {
-                final isTarget = country.iso3 == controller.targetCountry!.iso3;
-                return ElevatedButton(
-                  onPressed: () => onCountrySelected(country),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: isTarget ? Colors.red : Colors.indigo,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 12),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10)),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (isTarget)
-                        const Padding(
-                          padding: EdgeInsets.only(right: 5),
-                          child: Icon(Icons.flag, size: 16),
-                        ),
-                      Text(
-                        country.getLocalizedName(Localization.currentLanguage),
-                        style: const TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                    ],
-                  ),
-                );
-              }).toList(),
+          Text(
+            '${context.l10n.gameBorderpathNeighborsLabel} (${neighbors.length})',
+            style: TextStyle(
+              fontSize: AppFont.md,
+              fontWeight: FontWeight.w800,
+              color: palette.text,
             ),
+          ),
+          const SizedBox(height: 10),
+          Flexible(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.only(bottom: 14),
+              child: neighbors.isEmpty
+                  ? Text(
+                      context.l10n.gameBorderpathNoNeighborsLeft,
+                      style: TextStyle(
+                        color: palette.isDark
+                            ? AppColors.dangerBright
+                            : AppColors.danger,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    )
+                  : Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final country in neighbors)
+                          _NeighborButton(
+                            country: country,
+                            isTarget:
+                                country.iso3 == controller.targetCountry!.iso3,
+                            palette: palette,
+                            onPressed: () => onCountrySelected(country),
+                          ),
+                      ],
+                    ),
+            ),
+          ),
         ],
       ),
     );
@@ -419,6 +341,8 @@ class BorderPathNeighborsSection extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         return Autocomplete<Country>(
+          // Alan ekranın altında; liste yukarı açılmalı.
+          optionsViewOpenDirection: OptionsViewOpenDirection.up,
           displayStringForOption: (Country option) =>
               option.getLocalizedName(Localization.currentLanguage),
           optionsBuilder: (TextEditingValue textEditingValue) {
@@ -448,8 +372,8 @@ class BorderPathNeighborsSection extends StatelessWidget {
             }
             return Container(
               decoration: BoxDecoration(
-                color: controller.cardBg,
-                borderRadius: BorderRadius.circular(15),
+                color: controller.palette.card,
+                borderRadius: BorderRadius.circular(AppRadius.lg),
                 boxShadow: const [
                   BoxShadow(
                       color: Colors.black12,
@@ -461,17 +385,18 @@ class BorderPathNeighborsSection extends StatelessWidget {
                 controller: fieldController,
                 focusNode: focusNode,
                 style: TextStyle(
-                    color: controller.textColor,
-                    fontSize: 18,
+                    color: controller.palette.text,
+                    fontSize: AppFont.lg,
                     fontWeight: FontWeight.w500),
-                cursorColor: Colors.indigo,
+                cursorColor: controller.palette.accent,
                 decoration: InputDecoration(
                   hintText: context.l10n.gameCommonInputHint,
                   hintStyle: TextStyle(
                       color: controller.isDark
                           ? Colors.grey
                           : Colors.grey.shade400),
-                  prefixIcon: const Icon(Icons.search, color: Colors.indigo),
+                  prefixIcon:
+                      Icon(Icons.search, color: controller.palette.accent),
                   filled: true,
                   fillColor: Colors.transparent,
                   border: InputBorder.none,
@@ -483,11 +408,11 @@ class BorderPathNeighborsSection extends StatelessWidget {
           },
           optionsViewBuilder: (context, onSelected, options) {
             return Align(
-              alignment: Alignment.topLeft,
+              alignment: Alignment.bottomLeft,
               child: Material(
                 elevation: 8.0,
-                color: controller.cardBg,
-                borderRadius: BorderRadius.circular(15),
+                color: controller.palette.card,
+                borderRadius: BorderRadius.circular(AppRadius.lg),
                 child: Container(
                   width: constraints.maxWidth,
                   constraints: const BoxConstraints(maxHeight: 250),
@@ -522,7 +447,8 @@ class BorderPathNeighborsSection extends StatelessWidget {
                         title: Text(
                           option.getLocalizedName(Localization.currentLanguage),
                           style: TextStyle(
-                            color: isTarget ? Colors.red : controller.textColor,
+                            color:
+                                isTarget ? Colors.red : controller.palette.text,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -544,6 +470,44 @@ class BorderPathNeighborsSection extends StatelessWidget {
   }
 }
 
+class _NeighborButton extends StatelessWidget {
+  final Country country;
+  final bool isTarget;
+  final GamePalette palette;
+  final VoidCallback onPressed;
+
+  const _NeighborButton({
+    required this.country,
+    required this.isTarget,
+    required this.palette,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return FilledButton.icon(
+      onPressed: onPressed,
+      style: FilledButton.styleFrom(
+        backgroundColor: isTarget ? AppColors.danger : palette.base,
+        foregroundColor: Colors.white,
+        minimumSize: const Size(0, 48),
+        padding: const EdgeInsets.fromLTRB(10, 0, 16, 0),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+        ),
+      ),
+      icon: FlagWidget(iso2: country.iso2, flagUrl: country.flagUrl, size: 24),
+      label: Text(
+        country.getLocalizedName(Localization.currentLanguage),
+        style: const TextStyle(
+          fontSize: AppFont.sm,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
+  }
+}
+
 /// Harita çizen painter
 class PathMapPainter extends CustomPainter {
   final Map<String, Path> paths;
@@ -551,6 +515,7 @@ class PathMapPainter extends CustomPainter {
   final List<Country> availableNeighbors;
   final Country targetCountry;
   final bool isDark;
+  final Color pathColor;
 
   PathMapPainter({
     required this.paths,
@@ -558,6 +523,7 @@ class PathMapPainter extends CustomPainter {
     required this.availableNeighbors,
     required this.targetCountry,
     required this.isDark,
+    required this.pathColor,
   });
 
   @override
@@ -614,8 +580,8 @@ class PathMapPainter extends CustomPainter {
         fillColor = Colors.red.withValues(alpha: 0.6);
         strokeColor = Colors.red.shade800;
       } else if (currentPath.any((c) => c.iso3 == iso3)) {
-        fillColor = Colors.blue.withValues(alpha: 0.5);
-        strokeColor = Colors.blue.shade800;
+        fillColor = pathColor.withValues(alpha: 0.55);
+        strokeColor = pathColor;
       } else {
         // Komşular (ama henüz seçilmemiş)
         fillColor = isDark ? Colors.grey.shade700 : Colors.grey.shade300;
@@ -680,7 +646,7 @@ class BorderPathVictoryDialog extends StatelessWidget {
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
           color: bgColor,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(AppRadius.xl),
           border: Border.all(
             color: Colors.amber.withValues(alpha: 0.5),
             width: 2,
@@ -721,7 +687,7 @@ class BorderPathVictoryDialog extends StatelessWidget {
               context.l10n.gameCommonCongratulations,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 28,
+                fontSize: AppFont.xxl,
                 fontWeight: FontWeight.w900,
                 color: textColor,
                 letterSpacing: 1,
@@ -732,7 +698,7 @@ class BorderPathVictoryDialog extends StatelessWidget {
               context.l10n.gameBorderpathVictoryMsg,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 16,
+                fontSize: AppFont.md,
                 color: textColor.withValues(alpha: 0.7),
                 fontWeight: FontWeight.w500,
               ),
@@ -744,7 +710,7 @@ class BorderPathVictoryDialog extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: isDark ? Colors.black26 : Colors.grey.shade100,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppRadius.lg),
               ),
               child: Column(
                 children: [
@@ -788,7 +754,7 @@ class BorderPathVictoryDialog extends StatelessWidget {
                     performanceColor.withValues(alpha: 0.05),
                   ],
                 ),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 border: Border.all(
                   color: performanceColor.withValues(alpha: 0.5),
                 ),
@@ -798,7 +764,7 @@ class BorderPathVictoryDialog extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  fontSize: 16,
+                  fontSize: AppFont.md,
                   color: performanceColor,
                 ),
               ),
@@ -816,7 +782,7 @@ class BorderPathVictoryDialog extends StatelessWidget {
                       side: BorderSide(
                           color: isDark ? Colors.white54 : Colors.black26),
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12)),
+                          borderRadius: BorderRadius.circular(AppRadius.md)),
                       foregroundColor: textColor,
                     ),
                     onPressed: onMainMenu,
@@ -828,13 +794,12 @@ class BorderPathVictoryDialog extends StatelessWidget {
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 16),
-                      backgroundColor: const Color(0xff6200ee),
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       elevation: 4,
-                      shadowColor:
-                          const Color(0xff6200ee).withValues(alpha: 0.4),
+                      shadowColor: AppColors.primary.withValues(alpha: 0.4),
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12)),
+                          borderRadius: BorderRadius.circular(AppRadius.md)),
                     ),
                     onPressed: onNewGame,
                     child: Text(
@@ -859,7 +824,7 @@ class BorderPathVictoryDialog extends StatelessWidget {
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
             color: iconColor.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(AppRadius.sm),
           ),
           child: Icon(icon, color: iconColor, size: 20),
         ),
@@ -869,7 +834,7 @@ class BorderPathVictoryDialog extends StatelessWidget {
             label,
             style: TextStyle(
               color: textColor.withValues(alpha: 0.7),
-              fontSize: 14,
+              fontSize: AppFont.sm,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -879,7 +844,7 @@ class BorderPathVictoryDialog extends StatelessWidget {
           style: TextStyle(
             color: textColor,
             fontWeight: FontWeight.bold,
-            fontSize: 18,
+            fontSize: AppFont.lg,
           ),
         ),
       ],

@@ -224,5 +224,14 @@
   "settingsGoogleAccount": "Аккаунт Google",
   "gameBorderlineMapLoadError": "Не удалось загрузить данные карты",
   "profileOfflineBadge": "Не в сети",
-  "profileOfflineBackupActive": "Локальное резервирование включено"
+  "profileOfflineBackupActive": "Локальное резервирование включено",
+  "gameCommonStreak": "Серия: {count}",
+  "gameCommonHowToPlay": "Как играть",
+  "gameCommonModeChoice": "Выбор ответа",
+  "gameCommonModeTyping": "Режим ввода",
+  "gameDistanceClosest": "БЛИЖАЙШИЙ ОТВЕТ",
+  "homeContinue": "Продолжить",
+  "homeModeOfTheDay": "Режим дня",
+  "homeAllModes": "Все игры",
+  "leaderboardPlayerCount": "{count, plural, one{{count} игрок} few{{count} игрока} many{{count} игроков} other{{count} игрока}}"
 }

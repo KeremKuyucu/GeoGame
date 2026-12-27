@@ -3,7 +3,9 @@ import 'package:geogame/screens/main_scaffold/main_scaffold_controller.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/l10n/l10n.dart';
+import 'package:geogame/services/last_game_service.dart';
 import 'package:geogame/widgets/game_intro_screen.dart';
+import 'package:geogame/theme/app_theme.dart';
 
 /// MainScreen için controller sınıfı
 /// Tüm iş mantığı (business logic) burada tutulur
@@ -32,6 +34,7 @@ class MainScreenController {
             metadata: metadata,
             onStart: () {
               // Intro ekranını kapat ve oyun sayfasına git
+              LastGameService.remember(metadata.type);
               Navigator.pop(context);
               Navigator.pushNamed(context, metadata.route);
             },
@@ -66,7 +69,7 @@ class MainScreenController {
         backgroundColor: Colors.orange.shade800,
         behavior: SnackBarBehavior.floating,
         margin: const EdgeInsets.all(15),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
         content: Row(
           children: [
             const Icon(Icons.warning_amber_rounded, color: Colors.white),
@@ -100,13 +103,6 @@ class MainScreenController {
 
   /// Tema durumuna göre arka plan renklerini döndürür
   List<Color> getBackgroundColors(bool isDark) {
-    return isDark
-        ? [const Color(0xFF1A1A1A), const Color(0xFF000000)]
-        : [const Color(0xFFF5F7FA), const Color(0xFFC3CFE2)];
-  }
-
-  /// Görünüm tipini belirler (Grid veya List)
-  bool shouldUseGridLayout(double maxWidth) {
-    return maxWidth > 800;
+    return AppColors.page(isDark);
   }
 }

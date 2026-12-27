@@ -4,6 +4,7 @@ import 'package:geogame/services/auth_service.dart';
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
+import 'package:geogame/theme/app_theme.dart';
 
 /// Hesap bölümü - Guest UI
 class SettingsGuestCard extends StatelessWidget {
@@ -37,7 +38,7 @@ class SettingsGuestCard extends StatelessWidget {
           Text(
             context.l10n.settingsGuest,
             style: TextStyle(
-              fontSize: 20,
+              fontSize: AppFont.lg,
               fontWeight: FontWeight.bold,
               color: isDark ? Colors.white : Colors.black87,
             ),
@@ -47,7 +48,7 @@ class SettingsGuestCard extends StatelessWidget {
             context.l10n.authLoginDescription,
             textAlign: TextAlign.center,
             style: TextStyle(
-                fontSize: 14,
+                fontSize: AppFont.sm,
                 color: isDark ? Colors.grey[400] : Colors.grey[600]),
           ),
           const SizedBox(height: 24),
@@ -65,7 +66,7 @@ class SettingsGuestCard extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12)),
+                        borderRadius: BorderRadius.circular(AppRadius.md)),
                   ),
                   child: Text(
                     context.l10n.authLogin,
@@ -124,7 +125,7 @@ class SettingsProfileCard extends StatelessWidget {
                   : null,
               onBackgroundImageError: hasAvatar ? (_, __) {} : null,
               backgroundColor: isDark
-                  ? const Color(0xFF2C2C3E)
+                  ? AppColors.ink
                   : Colors.grey[200],
               child: !hasAvatar
                   ? Text(
@@ -132,7 +133,7 @@ class SettingsProfileCard extends StatelessWidget {
                           ? AuthService.user.name[0].toUpperCase()
                           : '?',
                       style: const TextStyle(
-                        fontSize: 26,
+                        fontSize: AppFont.xxl,
                         fontWeight: FontWeight.bold,
                         color: Colors.blueAccent,
                       ),
@@ -148,7 +149,7 @@ class SettingsProfileCard extends StatelessWidget {
                 Text(
                   AuthService.user.name,
                   style: TextStyle(
-                    fontSize: 20,
+                    fontSize: AppFont.lg,
                     fontWeight: FontWeight.w700,
                     color: isDark ? Colors.white : Colors.black87,
                   ),
@@ -164,7 +165,7 @@ class SettingsProfileCard extends StatelessWidget {
                         color: isDark
                             ? Colors.blue.withValues(alpha: 0.15)
                             : Colors.blue.shade50,
-                        borderRadius: BorderRadius.circular(6),
+                        borderRadius: BorderRadius.circular(AppRadius.sm),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -175,7 +176,7 @@ class SettingsProfileCard extends StatelessWidget {
                           Text(
                             context.l10n.settingsGoogleAccount,
                             style: const TextStyle(
-                              fontSize: 12,
+                              fontSize: AppFont.xs,
                               fontWeight: FontWeight.w600,
                               color: Colors.blueAccent,
                             ),
@@ -191,7 +192,7 @@ class SettingsProfileCard extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               color: Colors.red.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.md),
             ),
             child: IconButton(
               onPressed: onSignOut,
@@ -239,7 +240,7 @@ class SettingsTile extends StatelessWidget {
         padding: const EdgeInsets.all(6),
         decoration: BoxDecoration(
           color: iconColor,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.sm),
         ),
         child: Icon(icon, color: Colors.white, size: 20),
       ),
@@ -247,7 +248,7 @@ class SettingsTile extends StatelessWidget {
         title,
         style: TextStyle(
           fontWeight: FontWeight.w600,
-          fontSize: 16,
+          fontSize: AppFont.md,
           color: isDark ? Colors.white : Colors.black87,
         ),
       ),
@@ -255,7 +256,7 @@ class SettingsTile extends StatelessWidget {
           ? Text(
               subtitle!,
               style: TextStyle(
-                fontSize: 12.5,
+                fontSize: AppFont.xs,
                 color: isDark ? Colors.grey[400] : Colors.grey[600],
               ),
             )
@@ -287,9 +288,9 @@ class SettingsSectionHeader extends StatelessWidget {
       child: Text(
         title.toUpperCase(),
         style: TextStyle(
-          fontSize: 12,
+          fontSize: AppFont.xs,
           fontWeight: FontWeight.w800,
-          color: isDark ? const Color(0xFFBB86FC) : const Color(0xFF6200EE),
+          color: isDark ? AppColors.primaryLight : AppColors.primary,
           letterSpacing: 1.2,
         ),
       ),
@@ -313,9 +314,9 @@ class SettingsContainer extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: isDark
-            ? const Color(0xFF1E1E2C).withValues(alpha: 0.85)
+            ? AppColors.surfaceDark.withValues(alpha: 0.85)
             : Colors.white.withValues(alpha: 0.90),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(
           color: isDark
               ? Colors.white.withValues(alpha: 0.12)
@@ -332,7 +333,7 @@ class SettingsContainer extends StatelessWidget {
       ),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
         clipBehavior: Clip.antiAlias,
         child: Column(children: children),
       ),
@@ -383,7 +384,7 @@ class SettingsLanguageTile extends StatelessWidget {
         padding: const EdgeInsets.all(6),
         decoration: BoxDecoration(
           color: Colors.blue,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.sm),
         ),
         child:
             const Icon(Icons.language_rounded, color: Colors.white, size: 20),
@@ -392,7 +393,7 @@ class SettingsLanguageTile extends StatelessWidget {
         context.l10n.settingsLang,
         style: TextStyle(
           fontWeight: FontWeight.w600,
-          fontSize: 16,
+          fontSize: AppFont.md,
           color: isDark ? Colors.white : Colors.black87,
         ),
       ),
@@ -404,7 +405,7 @@ class SettingsLanguageTile extends StatelessWidget {
             color: isDark
                 ? Colors.white.withValues(alpha: 0.08)
                 : Colors.black.withValues(alpha: 0.05),
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(AppRadius.md),
             border: Border.all(
               color: isDark
                   ? Colors.white.withValues(alpha: 0.12)
@@ -418,11 +419,11 @@ class SettingsLanguageTile extends StatelessWidget {
                   ? currentValue
                   : 'en',
               icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 20),
-              dropdownColor: isDark ? const Color(0xFF1E1E2C) : Colors.white,
-              style: TextStyle(
-                color: isDark ? Colors.white : Colors.black87,
-                fontWeight: FontWeight.w500,
-              ),
+              dropdownColor: isDark ? AppColors.surfaceDark : Colors.white,
+              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    color: isDark ? Colors.white : Colors.black87,
+                    fontWeight: FontWeight.w500,
+                  ),
               items: Localization.supportedLanguages
                   .map((String code) => DropdownMenuItem(
                         value: code,
@@ -482,7 +483,7 @@ class SettingsThemeTile extends StatelessWidget {
         padding: const EdgeInsets.all(6),
         decoration: BoxDecoration(
           color: iconBgColor,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.sm),
         ),
         child: Icon(themeIcon, color: Colors.white, size: 20),
       ),
@@ -490,7 +491,7 @@ class SettingsThemeTile extends StatelessWidget {
         context.l10n.settingsTheme,
         style: TextStyle(
           fontWeight: FontWeight.w600,
-          fontSize: 16,
+          fontSize: AppFont.md,
           color: isDark ? Colors.white : Colors.black87,
         ),
       ),
@@ -502,7 +503,7 @@ class SettingsThemeTile extends StatelessWidget {
             color: isDark
                 ? Colors.white.withValues(alpha: 0.08)
                 : Colors.black.withValues(alpha: 0.05),
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(AppRadius.md),
             border: Border.all(
               color: isDark
                   ? Colors.white.withValues(alpha: 0.12)
@@ -516,11 +517,11 @@ class SettingsThemeTile extends StatelessWidget {
                   ? currentTheme
                   : 'system',
               icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 20),
-              dropdownColor: isDark ? const Color(0xFF1E1E2C) : Colors.white,
-              style: TextStyle(
-                color: isDark ? Colors.white : Colors.black87,
-                fontWeight: FontWeight.w500,
-              ),
+              dropdownColor: isDark ? AppColors.surfaceDark : Colors.white,
+              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    color: isDark ? Colors.white : Colors.black87,
+                    fontWeight: FontWeight.w500,
+                  ),
               items: [
                 DropdownMenuItem(
                   value: 'system',

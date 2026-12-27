@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:geogame/widgets/leaderboard_widgets.dart';
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/screens/leaderboard/leaderboard_controller.dart';
+import 'package:geogame/theme/app_theme.dart';
 
 class Leaderboard extends StatefulWidget {
   const Leaderboard({super.key});
@@ -26,7 +27,7 @@ class _LeaderboardState extends State<Leaderboard> {
             content: Text(_controller.errorMessage!),
             backgroundColor: Colors.redAccent,
             behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
           ),
         );
       }
@@ -50,14 +51,14 @@ class _LeaderboardState extends State<Leaderboard> {
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFFFFB300), Color(0xFFFF2A6D)],
+                  colors: [AppColors.gold, AppColors.pink],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFFFFB300).withValues(alpha: 0.35),
+                    color: AppColors.gold.withValues(alpha: 0.35),
                     blurRadius: 10,
                     offset: const Offset(0, 3),
                   ),
@@ -75,8 +76,8 @@ class _LeaderboardState extends State<Leaderboard> {
               style: TextStyle(
                 fontWeight: FontWeight.w900,
                 letterSpacing: 2,
-                color: isDark ? Colors.white : const Color(0xFF2C2C3E),
-                fontSize: 18,
+                color: isDark ? Colors.white : AppColors.ink,
+                fontSize: AppFont.lg,
               ),
             ),
           ],
@@ -128,19 +129,19 @@ class _LeaderboardState extends State<Leaderboard> {
                       padding: const EdgeInsets.all(18),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: (isDark ? const Color(0xFF6200EE) : Colors.pink)
+                        color: (isDark ? AppColors.primary : Colors.pink)
                             .withValues(alpha: 0.15),
                       ),
                       child: const CircularProgressIndicator(
                         strokeWidth: 3,
-                        valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFFF2A6D)),
+                        valueColor: AlwaysStoppedAnimation<Color>(AppColors.pink),
                       ),
                     ),
                     const SizedBox(height: 18),
                     Text(
                       context.l10n.commonLoading,
                       style: TextStyle(
-                        fontSize: 14,
+                        fontSize: AppFont.sm,
                         fontWeight: FontWeight.w600,
                         color: isDark ? Colors.grey[400] : Colors.grey[600],
                       ),
@@ -149,8 +150,8 @@ class _LeaderboardState extends State<Leaderboard> {
                 ),
               )
             : RefreshIndicator(
-                color: const Color(0xFFFF2A6D),
-                backgroundColor: isDark ? const Color(0xFF2C2C3E) : Colors.white,
+                color: AppColors.pink,
+                backgroundColor: isDark ? AppColors.ink : Colors.white,
                 edgeOffset: topInset,
                 displacement: 32,
                 onRefresh: () async {
@@ -195,10 +196,10 @@ class _LeaderboardState extends State<Leaderboard> {
                                         Container(
                                           padding: const EdgeInsets.all(4),
                                           decoration: BoxDecoration(
-                                            color: const Color(0xFF7C4DFF)
+                                            color: AppColors.violet
                                                 .withValues(alpha: 0.15),
                                             borderRadius:
-                                                BorderRadius.circular(6),
+                                                BorderRadius.circular(AppRadius.sm),
                                           ),
                                           child: const Icon(
                                             Icons.format_list_numbered_rounded,
@@ -210,7 +211,7 @@ class _LeaderboardState extends State<Leaderboard> {
                                         Text(
                                           context.l10n.leaderboardTopPlayers,
                                           style: TextStyle(
-                                            fontSize: 14,
+                                            fontSize: AppFont.sm,
                                             fontWeight: FontWeight.w800,
                                             letterSpacing: 0.5,
                                             color: isDark
@@ -227,12 +228,13 @@ class _LeaderboardState extends State<Leaderboard> {
                                                 ? Colors.white.withValues(alpha: 0.08)
                                                 : Colors.black.withValues(alpha: 0.05),
                                             borderRadius:
-                                                BorderRadius.circular(10),
+                                                BorderRadius.circular(AppRadius.md),
                                           ),
                                           child: Text(
-                                            '${_controller.users.length} ${context.l10n.navRank}',
+                                            context.l10n.leaderboardPlayerCount(
+                                                _controller.users.length),
                                             style: TextStyle(
-                                              fontSize: 11,
+                                              fontSize: AppFont.xs,
                                               fontWeight: FontWeight.w700,
                                               color: isDark
                                                   ? Colors.grey.shade400

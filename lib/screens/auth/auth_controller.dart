@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:geogame/screens/main_scaffold/main_scaffold_controller.dart';
+import 'package:geogame/theme/app_theme.dart';
 
 class AuthController {
   // Colors
@@ -33,7 +34,7 @@ class AuthController {
         behavior: SnackBarBehavior.floating,
         elevation: 0,
         margin: const EdgeInsets.all(20),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
       ),
     );
   }

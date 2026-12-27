@@ -6,12 +6,14 @@ import 'package:geogame/services/ad_service.dart';
 import 'package:geogame/services/auth_service.dart';
 import 'package:geogame/services/bonus_service.dart';
 import 'package:geogame/services/game_log_service.dart';
+import 'package:geogame/services/last_game_service.dart';
 import 'package:geogame/services/telemetry_service.dart';
 
 class SplashScreenController {
   Future<void> initialize() async {
     try {
       await Country.loadCountries(SettingsController.gameFilter);
+      await LastGameService.load();
       AdService.initialize();
       TelemetryService.init();
       AuthService.initAuthStateListener();

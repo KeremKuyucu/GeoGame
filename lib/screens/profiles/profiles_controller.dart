@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/services/auth_service.dart';
+import 'package:geogame/theme/app_theme.dart';
 
 /// Profiles için veri ve iş mantığı controller'ı
 class ProfilesController {
@@ -11,6 +12,12 @@ class ProfilesController {
 
   static Map<String, dynamic>? _cachedUserStats;
   static String? _cachedUserId;
+
+  @visibleForTesting
+  static void debugSetStats(Map<String, dynamic> stats) {
+    _cachedUserStats = stats;
+    _cachedUserId = AuthService.currentUserId;
+  }
 
   Map<String, dynamic>? userStats;
   bool isLoading = true;
@@ -71,9 +78,7 @@ class ProfilesController {
 
   /// Tema durumuna göre arka plan renklerini döndürür
   List<Color> getBackgroundColors(bool isDark) {
-    return isDark
-        ? [const Color(0xFF1A1A1A), const Color(0xFF000000)]
-        : [const Color(0xFFF5F7FA), const Color(0xFFC3CFE2)];
+    return AppColors.page(isDark);
   }
 
   /// Kullanıcı profil verilerini Supabase'den çeker

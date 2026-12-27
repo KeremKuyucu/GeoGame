@@ -6,6 +6,7 @@ import 'package:geogame/services/auth_service.dart';
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/widgets/auth_widgets.dart';
 import 'package:geogame/screens/auth/auth_controller.dart';
+import 'package:geogame/theme/app_theme.dart';
 
 class AuthPage extends StatefulWidget {
   final VoidCallback? onLoginSuccess;
@@ -148,7 +149,7 @@ class _AuthPageState extends State<AuthPage>
                                 context.l10n.authLogin,
                                 style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 22,
+                                  fontSize: AppFont.xl,
                                   fontWeight: FontWeight.bold,
                                   letterSpacing: 0.5,
                                 ),
@@ -161,7 +162,7 @@ class _AuthPageState extends State<AuthPage>
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.75),
-                              fontSize: 13.5,
+                              fontSize: AppFont.sm,
                               height: 1.4,
                             ),
                           ),
@@ -204,7 +205,7 @@ class _AuthPageState extends State<AuthPage>
                           padding: const EdgeInsets.symmetric(
                               horizontal: 20, vertical: 12),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(AppRadius.xl),
                           ),
                         ),
                         child: Row(
@@ -214,7 +215,7 @@ class _AuthPageState extends State<AuthPage>
                               context.l10n.authContinueAsGuest,
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.75),
-                                fontSize: 14,
+                                fontSize: AppFont.sm,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
@@ -259,7 +260,7 @@ class _AuthFeatureItem extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
         color: Colors.black.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(
           color: Colors.white.withValues(alpha: 0.08),
           width: 1,
@@ -285,7 +286,7 @@ class _AuthFeatureItem extends StatelessWidget {
                   title,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 13.5,
+                    fontSize: AppFont.sm,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -293,7 +294,7 @@ class _AuthFeatureItem extends StatelessWidget {
                   description,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.65),
-                    fontSize: 11.5,
+                    fontSize: AppFont.xs,
                   ),
                 ),
               ],

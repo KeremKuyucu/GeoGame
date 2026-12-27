@@ -10,6 +10,7 @@ import 'package:geogame/services/geojson_service.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/services/haptic_service.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
+import 'package:geogame/theme/game_palette.dart';
 
 class BorderPathGameController {
   final TextEditingController textController = TextEditingController();
@@ -25,20 +26,9 @@ class BorderPathGameController {
   Map<String, Path> countryPaths = {};
   bool isLoadingMaps = true;
 
-  List<Color> getBackgroundColors() {
-    return SettingsController.settings.darkTheme
-        ? [const Color(0xFF1A237E), Colors.black]
-        : [const Color(0xFFE8EAF6), const Color(0xFF9FA8DA)];
-  }
-
-  Color get cardBg => SettingsController.settings.darkTheme
-      ? const Color(0xFF283593).withValues(alpha: 0.5)
-      : Colors.white;
-
-  Color get textColor =>
-      SettingsController.settings.darkTheme ? Colors.white : Colors.black87;
-
   bool get isDark => SettingsController.settings.darkTheme;
+  GamePalette get palette => GamePalette.of(GameType.borderpath, isDark: isDark);
+
   bool get isButtonMode => SettingsController.gameFilter.isButtonMode;
 
   Future<void> initializeGame() async {
@@ -84,6 +74,7 @@ class BorderPathGameController {
   Future<void> startNextRound({bool passMode = false}) async {
     isLoadingMaps = true;
     if (passMode) GameSession.current.submitPass();
+    GameSession.current.startNewQuestion();
     final data = GameService.createBorderPathGame();
     await loadLevel(data);
   }
@@ -99,15 +90,19 @@ class BorderPathGameController {
     }
   }
 
+  /// Komşu haritaları sonradan yüklendiğinde ekranı yenilemek için.
+  VoidCallback? onMapsLoaded;
+
   void updateAvailableNeighbors() {
     if (currentPath.isEmpty) return;
 
     availableNeighbors = GameService.getAvailableNeighbors(currentPath);
 
-    for (Country neighbor in availableNeighbors) {
-      loadCountryPath(neighbor);
-    }
+    Future.wait(availableNeighbors.map(loadCountryPath))
+        .then((_) => onMapsLoaded?.call());
   }
+
+  bool get canUndo => currentPath.length > 1 && !gameWon;
 
   bool selectCountry(Country country) {
     if (gameWon) return false;
@@ -154,7 +149,7 @@ class BorderPathGameController {
   }
 
   String getPerformanceText() {
-    final score = GameSession.current.totalScore;
+    final score = getScore();
     final l10n = Localization.current;
     if (score == 100) return l10n.gameBorderpathPerfPerfect;
     if (score >= 80) return l10n.gameBorderpathPerfGreat;
@@ -163,38 +158,15 @@ class BorderPathGameController {
   }
 
   Color getPerformanceColor() {
-    final score = GameSession.current.totalScore;
+    final score = getScore();
     if (score == 100) return Colors.green;
     if (score >= 80) return Colors.blue;
     if (score >= 60) return Colors.orange;
     return Colors.grey;
   }
 
-  List<Widget> getRules() {
-    final l10n = Localization.current;
-    return [
-      _buildRuleItem(Icons.flag, l10n.gameBorderpathRule1),
-      const SizedBox(height: 10),
-      _buildRuleItem(Icons.swap_horiz, l10n.gameBorderpathRule2),
-      const SizedBox(height: 10),
-      _buildRuleItem(Icons.route, l10n.gameBorderpathRule3),
-      const SizedBox(height: 10),
-      _buildRuleItem(Icons.map, l10n.gameBorderpathRule4),
-    ];
-  }
-
-  Widget _buildRuleItem(IconData icon, String text) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, size: 20, color: Colors.indigo),
-        const SizedBox(width: 10),
-        Expanded(child: Text(text, style: const TextStyle(fontSize: 14))),
-      ],
-    );
-  }
-
   void dispose() {
+    onMapsLoaded = null;
     textController.dispose();
   }
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:geogame/models/countries.dart';
-import 'package:geogame/l10n/l10n.dart';
+import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/widgets/borderline_widgets.dart';
 import 'package:geogame/widgets/game_widgets.dart';
 
@@ -44,12 +44,14 @@ class _BorderLineGameState extends State<BorderLineGame>
 
   Future<void> _initializeGame() async {
     await _controller.initializeGame();
+    if (!mounted) return;
     setState(() {});
     _animController.forward(from: 0.0);
   }
 
   Future<void> _checkAnswer(int index, {Country? selected}) async {
     final bool isCorrect = await _controller.checkAnswer(index, selected: selected);
+    if (!mounted) return;
     setState(() {
       if (isCorrect) {
         _animController.forward(from: 0.0);
@@ -68,47 +70,21 @@ class _BorderLineGameState extends State<BorderLineGame>
 
   @override
   Widget build(BuildContext context) {
+    final palette = _controller.palette;
+
     return GameScaffold(
-      title: context.l10n.gameBorderlineTitle,
-      backgroundColors: _controller.getBackgroundColors(),
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              // Harita/şekil alanı
-              ScaleTransition(
-                scale: _scaleAnimation,
-                child: BorderLineMapContainer(
-                  controller: _controller,
-                ),
-              ),
-
-              const SizedBox(height: 25),
-
-              // Oyun alanı
-              if (_controller.isButtonMode)
-                GameButtonModeUI(onButtonPressed: _checkAnswer)
-              else
-                GameKeyboardModeUI(
-                  controller: _controller.textController,
-                  cardBg: _controller.cardBg,
-                  textColor: _controller.textColor,
-                  accentColor: _controller.accentColor,
-                  prefixIcon: Icons.map,
-                  showFlagInOptions: true,
-                  onCountrySelected: (Country selected) =>
-                      _checkAnswer(4, selected: selected),
-                ),
-
-              // Pas butonu (Sadece klavye modunda)
-              if (!_controller.isButtonMode) ...[
-                const SizedBox(height: 20),
-                GamePassButton(onPressed: _handlePass),
-              ],
-            ],
-          ),
+      type: GameType.borderline,
+      body: QuizBody(
+        palette: palette,
+        isButtonMode: _controller.isButtonMode,
+        textController: _controller.textController,
+        prefixIcon: Icons.map,
+        showFlagInOptions: true,
+        onAnswer: _checkAnswer,
+        onPass: _handlePass,
+        question: ScaleTransition(
+          scale: _scaleAnimation,
+          child: BorderLineMapContainer(controller: _controller),
         ),
       ),
     );

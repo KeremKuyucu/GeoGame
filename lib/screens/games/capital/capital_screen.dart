@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
 import 'package:geogame/models/countries.dart';
+import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/widgets/game_widgets.dart';
 
 import 'package:geogame/screens/games/capital/capital_controller.dart';
+import 'package:geogame/theme/app_theme.dart';
 
 class CapitalGame extends StatefulWidget {
   const CapitalGame({super.key});
@@ -50,6 +52,7 @@ class _CapitalGameState extends State<CapitalGame>
 
   Future<void> _checkAnswer(int index, {Country? selected}) async {
     final isCorrect = await _controller.checkAnswer(index, selected: selected);
+    if (!mounted) return;
     setState(() {
       if (isCorrect) {
         _animController.forward(from: 0.0);
@@ -68,103 +71,56 @@ class _CapitalGameState extends State<CapitalGame>
 
   @override
   Widget build(BuildContext context) {
+    final palette = _controller.palette;
+
     return GameScaffold(
-      title: context.l10n.gameCapitalTitle,
-      backgroundColors: _controller.getBackgroundColors(),
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              // Soru kartı
-              FadeTransition(
-                opacity: _fadeAnimation,
-                child: Container(
-                  width: double.infinity,
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 40, horizontal: 24),
-                  decoration: BoxDecoration(
-                    color: _controller.cardBg,
-                    borderRadius: BorderRadius.circular(30),
-                    boxShadow: [
-                      BoxShadow(
-                        color: _controller.accentColor.withValues(alpha: 0.2),
-                        blurRadius: 20,
-                        offset: const Offset(0, 10),
-                      ),
-                    ],
-                    border: Border.all(
-                      color: _controller.accentColor.withValues(alpha: 0.1),
-                      width: 1,
-                    ),
+      type: GameType.capital,
+      body: QuizBody(
+        palette: palette,
+        isButtonMode: _controller.isButtonMode,
+        textController: _controller.textController,
+        prefixIcon: Icons.search,
+        showFlagInOptions: true,
+        onAnswer: _checkAnswer,
+        onPass: _handlePass,
+        question: FadeTransition(
+          opacity: _fadeAnimation,
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(vertical: 36, horizontal: 24),
+            decoration: BoxDecoration(
+              color: palette.card,
+              borderRadius: BorderRadius.circular(AppRadius.xl),
+              border: Border.all(color: palette.cardBorder),
+              boxShadow: palette.shadow,
+            ),
+            child: Column(
+              children: [
+                Icon(Icons.location_city_rounded,
+                    size: 44, color: palette.accent),
+                const SizedBox(height: 16),
+                Text(
+                  context.l10n.gameCapitalContent,
+                  style: TextStyle(
+                    fontSize: AppFont.sm,
+                    fontWeight: FontWeight.w500,
+                    color: palette.textMuted,
                   ),
-                  child: Column(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: _controller.accentColor.withValues(alpha: 0.1),
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(
-                          Icons.location_city,
-                          size: 40,
-                          color: _controller.accentColor,
-                        ),
-                      ),
-                      const SizedBox(height: 20),
-                      Text(
-                        context.l10n.gameCapitalContent,
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: _controller.isDark
-                              ? Colors.grey.shade400
-                              : Colors.grey.shade600,
-                          letterSpacing: 1.2,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 16),
-                      Text(
-                        _controller.targetCapital,
-                        style: TextStyle(
-                          fontSize: 36,
-                          fontWeight: FontWeight.w900,
-                          color: _controller.textColor,
-                          height: 1.1,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  _controller.targetCapital,
+                  style: TextStyle(
+                    fontSize: AppFont.display,
+                    fontWeight: FontWeight.w900,
+                    color: palette.text,
+                    height: 1.1,
                   ),
+                  textAlign: TextAlign.center,
                 ),
-              ),
-
-              const SizedBox(height: 30),
-
-              // Oyun alanı
-              if (_controller.isButtonMode)
-                GameButtonModeUI(onButtonPressed: _checkAnswer)
-              else
-                GameKeyboardModeUI(
-                  controller: _controller.textController,
-                  cardBg: _controller.cardBg,
-                  textColor: _controller.textColor,
-                  accentColor: _controller.accentColor,
-                  prefixIcon: Icons.search,
-                  showFlagInOptions: true,
-                  onCountrySelected: (Country selected) =>
-                      _checkAnswer(0, selected: selected),
-                ),
-
-              // Pas butonu (Sadece klavye modunda)
-              if (!_controller.isButtonMode) ...[
-                const SizedBox(height: 30),
-                GamePassButton(onPressed: _handlePass),
               ],
-            ],
+            ),
           ),
         ),
       ),

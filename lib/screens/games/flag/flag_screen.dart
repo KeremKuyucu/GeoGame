@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 
 import 'package:geogame/models/countries.dart';
-import 'package:geogame/l10n/l10n.dart';
+import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/widgets/flag_loader.dart';
 import 'package:geogame/widgets/game_widgets.dart';
 
 import 'package:geogame/screens/games/flag/flag_controller.dart';
+import 'package:geogame/theme/app_theme.dart';
 
 class FlagGame extends StatefulWidget {
   const FlagGame({super.key});
@@ -51,6 +52,7 @@ class _FlagGameState extends State<FlagGame>
 
   Future<void> _checkAnswer(int index, {Country? selected}) async {
     final isCorrect = await _controller.checkAnswer(index, selected: selected);
+    if (!mounted) return;
     setState(() {
       if (isCorrect) {
         _animController.forward(from: 0.0);
@@ -69,69 +71,51 @@ class _FlagGameState extends State<FlagGame>
 
   @override
   Widget build(BuildContext context) {
-    return GameScaffold(
-      title: context.l10n.gameFlagTitle,
-      backgroundColors: _controller.getBackgroundColors(),
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              // Bayrak kartı
-              ScaleTransition(
-                scale: _fadeAnimation,
-                child: SizedBox(
-                  width: double.infinity,
-                  height: 250,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: FutureBuilder<bool>(
-                      future: FlagLoader.checkFlagAsset(_controller.targetIso2),
-                      builder: (context, snapshot) {
-                        if (snapshot.connectionState ==
-                            ConnectionState.waiting) {
-                          return const SizedBox(
-                            height: 250,
-                            child: Center(child: CircularProgressIndicator()),
-                          );
-                        }
+    final palette = _controller.palette;
 
-                        final bool exists = snapshot.data ?? false;
-                        return FlagLoader.buildFlagImage(
-                          existsLocally: exists,
-                          iso2: _controller.targetIso2,
-                          url: _controller.targetFlagUrl,
-                          height: 250,
-                        );
-                      },
+    return GameScaffold(
+      type: GameType.flag,
+      body: QuizBody(
+        palette: palette,
+        isButtonMode: _controller.isButtonMode,
+        textController: _controller.textController,
+        prefixIcon: Icons.flag,
+        onAnswer: _checkAnswer,
+        onPass: _handlePass,
+        question: ScaleTransition(
+          scale: _fadeAnimation,
+          child: FutureBuilder<bool>(
+            future: FlagLoader.checkFlagAsset(_controller.targetIso2),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const SizedBox(
+                  height: 220,
+                  child: Center(child: CircularProgressIndicator()),
+                );
+              }
+              // FittedBox sayesinde köşe ve gölge, farklı oranlardaki
+              // (Nepal, İsviçre) bayrakların kendi kenarına oturur.
+              return SizedBox(
+                width: double.infinity,
+                height: 230,
+                child: FittedBox(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      boxShadow: palette.shadow,
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      child: FlagLoader.buildNaturalFlagImage(
+                        existsLocally: snapshot.data ?? false,
+                        iso2: _controller.targetIso2,
+                        url: _controller.targetFlagUrl,
+                      ),
                     ),
                   ),
                 ),
-              ),
-
-              const SizedBox(height: 25),
-
-              // Oyun alanı
-              if (_controller.isButtonMode)
-                GameButtonModeUI(onButtonPressed: _checkAnswer)
-              else
-                GameKeyboardModeUI(
-                  controller: _controller.textController,
-                  cardBg: _controller.cardBg,
-                  textColor: _controller.textColor,
-                  accentColor: _controller.accentColor,
-                  prefixIcon: Icons.flag,
-                  onCountrySelected: (Country selected) =>
-                      _checkAnswer(4, selected: selected),
-                ),
-
-              // Pas butonu (Sadece klavye modunda)
-              if (!_controller.isButtonMode) ...[
-                const SizedBox(height: 20),
-                GamePassButton(onPressed: _handlePass),
-              ],
-            ],
+              );
+            },
           ),
         ),
       ),

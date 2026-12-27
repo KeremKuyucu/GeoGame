@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:geogame/widgets/distance_widgets.dart';
 import 'package:geogame/widgets/game_widgets.dart';
-import 'package:geogame/l10n/l10n.dart';
+import 'package:geogame/models/game_metadata.dart';
 
 import 'package:geogame/screens/games/distance/distance_controller.dart';
 
@@ -58,39 +58,43 @@ class _DistanceGameState extends State<DistanceGame> {
 
   @override
   Widget build(BuildContext context) {
+    final palette = _controller.palette;
+    final closest = _controller.closestGuess;
+    final others = _controller.otherGuesses;
+
     return GameScaffold(
-      title: context.l10n.gameDistanceTitle,
-      backgroundColors: _controller.getBackgroundColors(),
+      type: GameType.distance,
       body: Column(
         children: [
-          // Input dashboard
           DistanceInputDashboard(
             controller: _controller,
             onAnswerSubmit: _checkAnswer,
             onPass: _handlePass,
             onClearGuesses: () => setState(() => _controller.clearGuesses()),
           ),
-
-          // Tahmin listesi
-          Expanded(
-            child: _controller.guesses.isEmpty
-                ? DistanceEmptyState(isDark: _controller.isDark)
-                : ListView.builder(
-                    controller: _controller.scrollController,
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 10),
-                    itemCount: _controller.guesses.length,
-                    itemBuilder: (context, index) {
-                      final guess = _controller.guesses[index];
-                      return DistanceGuessCard(
-                        guess: guess,
-                        cardBg: _controller.cardBg,
-                        textColor: _controller.textColor,
-                        isFirst: index == 0,
-                      );
-                    },
-                  ),
-          ),
+          if (closest == null)
+            Expanded(child: DistanceEmptyState(palette: palette))
+          else ...[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+              child: DistanceGuessCard(
+                guess: closest,
+                palette: palette,
+                isClosest: true,
+              ),
+            ),
+            Expanded(
+              child: ListView.builder(
+                controller: _controller.scrollController,
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+                itemCount: others.length,
+                itemBuilder: (context, index) => DistanceGuessCard(
+                  guess: others[index],
+                  palette: palette,
+                ),
+              ),
+            ),
+          ],
         ],
       ),
     );

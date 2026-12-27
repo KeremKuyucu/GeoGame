@@ -11,6 +11,7 @@ import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/services/preferences_service.dart';
 import 'package:geogame/widgets/feedback_dialog.dart';
 import 'package:geogame/widgets/restart_widget.dart';
+import 'package:geogame/theme/app_theme.dart';
 
 export 'package:geogame/models/app_settings.dart';
 export 'package:geogame/models/countries.dart' show GameFilter;
@@ -43,9 +44,7 @@ class SettingsController {
 
   /// Tema durumuna göre arka plan renklerini döndürür (Tüm ekranlarla birebir uyumlu)
   List<Color> getBackgroundColors(bool isDark) {
-    return isDark
-        ? [const Color(0xFF1A1A1A), const Color(0xFF000000)]
-        : [const Color(0xFFF5F7FA), const Color(0xFFC3CFE2)];
+    return AppColors.page(isDark);
   }
 
   Future<void> signOut() => AuthService.signOut();
@@ -60,7 +59,7 @@ class SettingsController {
           behavior: SnackBarBehavior.floating,
           elevation: 4,
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
           margin: const EdgeInsets.all(16)));
   Future<void> restartApp(BuildContext context) async {
     MainScaffoldController.selectedIndex = 0;
@@ -208,7 +207,7 @@ class SettingsController {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: isDark ? const Color(0xFF2C2C2E) : Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
         title: Text(
           ctx.l10n.settingsTelemetryDialogTitle,
           style: TextStyle(
@@ -220,7 +219,7 @@ class SettingsController {
           ctx.l10n.settingsTelemetryDialogMessage,
           style: TextStyle(
             color: isDark ? Colors.grey[300] : Colors.grey[700],
-            fontSize: 14,
+            fontSize: AppFont.sm,
             height: 1.4,
           ),
         ),

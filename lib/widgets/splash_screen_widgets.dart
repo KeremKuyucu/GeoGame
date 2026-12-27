@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:geogame/screens/main_scaffold/main_scaffold.dart';
+import 'package:geogame/theme/app_theme.dart';
 
 /// SplashScreen body widget'ı
 class SplashScreenBody extends StatelessWidget {
@@ -71,7 +72,7 @@ class SplashScreenBody extends StatelessWidget {
                     Text(
                       'GeoGame',
                       style: TextStyle(
-                        fontSize: 42,
+                        fontSize: AppFont.display,
                         fontWeight: FontWeight.w900,
                         color: Colors.white,
                         letterSpacing: 4,

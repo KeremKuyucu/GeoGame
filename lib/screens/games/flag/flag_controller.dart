@@ -5,26 +5,14 @@ import 'package:geogame/screens/settings/settings_controller.dart';
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/services/game_service.dart';
 import 'package:geogame/l10n/l10n.dart';
-import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/widgets/custom_notification.dart';
+import 'package:geogame/theme/game_palette.dart';
 
 class FlagGameController {
   final TextEditingController textController = TextEditingController();
 
-  List<Color> getBackgroundColors() {
-    return SettingsController.settings.darkTheme
-        ? [const Color(0xFF004D40), const Color(0xFF00251A)]
-        : [const Color(0xFFE0F2F1), const Color(0xFF80CBC4)];
-  }
-
-  Color get cardBg => SettingsController.settings.darkTheme
-      ? const Color(0xFF263238)
-      : Colors.white;
-
-  Color get textColor =>
-      SettingsController.settings.darkTheme ? Colors.white : Colors.black87;
-
-  Color get accentColor => const Color(0xFF009688);
+  bool get isDark => SettingsController.settings.darkTheme;
+  GamePalette get palette => GamePalette.of(GameType.flag, isDark: isDark);
 
   String get targetIso2 => Country.targetCountry.iso2;
   String get targetFlagUrl => Country.targetCountry.flagUrl;
@@ -43,13 +31,13 @@ class FlagGameController {
 
     final isCorrect =
         await GameService.checkStandardAnswer(answer, GameType.flag, index);
-    textController.clear();
+    _clearInput();
     return isCorrect;
   }
 
   Future<String> handlePass() async {
     final passCountry = await GameService.handlePass();
-    textController.clear();
+    _clearInput();
     return passCountry;
   }
 
@@ -63,29 +51,15 @@ class FlagGameController {
     );
   }
 
-  List<Widget> getRules() {
-    final l10n = Localization.current;
-    return [
-      _buildRuleItem(Icons.save, l10n.gameCommonSavePointsWarning),
-      const SizedBox(height: 10),
-      _buildRuleItem(Icons.flag, l10n.gameFlagRuleWelcome),
-      const SizedBox(height: 10),
-      _buildRuleItem(Icons.star_border, l10n.gameCommonScoreSystemGeneric),
-    ];
-  }
+  bool _disposed = false;
 
-  Widget _buildRuleItem(IconData icon, String text) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, size: 20, color: Colors.teal),
-        const SizedBox(width: 10),
-        Expanded(child: Text(text, style: const TextStyle(fontSize: 14))),
-      ],
-    );
+  /// Doğru şık gösterilirken oyundan çıkılmış olabilir.
+  void _clearInput() {
+    if (!_disposed) textController.clear();
   }
 
   void dispose() {
+    _disposed = true;
     textController.dispose();
   }
 }

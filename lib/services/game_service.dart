@@ -15,6 +15,7 @@ import 'package:geogame/services/game_log_service.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/services/haptic_service.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
+import 'package:geogame/theme/app_theme.dart';
 
 // ============================================================================
 // GAME SERVICE
@@ -35,6 +36,21 @@ class GameService {
   static GameButton buttonAt(int index) => _buttons[index];
   static int get buttonCount => _buttons.length;
 
+  @visibleForTesting
+  static void debugSetButtons(List<GameButton> buttons) {
+    _buttons = buttons;
+    buttonsRevision.value++;
+  }
+
+  /// Şıkların durumu değiştiğinde artar; şık butonları bunu dinler.
+  static final ValueNotifier<int> buttonsRevision = ValueNotifier<int>(0);
+
+  /// Doğru şıkkın yeşil gösterildiği, yeni soruya geçilmeden önceki süre.
+  static const Duration revealDuration = Duration(milliseconds: 700);
+
+  /// Doğru cevap gösterilirken yeni dokunuşlar yok sayılır.
+  static bool _isRevealing = false;
+
   static Map<String, Country>? _cachedCountryMap;
   static Map<String, Country> get _countryMap {
     if (_cachedCountryMap == null || _cachedCountryMap!.isEmpty) {
@@ -51,6 +67,7 @@ class GameService {
 
   static Future<void> initializeGame(GameType type) async {
     _currentGameType = type;
+    _isRevealing = false;
     // Oyun başladığında deste ve geçmişi temizle ki yeni taze bir deste oluşsun
     _unaskedDeck.clear();
     _lastRoundOptionIso3s.clear();
@@ -177,6 +194,7 @@ class GameService {
     // Seçenekleri oluştur ve karıştır
     final options = [target, ...distractors]..shuffle(_random);
     _buttons = GameButton.createButtons(options);
+    buttonsRevision.value++;
 
     // Sonraki soruda aynı şıkların tekrar gelmemesi için son şıkları kaydet
     _lastRoundOptionIso3s
@@ -257,37 +275,67 @@ class GameService {
 
   static Future<bool> checkStandardAnswer(
       String? guessIso3, GameType type, int? buttonIndex) async {
+    if (_isRevealing) return false;
+
     final isCorrect =
         guessIso3 != null && guessIso3 == Country.targetCountry.iso3;
+    final bool isButtonMode = SettingsController.gameFilter.isButtonMode;
 
     if (isCorrect) {
+      _isRevealing = true;
+      final sessionId = GameSession.current.sessionId;
       HapticService.correct();
-      final countryName = Country.targetCountry
-          .getLocalizedName(SettingsController.settings.language);
-      showCorrectSnackBar(countryName);
+      if (isButtonMode) {
+        _markButton(buttonIndex, AnswerState.correct);
+      } else {
+        showCorrectSnackBar(Country.targetCountry
+            .getLocalizedName(SettingsController.settings.language));
+      }
+      final shownUntil = Future<void>.delayed(
+          isButtonMode ? revealDuration : Duration.zero);
 
       final result = GameSession.current.submitCorrect();
-      await GameLogService.logQuestion(
-        gameType: type.key,
-        correctAnswer: Country.targetCountry.iso3,
-        options: _buttons.map((b) => b.country.iso3).toList(),
-        result: result,
-      );
+      try {
+        await GameLogService.logQuestion(
+          gameType: type.key,
+          correctAnswer: Country.targetCountry.iso3,
+          options: _buttons.map((b) => b.country.iso3).toList(),
+          result: result,
+        );
+      } catch (e) {
+        // Kayıt hatası oyunu yeşil şıkta kilitli bırakmasın.
+        debugPrint('❌ Question log error: $e');
+      }
+      await shownUntil;
+
+      // Beklerken oyundan çıkıldıysa başka oyunun sorusunu değiştirme.
+      if (GameSession.current.sessionId != sessionId) return false;
+      _isRevealing = false;
       await startNewRound();
       return true;
     } else {
       HapticService.wrong();
       GameSession.current.submitWrong();
-      _disableButton(buttonIndex);
+      if (isButtonMode) {
+        _markButton(buttonIndex, AnswerState.wrong);
+      } else {
+        _showSnackBar(
+          '${Localization.current.gameCommonWrongTryAgain}'
+          '${GameSession.current.currentQuestionScore}',
+          icon: Icons.cancel,
+          color: AppColors.danger,
+        );
+      }
       return false;
     }
   }
 
-  static void _disableButton(int? buttonIndex) {
+  static void _markButton(int? buttonIndex, AnswerState state) {
     if (buttonIndex != null &&
         buttonIndex >= 0 &&
         buttonIndex < _buttons.length) {
-      _buttons[buttonIndex].isActive = false;
+      _buttons[buttonIndex].state = state;
+      buttonsRevision.value++;
     }
   }
 
@@ -493,38 +541,45 @@ class GameService {
 
   /// Doğru cevap verildiğinde alttan yeşil bildirim (SnackBar) gösterir.
   static void showCorrectSnackBar(String countryName) {
+    _showSnackBar(
+      countryName.isNotEmpty
+          ? Localization.current.gameCommonCorrectMsg(countryName)
+          : Localization.current.gameCommonCongratulations,
+      icon: Icons.check_circle,
+      color: AppColors.success,
+    );
+  }
+
+  static void _showSnackBar(
+    String message, {
+    required IconData icon,
+    required Color color,
+  }) {
     final messenger = Geogame.messengerKey.currentState;
     if (messenger == null) return;
-
-    final message = countryName.isNotEmpty
-        ? Localization.current.gameCommonCorrectMsg(countryName)
-        : Localization.current.gameCommonCongratulations;
 
     messenger.hideCurrentSnackBar();
     messenger.showSnackBar(
       SnackBar(
         content: Row(
           children: [
-            const Icon(
-              Icons.check_circle,
-              color: Colors.white,
-            ),
+            Icon(icon, color: Colors.white),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
                 message,
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 15,
+                  fontSize: AppFont.sm,
                   fontWeight: FontWeight.w600,
                 ),
               ),
             ),
           ],
         ),
-        backgroundColor: const Color(0xFF4CAF50),
+        backgroundColor: color,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
         margin: const EdgeInsets.all(16),
         duration: const Duration(seconds: 2),
       ),

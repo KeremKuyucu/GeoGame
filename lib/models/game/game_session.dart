@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:uuid/uuid.dart';
 import 'package:geogame/services/bonus_service.dart';
 
@@ -18,10 +19,16 @@ class QuestionResult {
 class GameSession {
   static final GameSession current = GameSession();
 
+  /// Sayaçlar değiştiğinde artar; skor çubuğu bunu dinler.
+  final ValueNotifier<int> revision = ValueNotifier<int>(0);
+
   int totalScore = 0;
   int correctCount = 0;
   int wrongCount = 0;
   int passCount = 0;
+
+  /// Üst üste, ilk denemede ve ipucusuz bilinen soru sayısı.
+  int streak = 0;
 
   String sessionId = '';
 
@@ -45,6 +52,7 @@ class GameSession {
     correctCount = 0;
     wrongCount = 0;
     passCount = 0;
+    streak = 0;
 
     sessionId = const Uuid().v4();
 
@@ -54,6 +62,7 @@ class GameSession {
 
     currentQuestionScore = _startScore;
     startNewQuestion();
+    revision.value++;
   }
 
   void startNewQuestion() {
@@ -67,6 +76,7 @@ class GameSession {
   void submitWrong() {
     wrongCount++;
     currentQuestionWrongCount++;
+    streak = 0;
 
     final proportional = (_startScore * 0.2).round();
     final cap = _maxWrongPenalty ?? _startScore;
@@ -77,6 +87,7 @@ class GameSession {
     if (currentQuestionScore < _minScore) {
       currentQuestionScore = _minScore;
     }
+    revision.value++;
   }
 
   /// Doğru cevap verildiğinde çağrılır.
@@ -97,6 +108,7 @@ class GameSession {
     lastQuestionWrongCount = currentQuestionWrongCount;
 
     totalScore += multiplied;
+    streak = currentQuestionWrongCount == 0 && baseScore > 0 ? streak + 1 : 0;
 
     final result = QuestionResult(
       scoreEarned: multiplied,
@@ -105,11 +117,13 @@ class GameSession {
     );
 
     currentQuestionScore = _startScore;
+    revision.value++;
     return result;
   }
 
   QuestionResult submitPass() {
     passCount++;
+    streak = 0;
     lastQuestionScoreEarned = 0;
     lastQuestionWrongCount = currentQuestionWrongCount;
 
@@ -120,6 +134,7 @@ class GameSession {
     );
 
     currentQuestionScore = _startScore;
+    revision.value++;
     return result;
   }
 }

@@ -78,6 +78,21 @@ class FlagLoader {
     return assets.contains(assetPath);
   }
 
+  /// Bayrağı kendi en-boy oranıyla, boşluk bırakmadan çizer.
+  static Widget buildNaturalFlagImage({
+    required bool existsLocally,
+    required String iso2,
+    required String url,
+  }) {
+    return existsLocally
+        ? Image.asset('assets/flags/${iso2.toLowerCase()}.webp')
+        : Image.network(
+            url,
+            errorBuilder: (context, error, stackTrace) =>
+                const Icon(Icons.flag, size: 100),
+          );
+  }
+
   /// Büyük bayrak görüntüsü widget'ı oluşturur (oyun ekranları için).
   static Widget buildFlagImage({
     required bool existsLocally,

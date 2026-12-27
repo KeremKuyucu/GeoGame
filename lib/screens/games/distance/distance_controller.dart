@@ -5,30 +5,18 @@ import 'package:geogame/models/game/guess_result.dart';
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/services/game_service.dart';
 import 'package:geogame/l10n/l10n.dart';
-import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/widgets/custom_notification.dart';
+import 'package:geogame/theme/app_theme.dart';
+import 'package:geogame/theme/game_palette.dart';
 
 class DistanceGameController {
   final TextEditingController textController = TextEditingController();
   final ScrollController scrollController = ScrollController();
   final List<GuessResultModel> guesses = [];
 
-  List<Color> getBackgroundColors() {
-    return SettingsController.settings.darkTheme
-        ? [const Color(0xFF0D47A1), const Color(0xFF000000)]
-        : [const Color(0xFFE3F2FD), const Color(0xFF90CAF9)];
-  }
-
-  Color get cardBg => SettingsController.settings.darkTheme
-      ? const Color(0xFF1E2746)
-      : Colors.white;
-
-  Color get textColor =>
-      SettingsController.settings.darkTheme ? Colors.white : Colors.black87;
-
-  Color get accentColor => Colors.blueAccent;
-
   bool get isDark => SettingsController.settings.darkTheme;
+  GamePalette get palette => GamePalette.of(GameType.distance, isDark: isDark);
+
 
   Future<void> initializeGame() async {
     await GameService.initializeGame(GameType.distance);
@@ -49,6 +37,16 @@ class DistanceGameController {
     } else {
       guesses.insert(0, result);
     }
+  }
+
+  /// Hedefe en yakın tahmin; listenin üstüne sabitlenir.
+  GuessResultModel? get closestGuess => guesses.isEmpty
+      ? null
+      : guesses.reduce((a, b) => b.distanceKm < a.distanceKm ? b : a);
+
+  List<GuessResultModel> get otherGuesses {
+    final closest = closestGuess;
+    return guesses.where((g) => !identical(g, closest)).toList();
   }
 
   void clearGuesses() {
@@ -76,7 +74,7 @@ class DistanceGameController {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xl)),
         title: Row(
           children: [
             const Icon(Icons.check_circle, color: Colors.green, size: 28),
@@ -105,28 +103,6 @@ class DistanceGameController {
         backgroundColor: Colors.redAccent,
         behavior: SnackBarBehavior.floating,
       ),
-    );
-  }
-
-  List<Widget> getRules() {
-    final l10n = Localization.current;
-    return [
-      _buildRuleItem(Icons.save, l10n.gameCommonSavePointsWarning),
-      const SizedBox(height: 10),
-      _buildRuleItem(Icons.map, l10n.gameDistanceRuleWelcome),
-      const SizedBox(height: 10),
-      _buildRuleItem(Icons.straighten, l10n.gameDistanceRuleScore),
-    ];
-  }
-
-  Widget _buildRuleItem(IconData icon, String text) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, size: 20, color: Colors.blueAccent),
-        const SizedBox(width: 10),
-        Expanded(child: Text(text, style: const TextStyle(fontSize: 14))),
-      ],
     );
   }
 

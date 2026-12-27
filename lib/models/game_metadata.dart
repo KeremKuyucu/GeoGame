@@ -27,12 +27,21 @@ enum GameType {
 
 typedef L10nSelector = String Function(AppLocalizations l10n);
 
+/// Kuralın tanıtım ekranında nasıl gösterileceği.
+enum GameRuleKind { step, score, tip }
+
 /// Oyun kural bilgilerini tutan sınıf
 class GameRule {
   final IconData icon;
   final L10nSelector text;
 
-  const GameRule({required this.icon, required this.text});
+  const GameRule({
+    required this.icon,
+    required this.text,
+    this.kind = GameRuleKind.step,
+  });
+
+  final GameRuleKind kind;
 }
 
 class GameMetadata {
@@ -55,6 +64,9 @@ class GameMetadata {
     required this.iconData,
     required this.rules,
   });
+
+  static GameMetadata of(GameType type) =>
+      gameMetadataList.firstWhere((m) => m.type == type);
 }
 
 final List<GameMetadata> gameMetadataList = [
@@ -73,9 +85,11 @@ final List<GameMetadata> gameMetadataList = [
           icon: Icons.videogame_asset,
           text: (l10n) => l10n.gameCapitalRuleHowToPlay),
       GameRule(
+          kind: GameRuleKind.score,
           icon: Icons.star_border,
           text: (l10n) => l10n.gameCommonScoreSystemGeneric),
       GameRule(
+          kind: GameRuleKind.tip,
           icon: Icons.lightbulb_outline,
           text: (l10n) => l10n.gameCapitalRuleTip),
     ],
@@ -94,10 +108,11 @@ final List<GameMetadata> gameMetadataList = [
           icon: Icons.videogame_asset,
           text: (l10n) => l10n.gameFlagRuleHowToPlay),
       GameRule(
+          kind: GameRuleKind.score,
           icon: Icons.star_border,
           text: (l10n) => l10n.gameCommonScoreSystemGeneric),
       GameRule(
-          icon: Icons.lightbulb_outline, text: (l10n) => l10n.gameFlagRuleTip),
+          kind: GameRuleKind.tip, icon: Icons.lightbulb_outline, text: (l10n) => l10n.gameFlagRuleTip),
     ],
   ),
   GameMetadata(
@@ -114,8 +129,9 @@ final List<GameMetadata> gameMetadataList = [
           icon: Icons.videogame_asset,
           text: (l10n) => l10n.gameDistanceRuleHowToPlay),
       GameRule(
-          icon: Icons.star_border, text: (l10n) => l10n.gameDistanceRuleScore),
+          kind: GameRuleKind.score, icon: Icons.star_border, text: (l10n) => l10n.gameDistanceRuleScore),
       GameRule(
+          kind: GameRuleKind.tip,
           icon: Icons.lightbulb_outline,
           text: (l10n) => l10n.gameDistanceRuleTip),
     ],
@@ -135,9 +151,11 @@ final List<GameMetadata> gameMetadataList = [
           icon: Icons.videogame_asset,
           text: (l10n) => l10n.gameBorderlineRuleHowToPlay),
       GameRule(
+          kind: GameRuleKind.score,
           icon: Icons.star_border,
           text: (l10n) => l10n.gameCommonScoreSystemGeneric),
       GameRule(
+          kind: GameRuleKind.tip,
           icon: Icons.lightbulb_outline,
           text: (l10n) => l10n.gameBorderlineRuleTip),
     ],
@@ -147,7 +165,7 @@ final List<GameMetadata> gameMetadataList = [
     title: (l10n) => l10n.gameBorderpathTitle,
     description: (l10n) => l10n.gameBorderpathDescription,
     img: 'assets/images/borderpath.webp',
-    color: const Color(0xFFD84315),
+    color: const Color(0xFFBF360C),
     route: '/game/borderpath',
     iconData: Icons.route,
     rules: [
@@ -155,7 +173,7 @@ final List<GameMetadata> gameMetadataList = [
       GameRule(
           icon: Icons.swap_horiz, text: (l10n) => l10n.gameBorderpathRule2),
       GameRule(
-          icon: Icons.star_border, text: (l10n) => l10n.gameBorderpathRule3),
+          kind: GameRuleKind.score, icon: Icons.star_border, text: (l10n) => l10n.gameBorderpathRule3),
       GameRule(icon: Icons.map, text: (l10n) => l10n.gameBorderpathRule4),
     ],
   ),
@@ -164,7 +182,7 @@ final List<GameMetadata> gameMetadataList = [
     title: (l10n) => l10n.gameFindmapTitle,
     description: (l10n) => l10n.gameFindmapDescription,
     img: 'assets/images/findmap.webp',
-    color: const Color(0xFF00ACC1),
+    color: const Color(0xFF00838F),
     route: '/game/findmap',
     iconData: Icons.explore,
     rules: [
@@ -172,6 +190,7 @@ final List<GameMetadata> gameMetadataList = [
       GameRule(
           icon: Icons.touch_app, text: (l10n) => l10n.gameFindmapRuleHowToPlay),
       GameRule(
+          kind: GameRuleKind.score,
           icon: Icons.star_border,
           text: (l10n) => l10n.gameCommonScoreSystemGeneric),
     ],
@@ -181,7 +200,7 @@ final List<GameMetadata> gameMetadataList = [
     title: (l10n) => l10n.gameCoatofarmsTitle,
     description: (l10n) => l10n.gameCoatofarmsDescription,
     img: 'assets/images/coatofarms.webp',
-    color: const Color(0xFF7B1FA2),
+    color: const Color(0xFF8D6200),
     route: '/game/coatofarms',
     iconData: Icons.shield,
     rules: [
@@ -191,9 +210,11 @@ final List<GameMetadata> gameMetadataList = [
           icon: Icons.videogame_asset,
           text: (l10n) => l10n.gameCoatofarmsRuleHowToPlay),
       GameRule(
+          kind: GameRuleKind.score,
           icon: Icons.star_border,
           text: (l10n) => l10n.gameCommonScoreSystemGeneric),
       GameRule(
+          kind: GameRuleKind.tip,
           icon: Icons.lightbulb_outline,
           text: (l10n) => l10n.gameCoatofarmsRuleTip),
     ],

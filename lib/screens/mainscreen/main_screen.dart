@@ -4,6 +4,7 @@ import 'package:geogame/widgets/mainscreen_widgets.dart';
 import 'package:geogame/services/auth_service.dart';
 
 import 'package:geogame/screens/mainscreen/main_screen_controller.dart';
+import 'package:geogame/theme/app_theme.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -42,14 +43,14 @@ class _MainScreenState extends State<MainScreen> {
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF6200EE), Color(0xFFFF2A6D)],
+                  colors: [AppColors.primary, AppColors.pink],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF6200EE).withValues(alpha: 0.35),
+                    color: AppColors.primary.withValues(alpha: 0.35),
                     blurRadius: 10,
                     offset: const Offset(0, 3),
                   ),
@@ -67,14 +68,32 @@ class _MainScreenState extends State<MainScreen> {
               style: TextStyle(
                 fontWeight: FontWeight.w900,
                 letterSpacing: 2,
-                color: isDark ? Colors.white : const Color(0xFF2C2C3E),
-                fontSize: 18,
+                color: isDark ? Colors.white : AppColors.ink,
+                fontSize: AppFont.lg,
               ),
             ),
           ],
         ),
         centerTitle: true,
         automaticallyImplyLeading: false,
+        // Kartlar kayarken başlık okunur kalsın.
+        flexibleSpace: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                _controller.getBackgroundColors(isDark).first,
+                _controller
+                    .getBackgroundColors(isDark)
+                    .first
+                    .withValues(alpha: 0),
+              ],
+              stops: const [0.7, 1.0],
+            ),
+          ),
+          child: const SizedBox.expand(),
+        ),
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         scrolledUnderElevation: 0,
@@ -88,36 +107,17 @@ class _MainScreenState extends State<MainScreen> {
             colors: _controller.getBackgroundColors(isDark),
           ),
         ),
-        child: Column(
-          children: [
-            if (!isLoggedIn) ...[
-              SizedBox(
-                  height: kToolbarHeight + MediaQuery.of(context).padding.top),
-              LoginWarningBanner(
-                onLoginPressed: () async {
-                  await Navigator.pushNamed(context, '/auth');
-                  if (mounted) setState(() {});
-                },
-              ),
-            ],
-            Expanded(
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  final bool isGrid =
-                      _controller.shouldUseGridLayout(constraints.maxWidth);
-                  return isGrid
-                      ? MainScreenGameGrid(
-                          controller: _controller,
-                          topPadding: isLoggedIn ? null : 10,
-                        )
-                      : MainScreenGameList(
-                          controller: _controller,
-                          topPadding: isLoggedIn ? null : 10,
-                        );
-                },
-              ),
-            ),
-          ],
+        child: MainScreenGames(
+          controller: _controller,
+          topPadding: kToolbarHeight + MediaQuery.paddingOf(context).top + 12,
+          banner: isLoggedIn
+              ? null
+              : LoginWarningBanner(
+                  onLoginPressed: () async {
+                    await Navigator.pushNamed(context, '/auth');
+                    if (mounted) setState(() {});
+                  },
+                ),
         ),
       ),
     );

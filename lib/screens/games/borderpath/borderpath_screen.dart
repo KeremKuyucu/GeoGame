@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:geogame/models/countries.dart';
-import 'package:geogame/l10n/l10n.dart';
+import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/widgets/borderpath_widgets.dart';
 import 'package:geogame/widgets/game_widgets.dart';
 
@@ -20,6 +20,9 @@ class _BorderPathGameState extends State<BorderPathGame> {
   @override
   void initState() {
     super.initState();
+    _controller.onMapsLoaded = () {
+      if (mounted) setState(() {});
+    };
     _initializeGame();
   }
 
@@ -67,7 +70,7 @@ class _BorderPathGameState extends State<BorderPathGame> {
         },
         onNewGame: () {
           Navigator.of(context).pop();
-          _startNextRound(passMode: true);
+          _startNextRound();
         },
       ),
     );
@@ -82,25 +85,58 @@ class _BorderPathGameState extends State<BorderPathGame> {
     }
 
     return GameScaffold(
-      title: context.l10n.gameBorderpathTitle,
-      backgroundColors: _controller.getBackgroundColors(),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          children: [
-            BorderPathStartEndCard(controller: _controller),
-            const SizedBox(height: 20),
-            BorderPathMapArea(controller: _controller),
-            const SizedBox(height: 20),
-            BorderPathCurrentPath(controller: _controller),
-            const SizedBox(height: 20),
-            if (!_controller.gameWon)
-              BorderPathNeighborsSection(
-                controller: _controller,
-                onCountrySelected: _selectCountry,
+      type: GameType.borderpath,
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final header = BorderPathHeader(
+            controller: _controller,
+            onUndo: () => setState(_controller.undoLastMove),
+          );
+          final neighbors = _controller.gameWon
+              ? const SizedBox.shrink()
+              : BorderPathNeighborsSection(
+                  controller: _controller,
+                  onCountrySelected: _selectCountry,
+                );
+
+          // Klavye açıkken veya çok kısa ekranda harita ezilmesin.
+          if (constraints.maxHeight < 420) {
+            return SingleChildScrollView(
+              reverse: true,
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+              child: Column(
+                children: [
+                  header,
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    height: 180,
+                    child: BorderPathMapArea(controller: _controller),
+                  ),
+                  const SizedBox(height: 12),
+                  neighbors,
+                ],
               ),
-          ],
-        ),
+            );
+          }
+
+          // Harita kalan yeri alır, komşular her zaman elin altında kalır.
+          return Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+            child: Column(
+              children: [
+                header,
+                const SizedBox(height: 12),
+                Expanded(child: BorderPathMapArea(controller: _controller)),
+                const SizedBox(height: 12),
+                ConstrainedBox(
+                  constraints:
+                      BoxConstraints(maxHeight: constraints.maxHeight * 0.42),
+                  child: neighbors,
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }

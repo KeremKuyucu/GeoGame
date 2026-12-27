@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/screens/games/borderline/borderline_controller.dart';
+import 'package:geogame/theme/app_theme.dart';
 
 /// Harita container widget'ı
 class BorderLineMapContainer extends StatelessWidget {
@@ -14,18 +15,16 @@ class BorderLineMapContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = controller.palette;
+
     return Container(
       width: double.infinity,
       height: 300,
       decoration: BoxDecoration(
-        color: controller.isDark ? Colors.black26 : Colors.white54,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: controller.isDark
-              ? Colors.white10
-              : Colors.indigo.withValues(alpha: 0.1),
-          width: 2,
-        ),
+        color: palette.card,
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+        border: Border.all(color: palette.cardBorder),
+        boxShadow: palette.shadow,
       ),
       padding: const EdgeInsets.all(20),
       child: FutureBuilder<Path?>(
@@ -33,7 +32,7 @@ class BorderLineMapContainer extends StatelessWidget {
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return Center(
-              child: CircularProgressIndicator(color: controller.accentColor),
+              child: CircularProgressIndicator(color: palette.accent),
             );
           }
           if (snapshot.hasError || snapshot.data == null) {
@@ -55,7 +54,7 @@ class BorderLineMapContainer extends StatelessWidget {
                 if (snapshot.hasError)
                   Text(
                     snapshot.error.toString(),
-                    style: const TextStyle(fontSize: 10),
+                    style: const TextStyle(fontSize: AppFont.xs),
                     maxLines: 1,
                   ),
               ],
@@ -65,9 +64,7 @@ class BorderLineMapContainer extends StatelessWidget {
           return CustomPaint(
             painter: CountryShapePainter(
               path: snapshot.data!,
-              color: controller.isDark
-                  ? const Color(0xFFC5CAE9)
-                  : const Color(0xFF3949AB),
+              color: palette.accent,
               strokeColor: controller.isDark ? Colors.white : Colors.black87,
             ),
             child: Container(),

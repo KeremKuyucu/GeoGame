@@ -1,33 +1,22 @@
-import 'package:flutter/material.dart';
-
 import 'package:geogame/models/countries.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
 
+/// Bir şıkkın o turdaki durumu.
+enum AnswerState { idle, correct, wrong }
+
 class GameButton {
   final Country country;
-  bool isActive;
-  Color color;
+  AnswerState state;
 
   GameButton({
     required this.country,
-    this.isActive = true,
-    required this.color,
+    this.state = AnswerState.idle,
   });
 
-  static const List<Color> _palette = [
-    Colors.green,
-    Colors.orange,
-    Colors.blue,
-    Colors.red,
-  ];
+  bool get isActive => state == AnswerState.idle;
 
-  static List<GameButton> createButtons(List<Country> options) => List.generate(
-        options.length,
-        (i) => GameButton(
-          country: options[i],
-          color: _palette[i % _palette.length],
-        ),
-      );
+  static List<GameButton> createButtons(List<Country> options) =>
+      [for (final option in options) GameButton(country: option)];
 
   String get label => country.getLocalizedName(SettingsController.language);
 }

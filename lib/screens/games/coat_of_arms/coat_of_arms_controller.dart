@@ -5,26 +5,14 @@ import 'package:geogame/screens/settings/settings_controller.dart';
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/services/game_service.dart';
 import 'package:geogame/l10n/l10n.dart';
-import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/widgets/custom_notification.dart';
+import 'package:geogame/theme/game_palette.dart';
 
 class CoatOfArmsGameController {
   final TextEditingController textController = TextEditingController();
 
-  List<Color> getBackgroundColors() {
-    return SettingsController.settings.darkTheme
-        ? [const Color(0xFF311B92), const Color(0xFF12005E)]
-        : [const Color(0xFFEDE7F6), const Color(0xFFD1C4E9)];
-  }
-
-  Color get cardBg => SettingsController.settings.darkTheme
-      ? const Color(0xFF1F1A30)
-      : Colors.white;
-
-  Color get textColor =>
-      SettingsController.settings.darkTheme ? Colors.white : Colors.black87;
-
-  Color get accentColor => const Color(0xFF7B1FA2);
+  bool get isDark => SettingsController.settings.darkTheme;
+  GamePalette get palette => GamePalette.of(GameType.coatofarms, isDark: isDark);
 
   String get targetIso2 => Country.targetCountry.iso2;
   String get targetCoatOfArmsUrl => Country.targetCountry.coatOfArmsUrl;
@@ -45,13 +33,13 @@ class CoatOfArmsGameController {
 
     final isCorrect = await GameService.checkStandardAnswer(
         answer, GameType.coatofarms, index);
-    textController.clear();
+    _clearInput();
     return isCorrect;
   }
 
   Future<String> handlePass() async {
     final passCountry = await GameService.handlePass();
-    textController.clear();
+    _clearInput();
     return passCountry;
   }
 
@@ -65,33 +53,15 @@ class CoatOfArmsGameController {
     );
   }
 
-  List<Widget> getRules() {
-    final l10n = Localization.current;
-    return [
-      _buildRuleItem(Icons.save, l10n.gameCommonSavePointsWarning),
-      const SizedBox(height: 10),
-      _buildRuleItem(Icons.shield, l10n.gameCoatofarmsRuleWelcome),
-      const SizedBox(height: 10),
-      _buildRuleItem(Icons.videogame_asset, l10n.gameCoatofarmsRuleHowToPlay),
-      const SizedBox(height: 10),
-      _buildRuleItem(Icons.star_border, l10n.gameCommonScoreSystemGeneric),
-      const SizedBox(height: 10),
-      _buildRuleItem(Icons.lightbulb_outline, l10n.gameCoatofarmsRuleTip),
-    ];
-  }
+  bool _disposed = false;
 
-  Widget _buildRuleItem(IconData icon, String text) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, size: 20, color: const Color(0xFF7B1FA2)),
-        const SizedBox(width: 10),
-        Expanded(child: Text(text, style: const TextStyle(fontSize: 14))),
-      ],
-    );
+  /// Doğru şık gösterilirken oyundan çıkılmış olabilir.
+  void _clearInput() {
+    if (!_disposed) textController.clear();
   }
 
   void dispose() {
+    _disposed = true;
     textController.dispose();
   }
 }

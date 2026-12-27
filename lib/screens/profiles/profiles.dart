@@ -7,6 +7,7 @@ import 'package:geogame/widgets/profile_guest_view.dart';
 import 'package:geogame/widgets/profile_offline_view.dart';
 
 import 'package:geogame/screens/profiles/profiles_controller.dart';
+import 'package:geogame/theme/app_theme.dart';
 
 class Profiles extends StatefulWidget {
   const Profiles({super.key});
@@ -60,14 +61,14 @@ class _ProfilesState extends State<Profiles> {
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF6200EE), Color(0xFFFF2A6D)],
+                  colors: [AppColors.primary, AppColors.pink],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF6200EE).withValues(alpha: 0.35),
+                    color: AppColors.primary.withValues(alpha: 0.35),
                     blurRadius: 10,
                     offset: const Offset(0, 3),
                   ),
@@ -85,8 +86,8 @@ class _ProfilesState extends State<Profiles> {
               style: TextStyle(
                 fontWeight: FontWeight.w900,
                 letterSpacing: 2,
-                color: isDark ? Colors.white : const Color(0xFF2C2C3E),
-                fontSize: 18,
+                color: isDark ? Colors.white : AppColors.ink,
+                fontSize: AppFont.lg,
               ),
             ),
           ],
@@ -141,7 +142,7 @@ class _ProfilesState extends State<Profiles> {
           ),
           child: const Center(
             child: CircularProgressIndicator(
-              valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF6200EE)),
+              valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
             ),
           ),
         ),
@@ -166,8 +167,8 @@ class _ProfilesState extends State<Profiles> {
             ),
           ),
           child: RefreshIndicator(
-            color: const Color(0xFFFF2A6D),
-            backgroundColor: isDark ? const Color(0xFF2C2C3E) : Colors.white,
+            color: AppColors.pink,
+            backgroundColor: isDark ? AppColors.ink : Colors.white,
             edgeOffset: topInset,
             displacement: 32,
             onRefresh: () async {
@@ -199,8 +200,8 @@ class _ProfilesState extends State<Profiles> {
           ),
         ),
         child: RefreshIndicator(
-          color: const Color(0xFFFF2A6D),
-          backgroundColor: isDark ? const Color(0xFF2C2C3E) : Colors.white,
+          color: AppColors.pink,
+          backgroundColor: isDark ? AppColors.ink : Colors.white,
           edgeOffset: topInset,
           displacement: 32,
           onRefresh: () async {

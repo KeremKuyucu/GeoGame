@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/screens/auth/auth_controller.dart';
+import 'package:geogame/theme/app_theme.dart';
 
 class AuthBackground extends StatelessWidget {
   const AuthBackground({super.key});
@@ -102,7 +103,7 @@ class AuthTitle extends StatelessWidget {
         const Text(
           'GEOGAME',
           style: TextStyle(
-            fontSize: 28,
+            fontSize: AppFont.xxl,
             fontWeight: FontWeight.w900,
             color: Colors.white,
             letterSpacing: 3,
@@ -117,7 +118,7 @@ class AuthTitle extends StatelessWidget {
           textAlign: TextAlign.center,
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.8),
-            fontSize: 14,
+            fontSize: AppFont.sm,
           ),
         ),
       ],
@@ -133,14 +134,14 @@ class AuthGlassCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(30),
+      borderRadius: BorderRadius.circular(AppRadius.xl),
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
         child: Container(
           padding: const EdgeInsets.all(30),
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(30),
+            borderRadius: BorderRadius.circular(AppRadius.xl),
             border: Border.all(
               color: Colors.white.withValues(alpha: 0.2),
               width: 1.5,
@@ -193,7 +194,7 @@ class AuthGlassTextField extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: Colors.black.withValues(alpha: 0.2),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
       ),
       child: TextField(
@@ -204,7 +205,7 @@ class AuthGlassTextField extends StatelessWidget {
         autofillHints: autofillHints,
         textInputAction: textInputAction,
         onSubmitted: onSubmitted,
-        style: const TextStyle(color: Colors.white, fontSize: 16),
+        style: const TextStyle(color: Colors.white, fontSize: AppFont.md),
         cursorColor: Colors.white,
         decoration: InputDecoration(
           hintText: hintText,
@@ -254,7 +255,7 @@ class AuthSubmitButton extends StatelessWidget {
           backgroundColor: Colors.transparent,
           padding: EdgeInsets.zero,
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xl)),
           elevation: 0,
         ),
         child: Ink(
@@ -262,7 +263,7 @@ class AuthSubmitButton extends StatelessWidget {
             gradient: const LinearGradient(
               colors: [Color(0xFF00C6FF), Color(0xFF0072FF)],
             ),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppRadius.xl),
             boxShadow: [
               BoxShadow(
                 color: const Color(0xFF0072FF).withValues(alpha: 0.4),
@@ -284,7 +285,7 @@ class AuthSubmitButton extends StatelessWidget {
                     label,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 16,
+                      fontSize: AppFont.md,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 1.2,
                     ),
@@ -315,7 +316,7 @@ class AuthModeToggle extends StatelessWidget {
         Text(
           message,
           style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.7), fontSize: 14),
+              color: Colors.white.withValues(alpha: 0.7), fontSize: AppFont.sm),
         ),
         const SizedBox(height: 5),
         GestureDetector(
@@ -324,7 +325,7 @@ class AuthModeToggle extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             decoration: BoxDecoration(
               border: Border.all(color: Colors.white.withValues(alpha: 0.3)),
-              borderRadius: BorderRadius.circular(30),
+              borderRadius: BorderRadius.circular(AppRadius.xl),
               color: Colors.white.withValues(alpha: 0.05),
             ),
             child: Row(
@@ -335,7 +336,7 @@ class AuthModeToggle extends StatelessWidget {
                   style: const TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
-                      fontSize: 14),
+                      fontSize: AppFont.sm),
                 ),
                 const SizedBox(width: 8),
                 const Icon(Icons.arrow_forward_rounded,
@@ -363,7 +364,7 @@ class AuthForgotPasswordDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return AlertDialog(
       backgroundColor: const Color(0xFF203A43),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xl)),
       title: Text(
         context.l10n.authResetPasswordTitle,
         style:
@@ -375,7 +376,7 @@ class AuthForgotPasswordDialog extends StatelessWidget {
           Text(
             context.l10n.authResetPasswordDesc,
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.8), fontSize: 14),
+                color: Colors.white.withValues(alpha: 0.8), fontSize: AppFont.sm),
           ),
           const SizedBox(height: 20),
           AuthGlassTextField(
@@ -397,7 +398,7 @@ class AuthForgotPasswordDialog extends StatelessWidget {
           style: ElevatedButton.styleFrom(
             backgroundColor: const Color(0xFF0072FF),
             shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
           ),
           onPressed: onSend,
           child: Text(context.l10n.authSendLink,
@@ -510,7 +511,7 @@ class AuthGoogleButton extends StatelessWidget {
       height: 54,
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.25),
@@ -522,7 +523,7 @@ class AuthGoogleButton extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(AppRadius.xl),
           onTap: isLoading ? null : onPressed,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -548,7 +549,7 @@ class AuthGoogleButton extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: Color(0xFF1F1F1F),
-                        fontSize: 16,
+                        fontSize: AppFont.md,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.2,
                       ),
@@ -585,7 +586,7 @@ class AuthOrDivider extends StatelessWidget {
             label.toUpperCase(),
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.5),
-              fontSize: 12,
+              fontSize: AppFont.xs,
               fontWeight: FontWeight.w600,
               letterSpacing: 1.2,
             ),

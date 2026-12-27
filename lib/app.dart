@@ -5,6 +5,7 @@ import 'package:geogame/screens/settings/settings_controller.dart';
 import 'package:geogame/screens/splash_screen/splash_screen.dart';
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/localization_service.dart';
+import 'package:geogame/theme/app_theme.dart';
 
 /// GeoGame ana uygulama widget'ı (MaterialApp, Temalar, Yerelleştirme ve Rotalar)
 class Geogame extends StatelessWidget {
@@ -29,20 +30,8 @@ class Geogame extends StatelessWidget {
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               themeMode: themeMode,
-              theme: ThemeData(
-                colorScheme: ColorScheme.fromSeed(
-                  brightness: Brightness.light,
-                  seedColor: const Color(0xFF6200EE),
-                ),
-                useMaterial3: true,
-              ),
-              darkTheme: ThemeData(
-                colorScheme: ColorScheme.fromSeed(
-                  brightness: Brightness.dark,
-                  seedColor: const Color(0xFF6200EE),
-                ),
-                useMaterial3: true,
-              ),
+              theme: AppTheme.light,
+              darkTheme: AppTheme.dark,
               initialRoute: '/',
               onGenerateRoute: AppRoutes.generateRoute,
               onUnknownRoute: (_) => MaterialPageRoute(

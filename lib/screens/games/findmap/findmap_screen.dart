@@ -5,11 +5,13 @@ import 'package:flutter/foundation.dart';
 import 'package:vector_math/vector_math_64.dart' as vector;
 import 'package:geogame/screens/settings/settings_controller.dart';
 import 'package:geogame/models/countries.dart';
+import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/widgets/game_widgets.dart';
 
 import 'package:geogame/screens/games/findmap/findmap_controller.dart';
+import 'package:geogame/theme/app_theme.dart';
 
 class FindMapGame extends StatefulWidget {
   const FindMapGame({super.key});
@@ -19,7 +21,7 @@ class FindMapGame extends StatefulWidget {
 }
 
 class _FindMapGameState extends State<FindMapGame>
-    with TickerProviderStateMixin {
+    with SingleTickerProviderStateMixin {
   final FindMapGameController _controller = FindMapGameController();
   final TransformationController _transformController =
       TransformationController();
@@ -50,7 +52,6 @@ class _FindMapGameState extends State<FindMapGame>
   static const double _initialLng = 22.5;
 
   late AnimationController _pulseController;
-  late AnimationController _scoreController;
   bool _showHint = false;
 
   static const double _hitBaseRadius = 20.0; // Tıklama algılama yarıçapı
@@ -66,11 +67,6 @@ class _FindMapGameState extends State<FindMapGame>
       duration: const Duration(milliseconds: 1500),
       vsync: this,
     );
-
-    _scoreController = AnimationController(
-      duration: const Duration(milliseconds: 300),
-      vsync: this,
-    );
   }
 
   @override
@@ -81,7 +77,6 @@ class _FindMapGameState extends State<FindMapGame>
     _scaleNotifier.dispose();
     _detailViewportNotifier.dispose();
     _pulseController.dispose();
-    _scoreController.dispose();
     _cachedMapImage?.dispose();
     _cachedMapImage = null;
     super.dispose();
@@ -110,6 +105,12 @@ class _FindMapGameState extends State<FindMapGame>
       _detailViewportNotifier.value = null;
     }
   }
+
+  /// Mağaza görselleri çekilirken sorulan ülkeyi sabitler.
+  @visibleForTesting
+  void debugStage(Country target) => setState(() {
+        _controller.targetCountry = target;
+      });
 
   void _setShowHint(bool show) {
     if (_showHint == show) return;
@@ -240,7 +241,6 @@ class _FindMapGameState extends State<FindMapGame>
   void _showResultDialog(bool isCorrect, Country clickedCountry) {
     if (isCorrect) {
       _controller.handleCorrectAnswer(hintUsed: _showHint);
-      _scoreController.forward(from: 0);
       _setShowHint(false);
     } else {
       _controller.handleWrongAnswer();
@@ -268,15 +268,15 @@ class _FindMapGameState extends State<FindMapGame>
                             .getLocalizedName(Localization.currentLanguage),
                       ),
                 style:
-                    const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                    const TextStyle(fontSize: AppFont.md, fontWeight: FontWeight.w500),
               ),
             ),
           ],
         ),
         backgroundColor:
-            isCorrect ? const Color(0xFF4CAF50) : const Color(0xFFE53935),
+            isCorrect ? AppColors.success : AppColors.danger,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
         margin: const EdgeInsets.all(16),
         duration: const Duration(seconds: 2),
       ),
@@ -308,7 +308,7 @@ class _FindMapGameState extends State<FindMapGame>
               Text(
                 context.l10n.gameFindmapLoadingWorld,
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: AppFont.lg,
                   color: _controller.textColor,
                   fontWeight: FontWeight.w500,
                 ),
@@ -332,11 +332,7 @@ class _FindMapGameState extends State<FindMapGame>
         targetIso != null ? _controller.transformedPaths[targetIso] : null;
 
     return GameScaffold(
-      title: context.l10n.gameFindmapTitle,
-      backgroundColors: [
-        _controller.backgroundColor,
-        _controller.backgroundColor
-      ],
+      type: GameType.findmap,
       body: Stack(
         fit: StackFit.expand,
         children: [
@@ -436,9 +432,9 @@ class _FindMapGameState extends State<FindMapGame>
                   gradient: LinearGradient(
                     colors: _controller.isDark
                         ? [const Color(0xFF1E3A5F), const Color(0xFF2C5F7F)]
-                        : [const Color(0xFF00ACC1), const Color(0xFF00838F)],
+                        : [const Color(0xFF00838F), const Color(0xFF006064)],
                   ),
-                  borderRadius: BorderRadius.circular(30),
+                  borderRadius: BorderRadius.circular(AppRadius.xl),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: 0.3),
@@ -473,7 +469,7 @@ class _FindMapGameState extends State<FindMapGame>
                                 .gameFindmapFindPrompt('')
                                 .replaceAll(':', ''),
                             style: const TextStyle(
-                              fontSize: 14,
+                              fontSize: AppFont.sm,
                               color: Colors.white70,
                               fontWeight: FontWeight.w500,
                             ),
@@ -484,7 +480,7 @@ class _FindMapGameState extends State<FindMapGame>
                                     Localization.currentLanguage) ??
                                 '?',
                             style: const TextStyle(
-                              fontSize: 22,
+                              fontSize: AppFont.xl,
                               fontWeight: FontWeight.bold,
                               color: Colors.white,
                               letterSpacing: 0.5,
@@ -493,53 +489,6 @@ class _FindMapGameState extends State<FindMapGame>
                           ),
                         ],
                       ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            bottom: 20,
-            left: 20,
-            child: ScaleTransition(
-              scale: Tween<double>(begin: 1.0, end: 1.1).animate(
-                CurvedAnimation(
-                    parent: _scoreController, curve: Curves.easeOut),
-              ),
-              child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-                decoration: BoxDecoration(
-                  color: _controller.cardBg,
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.2),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    _buildStatItem(
-                      Icons.check_circle,
-                      _controller.correctAnswers.toString(),
-                      const Color(0xFF4CAF50),
-                    ),
-                    const SizedBox(width: 16),
-                    Container(
-                      width: 1,
-                      height: 30,
-                      color: _controller.textColor.withValues(alpha: 0.2),
-                    ),
-                    const SizedBox(width: 16),
-                    _buildStatItem(
-                      Icons.cancel,
-                      _controller.wrongAnswers.toString(),
-                      const Color(0xFFE53935),
                     ),
                   ],
                 ),
@@ -588,7 +537,7 @@ class _FindMapGameState extends State<FindMapGame>
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(
                     color: _controller.cardBg.withValues(alpha: 0.9),
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -604,7 +553,7 @@ class _FindMapGameState extends State<FindMapGame>
                         style: TextStyle(
                           color: _controller.textColor,
                           fontWeight: FontWeight.bold,
-                          fontSize: 14,
+                          fontSize: AppFont.sm,
                         ),
                       ),
                     ],
@@ -615,24 +564,6 @@ class _FindMapGameState extends State<FindMapGame>
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildStatItem(IconData icon, String value, Color color) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, color: color, size: 22),
-        const SizedBox(width: 8),
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: _controller.textColor,
-          ),
-        ),
-      ],
     );
   }
 
@@ -648,15 +579,15 @@ class _FindMapGameState extends State<FindMapGame>
         color: _controller.cardBg,
         elevation: 4,
         shadowColor: Colors.black.withValues(alpha: 0.3),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         child: InkWell(
           onTap: onPressed,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           child: Container(
             width: 56,
             height: 56,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppRadius.lg),
               border: Border.all(
                 color: color.withValues(alpha: 0.3),
                 width: 2,

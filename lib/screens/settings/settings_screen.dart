@@ -5,6 +5,7 @@ import 'package:geogame/services/ad_service.dart';
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/widgets/settings_widgets.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
+import 'package:geogame/theme/app_theme.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -61,7 +62,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 boxShadow: [
                   BoxShadow(
                     color: const Color(0xFFFF9800).withValues(alpha: 0.35),
@@ -82,8 +83,8 @@ class _SettingsPageState extends State<SettingsPage> {
               style: TextStyle(
                 fontWeight: FontWeight.w900,
                 letterSpacing: 2,
-                color: isDark ? Colors.white : const Color(0xFF2C2C3E),
-                fontSize: 18,
+                color: isDark ? Colors.white : AppColors.ink,
+                fontSize: AppFont.lg,
               ),
             ),
           ],
@@ -115,9 +116,9 @@ class _SettingsPageState extends State<SettingsPage> {
             Container(
               decoration: BoxDecoration(
                 color: isDark
-                    ? const Color(0xFF1E1E2C).withValues(alpha: 0.85)
+                    ? AppColors.surfaceDark.withValues(alpha: 0.85)
                     : Colors.white.withValues(alpha: 0.90),
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(AppRadius.xl),
                 border: Border.all(
                   color: isDark
                       ? Colors.white.withValues(alpha: 0.12)
@@ -180,7 +181,7 @@ class _SettingsPageState extends State<SettingsPage> {
                     padding: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
                       color: Colors.teal,
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: BorderRadius.circular(AppRadius.sm),
                     ),
                     child: const Icon(Icons.security_rounded,
                         color: Colors.white, size: 20),
@@ -189,7 +190,7 @@ class _SettingsPageState extends State<SettingsPage> {
                     context.l10n.settingsUseAnonymousData,
                     style: TextStyle(
                       fontWeight: FontWeight.w600,
-                      fontSize: 16,
+                      fontSize: AppFont.md,
                       color: isDark ? Colors.white : Colors.black87,
                     ),
                   ),
@@ -229,7 +230,7 @@ class _SettingsPageState extends State<SettingsPage> {
                       padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(
                         color: Colors.deepPurple,
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(AppRadius.sm),
                       ),
                       child: const Icon(Icons.ads_click_rounded,
                           color: Colors.white, size: 20),
@@ -238,14 +239,14 @@ class _SettingsPageState extends State<SettingsPage> {
                       context.l10n.settingsAdPreferences,
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
-                        fontSize: 16,
+                        fontSize: AppFont.md,
                         color: isDark ? Colors.white : Colors.black87,
                       ),
                     ),
                     subtitle: Text(
                       context.l10n.settingsAdPreferencesDesc,
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: AppFont.xs,
                         color: isDark ? Colors.grey[400] : Colors.grey[600],
                       ),
                     ),
@@ -409,7 +410,7 @@ class _SettingsPageState extends State<SettingsPage> {
                         : 'GeoGame',
                     style: TextStyle(
                       color: isDark ? Colors.grey[400] : Colors.grey[700],
-                      fontSize: 13,
+                      fontSize: AppFont.sm,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -418,7 +419,7 @@ class _SettingsPageState extends State<SettingsPage> {
                     context.l10n.settingsCreator,
                     style: TextStyle(
                       color: isDark ? Colors.grey[600] : Colors.grey[500],
-                      fontSize: 12,
+                      fontSize: AppFont.xs,
                     ),
                   ),
                 ],

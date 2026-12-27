@@ -224,5 +224,14 @@
   "settingsGoogleAccount": "Google-Konto",
   "gameBorderlineMapLoadError": "Kartendaten konnten nicht geladen werden",
   "profileOfflineBadge": "Offline",
-  "profileOfflineBackupActive": "Lokale Sicherung aktiv"
+  "profileOfflineBackupActive": "Lokale Sicherung aktiv",
+  "gameCommonStreak": "Serie: {count}",
+  "gameCommonHowToPlay": "So wird gespielt",
+  "gameCommonModeChoice": "Multiple Choice",
+  "gameCommonModeTyping": "Tippmodus",
+  "gameDistanceClosest": "NÄCHSTER TIPP",
+  "homeContinue": "Weiterspielen",
+  "homeModeOfTheDay": "Modus des Tages",
+  "homeAllModes": "Alle Spiele",
+  "leaderboardPlayerCount": "{count} Spieler"
 }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/game_log_service.dart';
 import 'package:geogame/screens/profiles/profiles_controller.dart';
+import 'package:geogame/theme/app_theme.dart';
 
 /// Gezgin (oturum açmamış) profil görünümü
 class ProfilesGuestView extends StatelessWidget {
@@ -56,7 +57,7 @@ class ProfilesGuestView extends StatelessWidget {
                 Text(
                   context.l10n.settingsGuest,
                   style: TextStyle(
-                    fontSize: 24,
+                    fontSize: AppFont.xl,
                     fontWeight: FontWeight.w900,
                     letterSpacing: 0.5,
                     color: isDark ? Colors.white : Colors.teal.shade900,
@@ -67,7 +68,7 @@ class ProfilesGuestView extends StatelessWidget {
                   context.l10n.authWarningNoAccount,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 13.5,
+                    fontSize: AppFont.sm,
                     color: isDark ? Colors.grey.shade400 : Colors.grey.shade600,
                     height: 1.4,
                   ),
@@ -86,7 +87,7 @@ class ProfilesGuestView extends StatelessWidget {
                         color: isDark
                             ? Colors.teal.shade900.withValues(alpha: 0.25)
                             : Colors.teal.shade50.withValues(alpha: 0.7),
-                        borderRadius: BorderRadius.circular(18),
+                        borderRadius: BorderRadius.circular(AppRadius.lg),
                         border: Border.all(
                           color: Colors.teal.withValues(alpha: isDark ? 0.35 : 0.45),
                           width: 1.5,
@@ -116,7 +117,7 @@ class ProfilesGuestView extends StatelessWidget {
                                       ? '$pendingScore ${context.l10n.leaderboardScore}'
                                       : '0 ${context.l10n.leaderboardScore}',
                                   style: const TextStyle(
-                                    fontSize: 20,
+                                    fontSize: AppFont.lg,
                                     fontWeight: FontWeight.bold,
                                     color: Colors.teal,
                                   ),
@@ -127,7 +128,7 @@ class ProfilesGuestView extends StatelessWidget {
                                       ? context.l10n.profileGuestScoreReady
                                       : context.l10n.profileGuestScoreInfo,
                                   style: TextStyle(
-                                    fontSize: 12.5,
+                                    fontSize: AppFont.xs,
                                     color: isDark ? Colors.grey.shade300 : Colors.grey.shade700,
                                     height: 1.35,
                                   ),
@@ -149,14 +150,14 @@ class ProfilesGuestView extends StatelessWidget {
                     icon: const Icon(Icons.login_rounded),
                     label: Text(
                       context.l10n.authLogin,
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                      style: const TextStyle(fontSize: AppFont.md, fontWeight: FontWeight.bold),
                     ),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.teal,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(AppRadius.md),
                       ),
                       elevation: 3,
                     ),

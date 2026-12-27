@@ -5,12 +5,17 @@ import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/widgets/profile_view_widget.dart';
+import 'package:geogame/theme/app_theme.dart';
 
 /// Leaderboard için veri ve iş mantığı controller'ı
 class LeaderboardController {
   final SupabaseClient _supabase = Supabase.instance.client;
 
   static List<Map<String, dynamic>>? _cachedUsers;
+
+  @visibleForTesting
+  static set debugUsers(List<Map<String, dynamic>>? users) =>
+      _cachedUsers = users;
 
   List<Map<String, dynamic>> users =
       _cachedUsers != null ? List.from(_cachedUsers!) : [];
@@ -117,7 +122,7 @@ class LeaderboardController {
   List<Color> getRankGradient(int index) {
     switch (index) {
       case 0:
-        return const [Color(0xFFFFE082), Color(0xFFFFB300), Color(0xFFFF8F00)];
+        return const [Color(0xFFFFE082), AppColors.gold, Color(0xFFFF8F00)];
       case 1:
         return const [Color(0xFFFFFFFF), Color(0xFFCFD8DC), Color(0xFF90A4AE)];
       case 2:
@@ -131,7 +136,7 @@ class LeaderboardController {
   Color getRankGlowColor(int index) {
     switch (index) {
       case 0:
-        return const Color(0xFFFFB300).withValues(alpha: 0.5);
+        return AppColors.gold.withValues(alpha: 0.5);
       case 1:
         return const Color(0xFFB0BEC5).withValues(alpha: 0.4);
       case 2:
@@ -143,9 +148,7 @@ class LeaderboardController {
 
   /// Tema durumuna göre arka plan renklerini döndürür (MainScreen ile birebir uyumlu)
   List<Color> getBackgroundColors(bool isDark) {
-    return isDark
-        ? [const Color(0xFF1A1A1A), const Color(0xFF000000)]
-        : [const Color(0xFFF5F7FA), const Color(0xFFC3CFE2)];
+    return AppColors.page(isDark);
   }
 
   /// Giriş yapmış kullanıcının UID'si
@@ -215,7 +218,7 @@ class LeaderboardController {
                 style: TextStyle(
                   fontWeight: FontWeight.w900,
                   letterSpacing: 1.2,
-                  color: isDark ? Colors.white : const Color(0xFF2C2C3E),
+                  color: isDark ? Colors.white : AppColors.ink,
                 ),
               ),
               centerTitle: true,
