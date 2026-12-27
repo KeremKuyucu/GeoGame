@@ -1,62 +1,7 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 
 import 'package:geogame/l10n/l10n.dart';
-import 'package:geogame/screens/auth/auth_controller.dart';
 import 'package:geogame/theme/app_theme.dart';
-
-class AuthBackground extends StatelessWidget {
-  const AuthBackground({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF0F2027), Color(0xFF203A43), Color(0xFF2C5364)],
-        ),
-      ),
-    );
-  }
-}
-
-class AuthDecorativeCircles extends StatelessWidget {
-  const AuthDecorativeCircles({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        Positioned(
-          top: -100,
-          left: -100,
-          child: Container(
-            width: 300,
-            height: 300,
-            decoration: BoxDecoration(
-              color: AuthController.primaryColor.withValues(alpha: 0.4),
-              shape: BoxShape.circle,
-            ),
-          ),
-        ),
-        Positioned(
-          bottom: -50,
-          right: -50,
-          child: Container(
-            width: 250,
-            height: 250,
-            decoration: BoxDecoration(
-              color: AuthController.secondaryColor.withValues(alpha: 0.4),
-              shape: BoxShape.circle,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
 
 class AuthLogo extends StatelessWidget {
   const AuthLogo({super.key});
@@ -98,27 +43,27 @@ class AuthTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Column(
       children: [
-        const Text(
-          'GEOGAME',
+        Text(
+          'GeoGame',
           style: TextStyle(
-            fontSize: AppFont.xxl,
+            fontFamily: AppFont.heading,
+            fontSize: AppFont.display,
             fontWeight: FontWeight.w900,
-            color: Colors.white,
-            letterSpacing: 3,
-            shadows: [
-              Shadow(
-                  blurRadius: 10, color: Colors.black45, offset: Offset(0, 2))
-            ],
+            color: isDark ? Colors.white : AppColors.ink,
           ),
         ),
+        const SizedBox(height: 4),
         Text(
           subtitle,
           textAlign: TextAlign.center,
           style: TextStyle(
-            color: Colors.white.withValues(alpha: 0.8),
+            color: isDark ? Colors.grey.shade300 : Colors.grey.shade700,
             fontSize: AppFont.sm,
+            height: 1.4,
           ),
         ),
       ],
@@ -126,36 +71,89 @@ class AuthTitle extends StatelessWidget {
   }
 }
 
-class AuthGlassCard extends StatelessWidget {
+/// Giriş yapmanın kazandırdıklarını listeleyen kart.
+class AuthFeatureCard extends StatelessWidget {
   final List<Widget> children;
 
-  const AuthGlassCard({super.key, required this.children});
+  const AuthFeatureCard({super.key, required this.children});
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(AppRadius.xl),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
-        child: Container(
-          padding: const EdgeInsets.all(30),
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(AppRadius.xl),
-            border: Border.all(
-              color: Colors.white.withValues(alpha: 0.2),
-              width: 1.5,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.2),
-                blurRadius: 20,
-                offset: const Offset(0, 10),
-              ),
-            ],
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.surfaceDark : Colors.white,
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: isDark ? 0.25 : 0.06),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
           ),
-          child: Column(children: children),
-        ),
+        ],
+      ),
+      child: Column(children: children),
+    );
+  }
+}
+
+class AuthFeatureItem extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String description;
+
+  const AuthFeatureItem({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.description,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final Color accent = AppColors.accent(isDark);
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Row(
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: accent.withValues(alpha: isDark ? 0.16 : 0.10),
+              borderRadius: BorderRadius.circular(AppRadius.md),
+            ),
+            child: Icon(icon, color: accent, size: 22),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    color: isDark ? Colors.white : AppColors.ink,
+                    fontSize: AppFont.md,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  description,
+                  style: TextStyle(
+                    color: isDark ? Colors.grey.shade400 : Colors.grey.shade700,
+                    fontSize: AppFont.sm,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -512,9 +510,10 @@ class AuthGoogleButton extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(AppRadius.xl),
+        border: Border.all(color: const Color(0xFF747775)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.25),
+            color: Colors.black.withValues(alpha: 0.10),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),

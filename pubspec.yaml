@@ -47,3 +47,7 @@ flutter:
     - assets/geojson/
     - assets/flags/
     - assets/coat_of_arms/
+  fonts:
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito.ttf

@@ -100,9 +100,4 @@ class MainScreenController {
       (route) => false,
     );
   }
-
-  /// Tema durumuna göre arka plan renklerini döndürür
-  List<Color> getBackgroundColors(bool isDark) {
-    return AppColors.page(isDark);
-  }
 }

@@ -4,7 +4,9 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:geogame/services/ad_service.dart';
 
 /// Oyun ekranlarının altında gösterilen banner reklam widget'ı.
-/// Platform desteklenmiyorsa boş bir widget döner.
+/// Platform desteklenmiyorsa boş bir widget döner. Desteklenen platformda yeri
+/// baştan ayrılır; reklam yüklenince şıklar yukarı kaymaz, yanlışlıkla
+/// reklama dokunulmaz.
 class AdBannerWidget extends StatefulWidget {
   const AdBannerWidget({super.key});
 
@@ -65,15 +67,13 @@ class _AdBannerWidgetState extends State<AdBannerWidget> {
 
   @override
   Widget build(BuildContext context) {
-    if (!AdService.isSupported || !_isLoaded || _bannerAd == null) {
-      return const SizedBox.shrink();
-    }
+    if (!AdService.isSupported) return const SizedBox.shrink();
 
-    return Container(
-      width: _bannerAd!.size.width.toDouble(),
-      height: _bannerAd!.size.height.toDouble(),
-      alignment: Alignment.center,
-      child: AdWidget(ad: _bannerAd!),
+    final BannerAd? ad = _isLoaded ? _bannerAd : null;
+    return SizedBox(
+      width: AdSize.banner.width.toDouble(),
+      height: AdSize.banner.height.toDouble(),
+      child: ad == null ? null : AdWidget(ad: ad),
     );
   }
 }

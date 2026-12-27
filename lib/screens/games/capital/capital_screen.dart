@@ -112,6 +112,7 @@ class _CapitalGameState extends State<CapitalGame>
                 Text(
                   _controller.targetCapital,
                   style: TextStyle(
+                    fontFamily: AppFont.heading,
                     fontSize: AppFont.display,
                     fontWeight: FontWeight.w900,
                     color: palette.text,

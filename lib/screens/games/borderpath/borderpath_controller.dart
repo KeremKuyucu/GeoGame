@@ -157,14 +157,6 @@ class BorderPathGameController {
     return l10n.gameBorderpathPerfTryHarder;
   }
 
-  Color getPerformanceColor() {
-    final score = getScore();
-    if (score == 100) return Colors.green;
-    if (score >= 80) return Colors.blue;
-    if (score >= 60) return Colors.orange;
-    return Colors.grey;
-  }
-
   void dispose() {
     onMapsLoaded = null;
     textController.dispose();

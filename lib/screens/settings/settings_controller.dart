@@ -42,11 +42,6 @@ class SettingsController {
   bool get antarcticaEnabled => gameFilter.antarctic;
   bool get includeNonUN => gameFilter.includeNonUN;
 
-  /// Tema durumuna göre arka plan renklerini döndürür (Tüm ekranlarla birebir uyumlu)
-  List<Color> getBackgroundColors(bool isDark) {
-    return AppColors.page(isDark);
-  }
-
   Future<void> signOut() => AuthService.signOut();
   Future<void> navigateToAuth(BuildContext context) =>
       Navigator.pushNamed(context, '/auth');

@@ -10,11 +10,15 @@ class GameCard extends StatelessWidget {
   final VoidCallback onTap;
   final String? heroLabel;
 
+  /// Oyuncunun bu moddaki başarı yüzdesi; null ise gösterilmez.
+  final double? accuracy;
+
   const GameCard({
     super.key,
     required this.metadata,
     required this.onTap,
     this.heroLabel,
+    this.accuracy,
   });
 
   bool get _isHero => heroLabel != null;
@@ -22,6 +26,9 @@ class GameCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final String? success = accuracy == null
+        ? null
+        : '${formatPercent(context, accuracy!, digits: 0)} ${l10n.profileAccuracy}';
     final radius = BorderRadius.circular(_isHero ? AppRadius.xl : AppRadius.lg);
 
     return DecoratedBox(
@@ -56,7 +63,7 @@ class GameCard extends StatelessWidget {
                   stops: const [0.38, 1.0],
                 ),
               ),
-              child: _isHero ? _hero(l10n) : _compact(l10n),
+              child: _isHero ? _hero(l10n, success) : _compact(l10n, success),
             ),
           ),
         ),
@@ -64,27 +71,49 @@ class GameCard extends StatelessWidget {
     );
   }
 
-  Widget _compact(AppLocalizations l10n) {
+  Widget _compact(AppLocalizations l10n, String? success) {
     return Align(
       alignment: Alignment.bottomLeft,
       child: Padding(
         padding: const EdgeInsets.all(12),
-        child: Text(
-          metadata.title(l10n),
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: AppFont.md,
-            fontWeight: FontWeight.w800,
-            height: 1.15,
-          ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Flexible(
+              child: Text(
+                metadata.title(l10n),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontFamily: AppFont.heading,
+                  fontSize: AppFont.md,
+                  fontWeight: FontWeight.w800,
+                  height: 1.15,
+                ),
+              ),
+            ),
+            if (success != null) ...[
+              const SizedBox(height: 2),
+              Text(
+                success,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.88),
+                  fontSize: AppFont.xs,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ],
         ),
       ),
     );
   }
 
-  Widget _hero(AppLocalizations l10n) {
+  Widget _hero(AppLocalizations l10n, String? success) {
     return Padding(
       padding: const EdgeInsets.all(18),
       child: Row(
@@ -96,7 +125,9 @@ class GameCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  heroLabel!,
+                  success == null ? heroLabel! : '${heroLabel!} · $success',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.85),
                     fontSize: AppFont.sm,
@@ -111,6 +142,7 @@ class GameCard extends StatelessWidget {
                     metadata.title(l10n),
                     style: const TextStyle(
                       color: Colors.white,
+                      fontFamily: AppFont.heading,
                       fontSize: AppFont.xxl,
                       fontWeight: FontWeight.w900,
                       height: 1.1,

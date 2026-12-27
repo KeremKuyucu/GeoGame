@@ -1,6 +1,5 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart' show NumberFormat;
 import 'package:geogame/models/countries.dart';
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
@@ -23,15 +22,6 @@ extension GameTypeUI on GameType {
   }
 
   Color accent(bool isDark) => GamePalette.of(this, isDark: isDark).accent;
-}
-
-/// Yüzdeyi seçili dile göre yazar: Türkçede %57,1, İngilizcede 57.1%.
-String formatPercent(BuildContext context, double percent, {int digits = 1}) {
-  final format = NumberFormat.decimalPercentPattern(
-    locale: Localizations.localeOf(context).languageCode,
-    decimalDigits: digits,
-  );
-  return format.format(percent / 100);
 }
 
 class _CountryStatItem {
@@ -83,6 +73,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';
   String _sortType = 'score'; // 'score', 'correct', 'wrong', 'name'
+  final Set<GameType> _expandedModes = {};
 
   @override
   void dispose() {
@@ -245,22 +236,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                     padding: const EdgeInsets.all(3),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      gradient: const LinearGradient(
-                        colors: [
-                          AppColors.gold,
-                          AppColors.pink,
-                          AppColors.primaryLight,
-                        ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.gold.withValues(alpha: 0.35),
-                          blurRadius: 14,
-                          spreadRadius: 2,
-                        ),
-                      ],
+                      color: Colors.white.withValues(alpha: 0.30),
                     ),
                     child: CircleAvatar(
                       radius: 36,
@@ -295,7 +271,8 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                             ? widget.name
                             : context.l10n.settingsGuest,
                         style: const TextStyle(
-                          fontSize: AppFont.lg,
+                          fontFamily: AppFont.heading,
+                          fontSize: AppFont.xl,
                           fontWeight: FontWeight.w900,
                           color: Colors.white,
                           letterSpacing: 0.4,
@@ -304,33 +281,10 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                         maxLines: 1,
                       ),
                       const SizedBox(height: 10),
-                      Row(
-                        children: [
-                          _buildTotalScoreBadge(),
-                          if (widget.isOwnProfile) ...[
-                            const SizedBox(width: 8),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 9, vertical: 5),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: 0.16),
-                                borderRadius: BorderRadius.circular(AppRadius.md),
-                                border: Border.all(
-                                  color: Colors.white.withValues(alpha: 0.25),
-                                ),
-                              ),
-                              child: Text(
-                                context.l10n.profileTitle.toUpperCase(),
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: AppFont.xs,
-                                  fontWeight: FontWeight.w800,
-                                  letterSpacing: 0.6,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ],
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: _buildTotalScoreBadge(),
                       ),
                     ],
                   ),
@@ -348,29 +302,20 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [AppColors.gold, Color(0xFFFF8F00)],
-        ),
+        color: Colors.white.withValues(alpha: 0.16),
         borderRadius: BorderRadius.circular(AppRadius.md),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.gold.withValues(alpha: 0.4),
-            blurRadius: 10,
-            offset: const Offset(0, 2),
-          ),
-        ],
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           const Icon(
             Icons.emoji_events_rounded,
-            color: Colors.white,
+            color: AppColors.gold,
             size: 16,
           ),
           const SizedBox(width: 5),
           Text(
-            '${widget.totalScore} ${context.l10n.leaderboardScore}',
+            '${formatNumber(context, widget.totalScore)} ${context.l10n.leaderboardScore}',
             style: const TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.w900,
@@ -397,9 +342,9 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
         Expanded(
           child: _buildKpiCard(
             label: context.l10n.profileTotalCorrect,
-            value: totalCorrect.toString(),
+            value: formatNumber(context, totalCorrect),
             icon: Icons.check_circle_rounded,
-            color: AppColors.successBright,
+            color: AppColors.successOn(isDark),
             isDark: isDark,
           ),
         ),
@@ -407,9 +352,9 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
         Expanded(
           child: _buildKpiCard(
             label: context.l10n.profileTotalWrong,
-            value: totalWrong.toString(),
+            value: formatNumber(context, totalWrong),
             icon: Icons.cancel_rounded,
-            color: AppColors.dangerBright,
+            color: AppColors.dangerOn(isDark),
             isDark: isDark,
           ),
         ),
@@ -419,7 +364,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
             label: context.l10n.profileAccuracy,
             value: formatPercent(context, overallAccuracy),
             icon: Icons.pie_chart_rounded,
-            color: const Color(0xFF00E5FF),
+            color: AppColors.accent(isDark),
             isDark: isDark,
           ),
         ),
@@ -430,7 +375,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
               label: context.l10n.profileDiscoveredCountries,
               value: '$discoveredCount',
               icon: Icons.public_rounded,
-              color: AppColors.gold,
+              color: AppColors.accent(isDark),
               isDark: isDark,
             ),
           ),
@@ -452,7 +397,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
         borderRadius: BorderRadius.circular(AppRadius.lg),
         boxShadow: [
           BoxShadow(
-            color: color.withValues(alpha: isDark ? 0.08 : 0.06),
+            color: Colors.black.withValues(alpha: isDark ? 0.20 : 0.05),
             blurRadius: 10,
             offset: const Offset(0, 3),
           ),
@@ -470,25 +415,20 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                   ? AppColors.surfaceDark.withValues(alpha: 0.85)
                   : Colors.white.withValues(alpha: 0.88),
               border: Border.all(
-                color: color.withValues(alpha: isDark ? 0.28 : 0.35),
+                color: isDark
+                    ? Colors.white.withValues(alpha: 0.09)
+                    : Colors.white.withValues(alpha: 0.8),
                 width: 1.2,
               ),
             ),
             child: Column(
               children: [
-                Container(
-                  padding: const EdgeInsets.all(5),
-                  decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(AppRadius.md),
-                  ),
-                  child: Icon(icon, color: color, size: 18),
-                ),
+                Icon(icon, color: color, size: 20),
                 const SizedBox(height: 6),
                 Text(
                   value,
                   style: TextStyle(
-                    fontSize: AppFont.sm,
+                    fontSize: AppFont.md,
                     fontWeight: FontWeight.w900,
                     color: isDark ? Colors.white : Colors.black87,
                   ),
@@ -581,23 +521,8 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
         decoration: BoxDecoration(
-          gradient: isSelected
-              ? const LinearGradient(
-                  colors: [AppColors.primary, AppColors.violet],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                )
-              : null,
+          color: isSelected ? AppColors.primary : Colors.transparent,
           borderRadius: BorderRadius.circular(AppRadius.md),
-          boxShadow: isSelected
-              ? [
-                  BoxShadow(
-                    color: AppColors.primary.withValues(alpha: 0.35),
-                    blurRadius: 10,
-                    offset: const Offset(0, 3),
-                  ),
-                ]
-              : null,
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -663,35 +588,16 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(6),
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [AppColors.primary, AppColors.pink],
-                        ),
-                        borderRadius: BorderRadius.circular(AppRadius.md),
-                      ),
-                      child: const Icon(
-                        Icons.insights_rounded,
-                        color: Colors.white,
-                        size: 18,
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Text(
-                      context.l10n.profileStatsTitle,
-                      style: TextStyle(
-                        color: isDark ? Colors.white : const Color(0xFF1F1F2C),
-                        fontSize: AppFont.md,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 0.5,
-                      ),
-                    ),
-                  ],
+                Text(
+                  context.l10n.profileStatsTitle,
+                  style: TextStyle(
+                    color: isDark ? Colors.white : AppColors.ink,
+                    fontFamily: AppFont.heading,
+                    fontSize: AppFont.lg,
+                    fontWeight: FontWeight.w900,
+                  ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 12),
                 ...GameType.values.map((type) {
                   final isLast = type == GameType.values.last;
 
@@ -700,7 +606,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                       _buildSection(type, isDark),
                       if (!isLast)
                         Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 16.0),
+                          padding: const EdgeInsets.symmetric(vertical: 4.0),
                           child: Divider(
                             color: isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.06),
                             height: 1,
@@ -717,132 +623,165 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
     );
   }
 
-  /// Oyun Modu Satırı
+  /// Oyun modu satırı: puan, başarı çubuğu ve yüzde.
+  /// Doğru ve yanlış sayıları satıra dokununca açılır.
   Widget _buildSection(GameType type, bool isDark) {
     final prefix = type.key;
-    final icon = type.icon;
     final color = type.accent(isDark);
     final int score = (widget.stats['score_$prefix'] ?? 0).toInt();
     final int correct = (widget.stats['${prefix}_correct'] ?? 0).toInt();
     final int wrong = (widget.stats['${prefix}_wrong'] ?? 0).toInt();
     final int total = correct + wrong;
     final double successRate = total > 0 ? (correct / total) : 0.0;
+    final bool isExpanded = _expandedModes.contains(type);
+    final Color muted = isDark ? Colors.grey.shade400 : Colors.grey.shade700;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(7),
-                  decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.16),
-                    borderRadius: BorderRadius.circular(AppRadius.md),
-                  ),
-                  child: Icon(icon, color: color, size: 19),
+    return Semantics(
+      button: true,
+      expanded: isExpanded,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        onTap: () => setState(() {
+          if (!_expandedModes.remove(type)) _expandedModes.add(type);
+        }),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                 ),
-                const SizedBox(width: 12),
-                Text(
-                  type.profileLabel(context.l10n),
-                  style: TextStyle(
-                    color: isDark ? Colors.white : Colors.blueGrey.shade900,
-                    fontSize: AppFont.sm,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ],
-            ),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: isDark ? 0.2 : 0.12),
-                borderRadius: BorderRadius.circular(AppRadius.md),
-                border: Border.all(
-                  color: color.withValues(alpha: 0.35),
-                  width: 1,
+                child: Icon(type.icon, color: color, size: 20),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            GameMetadata.of(type).title(context.l10n),
+                            style: TextStyle(
+                              color: isDark ? Colors.white : AppColors.ink,
+                              fontSize: AppFont.sm,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        // Büyük yazıda puan küçülür, oyun adına yer kalır.
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 150),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              '${formatNumber(context, score)} ${context.l10n.leaderboardScore}',
+                              style: TextStyle(
+                                color: isDark ? Colors.white : AppColors.ink,
+                                fontSize: AppFont.sm,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(AppRadius.sm),
+                            child: LinearProgressIndicator(
+                              value: successRate,
+                              backgroundColor: isDark
+                                  ? Colors.white.withValues(alpha: 0.10)
+                                  : Colors.grey.shade200,
+                              valueColor: AlwaysStoppedAnimation<Color>(color),
+                              minHeight: 6,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Text(
+                          formatPercent(context, successRate * 100, digits: 0),
+                          style: TextStyle(
+                            color: muted,
+                            fontSize: AppFont.xs,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                    AnimatedSize(
+                      duration: const Duration(milliseconds: 180),
+                      curve: Curves.easeOut,
+                      alignment: Alignment.topCenter,
+                      child: isExpanded
+                          ? Padding(
+                              padding: const EdgeInsets.only(top: 8),
+                              child: Wrap(
+                                spacing: 16,
+                                runSpacing: 4,
+                                children: [
+                                  _buildCount(
+                                    icon: Icons.check_rounded,
+                                    label:
+                                        context.l10n.profileCorrectLabel(correct),
+                                    color: AppColors.successOn(isDark),
+                                  ),
+                                  _buildCount(
+                                    icon: Icons.close_rounded,
+                                    label: context.l10n.profileWrongLabel(wrong),
+                                    color: AppColors.dangerOn(isDark),
+                                  ),
+                                ],
+                              ),
+                            )
+                          : const SizedBox(width: double.infinity),
+                    ),
+                  ],
                 ),
               ),
-              child: Text(
-                '$score P',
-                style: TextStyle(
-                  color: color,
-                  fontSize: AppFont.sm,
-                  fontWeight: FontWeight.w900,
-                ),
+              const SizedBox(width: 6),
+              AnimatedRotation(
+                turns: isExpanded ? 0.5 : 0,
+                duration: const Duration(milliseconds: 180),
+                child: Icon(Icons.expand_more_rounded, size: 20, color: muted),
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(AppRadius.sm),
-          child: LinearProgressIndicator(
-            value: successRate,
-            backgroundColor:
-                isDark ? Colors.black38 : Colors.grey.shade200,
-            valueColor: AlwaysStoppedAnimation<Color>(color),
-            minHeight: 8,
+            ],
           ),
         ),
-        const SizedBox(height: 10),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            _buildSmallStatBadge(
-              icon: Icons.check_rounded,
-              label: context.l10n.profileCorrectLabel(correct),
-              color: AppColors.successBright,
-              isDark: isDark,
-            ),
-            _buildSmallStatBadge(
-              icon: Icons.close_rounded,
-              label: context.l10n.profileWrongLabel(wrong),
-              color: AppColors.dangerBright,
-              isDark: isDark,
-            ),
-            _buildSmallStatBadge(
-              icon: Icons.track_changes_rounded,
-              label: formatPercent(context, successRate * 100),
-              color: isDark ? AppColors.primaryLight : AppColors.primary,
-              isDark: isDark,
-            ),
-          ],
-        ),
-      ],
+      ),
     );
   }
 
-  /// Küçük İstatistik Hapı
-  Widget _buildSmallStatBadge({
+  /// Doğru veya yanlış sayısı: ikon ve yazı.
+  Widget _buildCount({
     required IconData icon,
     required String label,
     required Color color,
-    required bool isDark,
   }) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: isDark ? 0.12 : 0.08),
-        borderRadius: BorderRadius.circular(AppRadius.sm),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 12, color: color),
-          const SizedBox(width: 4),
-          Text(
-            label,
-            style: TextStyle(
-              color: color,
-              fontSize: AppFont.xs,
-              fontWeight: FontWeight.w700,
-            ),
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 14, color: color),
+        const SizedBox(width: 4),
+        Text(
+          label,
+          style: TextStyle(
+            color: color,
+            fontSize: AppFont.xs,
+            fontWeight: FontWeight.w700,
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -940,7 +879,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
           _buildHighlightCountrySection(
             title: context.l10n.profileTopCountries,
             icon: Icons.emoji_events_rounded,
-            iconColor: AppColors.gold,
+            iconColor: AppColors.accent(isDark),
             items: top5,
             isDark: isDark,
           ),
@@ -952,7 +891,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
           _buildHighlightCountrySection(
             title: context.l10n.profileWeakCountries,
             icon: Icons.trending_down_rounded,
-            iconColor: AppColors.dangerBright,
+            iconColor: AppColors.dangerOn(isDark),
             items: weak5,
             isDark: isDark,
             isWeakSection: true,
@@ -1093,6 +1032,8 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                     else
                       ListView.separated(
                         shrinkWrap: true,
+                        // Verilmezse AppBar yüksekliği kadar boşluk ekler.
+                        padding: EdgeInsets.zero,
                         physics: const NeverScrollableScrollPhysics(),
                         itemCount: filteredList.length,
                         separatorBuilder: (_, __) => Divider(
@@ -1222,14 +1163,14 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                             const SizedBox(height: 4),
                             Text(
                               isWeakSection
-                                  ? '${c.wrong} ${context.l10n.profileTotalWrong}'
-                                  : '${c.score} P',
+                                  ? '${formatNumber(context, c.wrong)} ${context.l10n.profileTotalWrong}'
+                                  : '${formatNumber(context, c.score)} ${context.l10n.leaderboardScore}',
                               style: TextStyle(
                                 fontSize: AppFont.xs,
                                 fontWeight: FontWeight.w800,
                                 color: isWeakSection
-                                    ? AppColors.dangerBright
-                                    : AppColors.primary,
+                                    ? AppColors.dangerOn(isDark)
+                                    : AppColors.accent(isDark),
                               ),
                             ),
                             const SizedBox(height: 2),
@@ -1260,9 +1201,11 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
   /// Sıralama Seçim Çipi
   Widget _buildSortChip(String type, String label) {
     final isSelected = _sortType == type;
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
     return ChoiceChip(
       label: Text(label),
       selected: isSelected,
+      showCheckmark: false,
       selectedColor: AppColors.primary,
       backgroundColor: Colors.transparent,
       shape: RoundedRectangleBorder(
@@ -1276,7 +1219,9 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
       labelStyle: TextStyle(
         fontSize: AppFont.xs,
         fontWeight: FontWeight.w700,
-        color: isSelected ? Colors.white : Colors.grey.shade700,
+        color: isSelected
+            ? Colors.white
+            : (isDark ? Colors.grey.shade300 : Colors.grey.shade700),
       ),
       onSelected: (selected) {
         if (selected) setState(() => _sortType = type);
@@ -1286,11 +1231,7 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
 
   /// Ülke Satır Öğesi
   Widget _buildCountryTile(_CountryStatItem item, bool isDark) {
-    final accuracyColor = item.accuracy >= 80
-        ? AppColors.successBright
-        : (item.accuracy >= 50
-            ? AppColors.gold
-            : AppColors.dangerBright);
+    final Color muted = isDark ? Colors.grey.shade400 : Colors.grey.shade700;
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10.0),
@@ -1331,52 +1272,25 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 3),
-                Row(
+                Wrap(
+                  spacing: 12,
                   children: [
-                    Text(
-                      '${item.correct} D',
-                      style: const TextStyle(
-                        fontSize: AppFont.xs,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.successBright,
-                      ),
+                    _buildCount(
+                      icon: Icons.check_rounded,
+                      label: '${item.correct}',
+                      color: AppColors.successOn(isDark),
                     ),
-                    const SizedBox(width: 6),
-                    Text(
-                      '•',
-                      style: TextStyle(
-                        fontSize: AppFont.xs,
-                        color: isDark
-                            ? Colors.grey.shade500
-                            : Colors.grey.shade400,
-                      ),
+                    _buildCount(
+                      icon: Icons.close_rounded,
+                      label: '${item.wrong}',
+                      color: AppColors.dangerOn(isDark),
                     ),
-                    const SizedBox(width: 6),
-                    Text(
-                      '${item.wrong} Y',
-                      style: const TextStyle(
-                        fontSize: AppFont.xs,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.dangerBright,
-                      ),
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      '•',
-                      style: TextStyle(
-                        fontSize: AppFont.xs,
-                        color: isDark
-                            ? Colors.grey.shade500
-                            : Colors.grey.shade400,
-                      ),
-                    ),
-                    const SizedBox(width: 6),
                     Text(
                       formatPercent(context, item.accuracy, digits: 0),
                       style: TextStyle(
                         fontSize: AppFont.xs,
-                        fontWeight: FontWeight.w800,
-                        color: accuracyColor,
+                        fontWeight: FontWeight.w700,
+                        color: muted,
                       ),
                     ),
                   ],
@@ -1385,22 +1299,13 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
             ),
           ),
 
-          // Puan Rozeti
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [AppColors.primary, AppColors.violet],
-              ),
-              borderRadius: BorderRadius.circular(AppRadius.md),
-            ),
-            child: Text(
-              '${item.score} P',
-              style: const TextStyle(
-                fontSize: AppFont.xs,
-                fontWeight: FontWeight.w900,
-                color: Colors.white,
-              ),
+          const SizedBox(width: 8),
+          Text(
+            '${formatNumber(context, item.score)} ${context.l10n.leaderboardScore}',
+            style: TextStyle(
+              fontSize: AppFont.sm,
+              fontWeight: FontWeight.w800,
+              color: isDark ? Colors.white : AppColors.ink,
             ),
           ),
         ],

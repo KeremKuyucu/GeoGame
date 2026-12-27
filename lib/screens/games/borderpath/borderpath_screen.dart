@@ -63,7 +63,6 @@ class _BorderPathGameState extends State<BorderPathGame> {
         performance: performance,
         movesCount: _controller.movesCount,
         optimalPathLength: _controller.optimalPathLength,
-        performanceColor: _controller.getPerformanceColor(),
         onMainMenu: () {
           Navigator.of(context).pop();
           GameScaffold.handleGameExit(context);

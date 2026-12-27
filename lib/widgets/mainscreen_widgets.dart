@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/widgets/game_card.dart';
 import 'package:geogame/screens/mainscreen/main_screen_controller.dart';
+import 'package:geogame/screens/profiles/profiles_controller.dart';
+import 'package:geogame/services/auth_service.dart';
 import 'package:geogame/services/last_game_service.dart';
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/theme/app_theme.dart';
@@ -27,9 +29,14 @@ class MainScreenGames extends StatelessWidget {
     final l10n = context.l10n;
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return ValueListenableBuilder<GameType?>(
-      valueListenable: LastGameService.notifier,
-      builder: (context, lastPlayed, _) {
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        LastGameService.notifier,
+        ProfilesController.statsRevision,
+        AuthService.userNotifier,
+      ]),
+      builder: (context, _) {
+        final lastPlayed = LastGameService.notifier.value;
         final featured = lastPlayed ?? LastGameService.modeOfTheDay();
         final others =
             gameMetadataList.where((m) => m.type != featured).toList();
@@ -53,6 +60,7 @@ class MainScreenGames extends StatelessWidget {
                       height: isWide ? 280 : 200,
                       child: GameCard(
                         metadata: GameMetadata.of(featured),
+                        accuracy: ProfilesController.accuracyOf(featured),
                         heroLabel: lastPlayed != null
                             ? l10n.homeContinue
                             : l10n.homeModeOfTheDay,
@@ -68,6 +76,7 @@ class MainScreenGames extends StatelessWidget {
                     child: Text(
                       l10n.homeAllModes,
                       style: TextStyle(
+                        fontFamily: AppFont.heading,
                         fontSize: AppFont.lg,
                         fontWeight: FontWeight.w800,
                         color: isDark ? Colors.white : AppColors.ink,
@@ -88,6 +97,8 @@ class MainScreenGames extends StatelessWidget {
                     itemCount: others.length,
                     itemBuilder: (context, index) => GameCard(
                       metadata: others[index],
+                      accuracy:
+                          ProfilesController.accuracyOf(others[index].type),
                       onTap: () => controller.startGame(others[index]),
                     ),
                   ),

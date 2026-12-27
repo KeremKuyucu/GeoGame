@@ -19,11 +19,18 @@ abstract final class AppColors {
   static const Color successBright = Color(0xFF00C853);
   static const Color dangerBright = Color(0xFFFF5252);
 
+  /// Yazı ve ince ikonlarda, zemine göre okunan sonuç renkleri.
+  static Color successOn(bool isDark) => isDark ? successBright : success;
+  static Color dangerOn(bool isDark) => isDark ? dangerBright : danger;
+
+  /// Menü sayfalarının tek vurgu rengi.
+  static Color accent(bool isDark) => isDark ? primaryLight : primary;
+
   static const Color ink = Color(0xFF2C2C3E);
   static const Color surfaceDark = Color(0xFF1E1E2C);
 
   static const List<Color> _pageLight = [Color(0xFFF5F7FA), Color(0xFFC3CFE2)];
-  static const List<Color> _pageDark = [Color(0xFF1A1A1A), Color(0xFF000000)];
+  static const List<Color> _pageDark = [Color(0xFF1C1633), Color(0xFF0B0B12)];
 
   /// Lobi, sıralama, profil ve ayarlar ekranlarının ortak zemini.
   static List<Color> page(bool isDark) => isDark ? _pageDark : _pageLight;
@@ -31,6 +38,9 @@ abstract final class AppColors {
 
 /// Yazı boyutu ölçeği.
 abstract final class AppFont {
+  /// Başlıkların yazı tipi. Gövde metni varsayılan yazı tipinde kalır.
+  static const String heading = 'Nunito';
+
   static const double xs = 12;
   static const double sm = 14;
   static const double md = 16;

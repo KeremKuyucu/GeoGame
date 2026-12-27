@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- lib/theme/app_theme.dart: AppColors.page ilk rengi -->
+    <color name="launch_background">#1C1633</color>
+</resources>

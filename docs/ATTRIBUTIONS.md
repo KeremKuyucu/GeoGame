@@ -31,6 +31,13 @@ GeoGame is licensed under the **GNU General Public License v3.0** (see [LICENSE]
 
 ---
 
+## 🔤 Heading Font (`assets/fonts/Nunito.ttf`)
+* **Source:** [Nunito](https://github.com/googlefonts/nunito) (via [Google Fonts](https://fonts.google.com/specimen/Nunito))
+* **License:** [SIL Open Font License 1.1](../assets/fonts/Nunito-OFL.txt)
+* **Usage:** Bundled variable font for page, card, and dialog headings.
+
+---
+
 ## ⚖️ Legal & Privacy
 GeoGame uses the shared Kerem Kuyucu Authentication Service. For privacy, terms, and account deletion policies, please refer to the official pages:
 * [Privacy Policy](https://kuyucu.dev/auth/eng/privacy)

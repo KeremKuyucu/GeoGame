@@ -11,18 +11,6 @@ enum GameType {
   coatofarms;
 
   String get key => name;
-
-  String profileLabel(AppLocalizations l10n) {
-    return switch (this) {
-      GameType.flag => l10n.profileFlag,
-      GameType.capital => l10n.profileCapital,
-      GameType.distance => l10n.profileDistance,
-      GameType.borderline => l10n.profileBorderline,
-      GameType.borderpath => l10n.profileBorderpath,
-      GameType.findmap => l10n.profileFindmap,
-      GameType.coatofarms => l10n.profileCoatofarms,
-    };
-  }
 }
 
 typedef L10nSelector = String Function(AppLocalizations l10n);

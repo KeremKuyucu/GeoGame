@@ -13,6 +13,13 @@ class LeaderboardController {
 
   static List<Map<String, dynamic>>? _cachedUsers;
 
+  /// İlk 100'ün dışında kalan oyuncunun kendi satırı.
+  static Map<String, dynamic>? _cachedOwnEntry;
+
+  @visibleForTesting
+  static set debugOwnEntry(Map<String, dynamic>? entry) =>
+      _cachedOwnEntry = entry;
+
   @visibleForTesting
   static set debugUsers(List<Map<String, dynamic>>? users) =>
       _cachedUsers = users;
@@ -48,12 +55,34 @@ class LeaderboardController {
 
       users = _parseLeaderboardData(response);
       _cachedUsers = users;
+      await _fetchOwnEntry();
       isLoading = false;
     } catch (e) {
       debugPrint('❌ Leaderboard Error: $e');
       isOffline = true;
       errorMessage = Localization.current.leaderboardLoadError;
       isLoading = false;
+    }
+  }
+
+  /// Oyuncu ilk 100'de değilse kendi satırını ayrıca çeker.
+  /// Başarısız olursa sıralama yine gösterilir, eldeki satır korunur.
+  Future<void> _fetchOwnEntry() async {
+    final uid = currentUserId;
+    if (uid == null || uid.isEmpty || users.any((u) => u['uid'] == uid)) {
+      _cachedOwnEntry = null;
+      return;
+    }
+    try {
+      final response = await _supabase
+          .from('leaderboard_v2')
+          .select()
+          .eq('uid', uid)
+          .limit(1)
+          .timeout(const Duration(seconds: 10));
+      _cachedOwnEntry = _parseLeaderboardData(response).firstOrNull;
+    } catch (e) {
+      debugPrint('❌ Own Rank Error: $e');
     }
   }
 
@@ -146,11 +175,6 @@ class LeaderboardController {
     }
   }
 
-  /// Tema durumuna göre arka plan renklerini döndürür (MainScreen ile birebir uyumlu)
-  List<Color> getBackgroundColors(bool isDark) {
-    return AppColors.page(isDark);
-  }
-
   /// Giriş yapmış kullanıcının UID'si
   String? get currentUserId => _supabase.auth.currentUser?.id;
 
@@ -161,24 +185,21 @@ class LeaderboardController {
     return user['uid'] == uid;
   }
 
-  /// Oturum açmış kullanıcının sıralamadaki sırası (1 tabanlı)
+  /// Oturum açmış kullanıcının sırası (1 tabanlı). Sıralamada yoksa null.
   int? get currentUserRank {
-    final uid = currentUserId;
-    if (uid == null || uid.isEmpty) return null;
-    for (int i = 0; i < users.length; i++) {
-      if (users[i]['uid'] == uid) return i + 1;
-    }
-    return null;
+    final int index = users.indexWhere(isCurrentUser);
+    if (index >= 0) return index + 1;
+    final entry = currentUserEntry;
+    return entry == null ? null : _toInt(entry['rank']);
   }
 
-  /// Oturum açmış kullanıcının leaderboard verisi
+  /// Oturum açmış kullanıcının satırı; ilk 100'ün dışında da olabilir.
   Map<String, dynamic>? get currentUserEntry {
-    final uid = currentUserId;
-    if (uid == null || uid.isEmpty) return null;
     for (final u in users) {
-      if (u['uid'] == uid) return u;
+      if (isCurrentUser(u)) return u;
     }
-    return null;
+    final own = _cachedOwnEntry;
+    return own != null && isCurrentUser(own) ? own : null;
   }
 
   /// Sıralama yazı rengi
@@ -216,8 +237,8 @@ class LeaderboardController {
               title: Text(
                 name,
                 style: TextStyle(
+                  fontFamily: AppFont.heading,
                   fontWeight: FontWeight.w900,
-                  letterSpacing: 1.2,
                   color: isDark ? Colors.white : AppColors.ink,
                 ),
               ),
@@ -232,7 +253,7 @@ class LeaderboardController {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: getBackgroundColors(isDark),
+                  colors: AppColors.page(isDark),
                 ),
               ),
               child: ProfileViewWidget(

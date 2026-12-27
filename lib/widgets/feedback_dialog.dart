@@ -127,10 +127,11 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
             children: [
               Text(
                 context.l10n.feedbackTitle,
-                style: const TextStyle(
+                style: TextStyle(
+                  fontFamily: AppFont.heading,
                   fontSize: AppFont.xl,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.blueAccent,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.accent(isDark),
                 ),
               ),
               const SizedBox(height: 20),

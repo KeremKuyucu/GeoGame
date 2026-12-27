@@ -242,14 +242,12 @@ class LeaderboardPodiumItem extends StatelessWidget {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [AppColors.primary, AppColors.pink],
-                      ),
+                      color: AppColors.primary,
                       borderRadius: BorderRadius.circular(AppRadius.sm),
                       border: Border.all(color: Colors.white, width: 1),
                     ),
                     child: Text(
-                      context.l10n.leaderboardYou.toUpperCase(),
+                      context.l10n.leaderboardYou,
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: AppFont.xs,
@@ -302,14 +300,19 @@ class LeaderboardPodiumItem extends StatelessWidget {
                   color: color,
                 ),
                 const SizedBox(width: 3),
-                Text(
-                  '$score P',
-                  style: TextStyle(
-                    // Altın ve gümüş açık zeminde okunmuyor.
-                    color: isDark ? color : AppColors.ink,
-                    fontWeight: FontWeight.w900,
-                    fontSize: isCenter ? AppFont.xs : AppFont.xs,
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      formatNumber(context, score),
+                      style: TextStyle(
+                        // Altın ve gümüş açık zeminde okunmuyor.
+                        color: isDark ? color : AppColors.ink,
+                        fontWeight: FontWeight.w900,
+                        fontSize: isCenter ? AppFont.xs : AppFont.xs,
+                      ),
                   ),
+                ),
                 ),
               ],
             ),
@@ -396,6 +399,7 @@ class LeaderboardUserCard extends StatelessWidget {
     final int rank = index + 1;
     final bool isMe = controller.isCurrentUser(user);
     final bool isTopTen = rank <= 10;
+    final Color accent = AppColors.accent(isDark);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
@@ -407,12 +411,12 @@ class LeaderboardUserCard extends StatelessWidget {
           colors: isMe
               ? (isDark
                   ? const [
-                      Color(0xFF2C194D),
-                      Color(0xFF38153A),
+                      Color(0xFF33205C),
+                      Color(0xFF2A1B4D),
                     ]
                   : const [
-                      Color(0xFFF1E6FF),
-                      Color(0xFFFFEBF2),
+                      Color(0xFFF3EDFF),
+                      Color(0xFFEBE1FF),
                     ])
               : (isDark
                   ? const [
@@ -451,41 +455,25 @@ class LeaderboardUserCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             child: Row(
               children: [
-                // Sıra Rozeti (Top 10 için canlı mor/indigo gradyan)
+                // Sıra Rozeti (ilk 10 vurgulu)
                 Container(
                   width: 38,
                   height: 38,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(AppRadius.md),
-                    gradient: isTopTen
-                        ? LinearGradient(
-                            colors: [
-                              AppColors.violet.withValues(alpha: 0.25),
-                              const Color(0xFF651FFF).withValues(alpha: 0.40),
-                            ],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          )
-                        : null,
                     color: isTopTen
-                        ? null
+                        ? accent.withValues(alpha: isDark ? 0.18 : 0.10)
                         : (isDark
                             ? Colors.white.withValues(alpha: 0.06)
                             : Colors.black.withValues(alpha: 0.04)),
-                    border: isTopTen
-                        ? Border.all(
-                            color: AppColors.violet.withValues(alpha: 0.6),
-                            width: 1.2,
-                          )
-                        : null,
                   ),
                   child: Text(
                     '$rank',
                     style: TextStyle(
                       fontWeight: FontWeight.w900,
                       color: isTopTen
-                          ? const Color(0xFF9E7BFF)
+                          ? accent
                           : (isDark ? Colors.grey.shade400 : Colors.grey.shade700),
                       fontSize: AppFont.sm,
                     ),
@@ -499,7 +487,7 @@ class LeaderboardUserCard extends StatelessWidget {
                     shape: BoxShape.circle,
                     border: Border.all(
                       color: isMe
-                          ? AppColors.pink
+                          ? accent
                           : (isDark ? Colors.white24 : Colors.grey.shade300),
                       width: isMe ? 2 : 1,
                     ),
@@ -559,13 +547,11 @@ class LeaderboardUserCard extends StatelessWidget {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 7, vertical: 2),
                               decoration: BoxDecoration(
-                                gradient: const LinearGradient(
-                                  colors: [AppColors.primary, AppColors.pink],
-                                ),
+                                color: AppColors.primary,
                                 borderRadius: BorderRadius.circular(AppRadius.sm),
                               ),
                               child: Text(
-                                context.l10n.leaderboardYou.toUpperCase(),
+                                context.l10n.leaderboardYou,
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: AppFont.xs,
@@ -586,12 +572,16 @@ class LeaderboardUserCard extends StatelessWidget {
                             color: Colors.amber,
                           ),
                           const SizedBox(width: 3),
-                          Text(
-                            '$totalScore ${context.l10n.leaderboardScore}',
-                            style: TextStyle(
-                              fontSize: AppFont.xs,
-                              fontWeight: FontWeight.w600,
-                              color: isDark ? Colors.grey.shade400 : Colors.grey.shade700,
+                          Flexible(
+                            child: Text(
+                              '${formatNumber(context, totalScore)} ${context.l10n.leaderboardScore}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: AppFont.xs,
+                                fontWeight: FontWeight.w600,
+                                color: isDark ? Colors.grey.shade400 : Colors.grey.shade700,
+                              ),
                             ),
                           ),
                         ],
@@ -600,23 +590,86 @@ class LeaderboardUserCard extends StatelessWidget {
                   ),
                 ),
 
-                // Detay Ok İkonu
-                Container(
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: isDark
-                        ? Colors.white.withValues(alpha: 0.06)
-                        : Colors.black.withValues(alpha: 0.04),
-                  ),
-                  child: Icon(
-                    Icons.chevron_right_rounded,
-                    size: 18,
-                    color: isDark ? Colors.white54 : Colors.black45,
-                  ),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  size: 20,
+                  color: isDark ? Colors.white54 : Colors.black45,
                 ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Oyuncunun kendi sırası; listenin altında sabit durur.
+class LeaderboardOwnRankBar extends StatelessWidget {
+  final LeaderboardController controller;
+
+  const LeaderboardOwnRankBar({super.key, required this.controller});
+
+  /// Listenin sonunda bu satır için bırakılan boşluk.
+  static const double height = 72;
+
+  @override
+  Widget build(BuildContext context) {
+    final int? rank = controller.currentUserRank;
+    final Map<String, dynamic>? user = controller.currentUserEntry;
+    if (rank == null || user == null) return const SizedBox.shrink();
+
+    return Material(
+      color: AppColors.primary,
+      elevation: 6,
+      shadowColor: Colors.black.withValues(alpha: 0.5),
+      borderRadius: BorderRadius.circular(AppRadius.lg),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => controller.navigateToProfile(context, user),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Row(
+            children: [
+              Text(
+                '#$rank',
+                style: const TextStyle(
+                  fontFamily: AppFont.heading,
+                  fontSize: AppFont.xl,
+                  fontWeight: FontWeight.w900,
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(
+                  context.l10n.leaderboardYourRank,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: AppFont.sm,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              // Puan sağa yaslanır; büyük yazıda küçülür.
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 150),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    '${formatNumber(context, (user['total_score'] as num?) ?? 0)} ${context.l10n.leaderboardScore}',
+                    style: const TextStyle(
+                      fontSize: AppFont.sm,
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -727,28 +780,12 @@ class LeaderboardOfflineView extends StatelessWidget {
                     height: 96,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      gradient: LinearGradient(
-                        colors: isDark
-                            ? [
-                                Colors.pink.shade900.withValues(alpha: 0.6),
-                                Colors.pink.shade700.withValues(alpha: 0.3),
-                              ]
-                            : [Colors.pink.shade100, Colors.pink.shade50],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.pink.withValues(alpha: 0.3),
-                          blurRadius: 28,
-                          spreadRadius: 2,
-                        ),
-                      ],
+                      color: AppColors.accent(isDark).withValues(alpha: 0.14),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.wifi_off_rounded,
                       size: 46,
-                      color: Colors.pinkAccent,
+                      color: AppColors.accent(isDark),
                     ),
                   ),
                   const SizedBox(height: 24),
@@ -756,8 +793,9 @@ class LeaderboardOfflineView extends StatelessWidget {
                     context.l10n.leaderboardOfflineTitle,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
+                      fontFamily: AppFont.heading,
                       fontSize: AppFont.xl,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w800,
                       letterSpacing: 0.3,
                     ),
                   ),
@@ -777,11 +815,9 @@ class LeaderboardOfflineView extends StatelessWidget {
                       icon: const Icon(Icons.refresh_rounded),
                       label: Text(context.l10n.commonRetry),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.pink,
+                        backgroundColor: AppColors.primary,
                         foregroundColor: Colors.white,
-                        elevation: 6,
-                        shadowColor:
-                            AppColors.pink.withValues(alpha: 0.45),
+                        elevation: 0,
                         padding: const EdgeInsets.symmetric(
                             horizontal: 32, vertical: 14),
                         shape: RoundedRectangleBorder(

@@ -54,10 +54,9 @@ class ProfileOfflineView extends StatelessWidget {
                   icon: const Icon(Icons.refresh_rounded),
                   label: Text(context.l10n.commonRetry),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.teal,
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
-                    elevation: 4,
-                    shadowColor: Colors.teal.withValues(alpha: 0.4),
+                    elevation: 0,
                     padding: const EdgeInsets.symmetric(
                         horizontal: 36, vertical: 14),
                     shape: RoundedRectangleBorder(
@@ -87,8 +86,8 @@ class ProfileOfflineView extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppRadius.xl),
           gradient: LinearGradient(
             colors: isDark
-                ? [const Color(0xFF1E293B), const Color(0xFF0F172A)]
-                : [Colors.teal.shade800, Colors.teal.shade600],
+                ? [const Color(0xFF38146E), const Color(0xFF1B1138)]
+                : [AppColors.primary, AppColors.violet],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
@@ -243,12 +242,13 @@ class ProfileOfflineView extends StatelessWidget {
 
   /// "Puanlarınız Güvende!" ve senkronizasyon bilgilendirme kartı
   Widget _buildScoresSafeCard(BuildContext context, bool isDark) {
+    final Color accent = AppColors.accent(isDark);
     return Card(
       elevation: 4,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadius.xl),
         side: BorderSide(
-          color: Colors.teal.withValues(alpha: isDark ? 0.35 : 0.5),
+          color: accent.withValues(alpha: isDark ? 0.35 : 0.5),
           width: 1.5,
         ),
       ),
@@ -259,11 +259,11 @@ class ProfileOfflineView extends StatelessWidget {
           gradient: LinearGradient(
             colors: isDark
                 ? [
-                    Colors.teal.shade900.withValues(alpha: 0.3),
-                    const Color(0xFF0F2B26),
+                    const Color(0xFF2A1B4D),
+                    AppColors.surfaceDark,
                   ]
                 : [
-                    Colors.teal.shade50.withValues(alpha: 0.8),
+                    const Color(0xFFF3EDFF),
                     Colors.white,
                   ],
             begin: Alignment.topLeft,
@@ -278,12 +278,12 @@ class ProfileOfflineView extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: Colors.teal.withValues(alpha: 0.2),
+                    color: accent.withValues(alpha: 0.2),
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.verified_user_rounded,
-                    color: Colors.teal,
+                    color: accent,
                     size: 26,
                   ),
                 ),
@@ -294,7 +294,7 @@ class ProfileOfflineView extends StatelessWidget {
                     style: TextStyle(
                       fontSize: AppFont.md,
                       fontWeight: FontWeight.bold,
-                      color: isDark ? Colors.tealAccent : Colors.teal.shade900,
+                      color: isDark ? Colors.white : AppColors.ink,
                     ),
                   ),
                 ),
@@ -315,8 +315,8 @@ class ProfileOfflineView extends StatelessWidget {
                 Container(
                   width: 8,
                   height: 8,
-                  decoration: const BoxDecoration(
-                    color: Colors.tealAccent,
+                  decoration: BoxDecoration(
+                    color: accent,
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -326,9 +326,7 @@ class ProfileOfflineView extends StatelessWidget {
                   style: TextStyle(
                     fontSize: AppFont.xs,
                     fontWeight: FontWeight.w600,
-                    color: isDark
-                        ? Colors.tealAccent.shade100
-                        : Colors.teal.shade800,
+                    color: accent,
                   ),
                 ),
               ],

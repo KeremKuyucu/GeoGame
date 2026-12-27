@@ -74,6 +74,7 @@ class _GameIntroScreenState extends State<GameIntroScreen> {
                             Text(
                               l10n.gameCommonHowToPlay,
                               style: TextStyle(
+                                fontFamily: AppFont.heading,
                                 fontSize: AppFont.lg,
                                 fontWeight: FontWeight.w800,
                                 color: palette.text,
@@ -228,6 +229,7 @@ class _IntroHeader extends StatelessWidget {
                   Text(
                     metadata.title(l10n),
                     style: const TextStyle(
+                      fontFamily: AppFont.heading,
                       fontSize: AppFont.display,
                       fontWeight: FontWeight.w900,
                       color: Colors.white,

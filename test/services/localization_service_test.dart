@@ -130,7 +130,6 @@ void main() {
         for (final meta in gameMetadataList) {
           expect(meta.title(l10n), isNotEmpty);
           expect(meta.description(l10n), isNotEmpty);
-          expect(meta.type.profileLabel(l10n), isNotEmpty);
           for (final rule in meta.rules) {
             expect(rule.text(l10n), isNotEmpty);
           }

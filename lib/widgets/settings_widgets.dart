@@ -28,11 +28,11 @@ class SettingsGuestCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.blueAccent.withValues(alpha: 0.1),
+              color: AppColors.accent(isDark).withValues(alpha: 0.12),
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.explore_rounded,
-                size: 48, color: Colors.blueAccent),
+            child: Icon(Icons.explore_rounded,
+                size: 48, color: AppColors.accent(isDark)),
           ),
           const SizedBox(height: 16),
           Text(
@@ -61,7 +61,7 @@ class SettingsGuestCard extends StatelessWidget {
                     onAuthComplete();
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blueAccent,
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     elevation: 0,
@@ -97,49 +97,39 @@ class SettingsProfileCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Color accent = AppColors.accent(isDark);
+    final Color muted = isDark ? Colors.grey.shade300 : Colors.grey.shade700;
     final bool hasAvatar = AuthService.user.avatarUrl.trim().isNotEmpty;
 
     return Padding(
       padding: const EdgeInsets.all(20.0),
       child: Row(
         children: [
-          Container(
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.blue.withValues(alpha: 0.3),
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: CircleAvatar(
-              radius: 35,
-              backgroundImage: hasAvatar
-                  ? ResizeImage(
-                      NetworkImage(AuthService.user.avatarUrl),
-                      width: 140,
-                      height: 140,
-                    )
-                  : null,
-              onBackgroundImageError: hasAvatar ? (_, __) {} : null,
-              backgroundColor: isDark
-                  ? AppColors.ink
-                  : Colors.grey[200],
-              child: !hasAvatar
-                  ? Text(
-                      AuthService.user.name.isNotEmpty
-                          ? AuthService.user.name[0].toUpperCase()
-                          : '?',
-                      style: const TextStyle(
-                        fontSize: AppFont.xxl,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.blueAccent,
-                      ),
-                    )
-                  : null,
-            ),
+          CircleAvatar(
+            radius: 35,
+            backgroundImage: hasAvatar
+                ? ResizeImage(
+                    NetworkImage(AuthService.user.avatarUrl),
+                    width: 140,
+                    height: 140,
+                  )
+                : null,
+            onBackgroundImageError: hasAvatar ? (_, __) {} : null,
+            backgroundColor: isDark
+                ? AppColors.ink
+                : Colors.grey[200],
+            child: !hasAvatar
+                ? Text(
+                    AuthService.user.name.isNotEmpty
+                        ? AuthService.user.name[0].toUpperCase()
+                        : '?',
+                    style: TextStyle(
+                      fontSize: AppFont.xxl,
+                      fontWeight: FontWeight.bold,
+                      color: accent,
+                    ),
+                  )
+                : null,
           ),
           const SizedBox(width: 20),
           Expanded(
@@ -156,47 +146,45 @@ class SettingsProfileCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 6),
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 3),
-                      decoration: BoxDecoration(
-                        color: isDark
-                            ? Colors.blue.withValues(alpha: 0.15)
-                            : Colors.blue.shade50,
-                        borderRadius: BorderRadius.circular(AppRadius.sm),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(Icons.account_circle_outlined,
-                              size: 14, color: Colors.blueAccent),
-                          const SizedBox(width: 4),
-                          Text(
-                            context.l10n.settingsGoogleAccount,
-                            style: const TextStyle(
-                              fontSize: AppFont.xs,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.blueAccent,
-                            ),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: accent.withValues(alpha: isDark ? 0.16 : 0.08),
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.account_circle_outlined,
+                          size: 14, color: accent),
+                      const SizedBox(width: 4),
+                      Flexible(
+                        child: Text(
+                          context.l10n.settingsGoogleAccount,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: AppFont.xs,
+                            fontWeight: FontWeight.w600,
+                            color: accent,
                           ),
-                        ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ],
             ),
           ),
           Container(
             decoration: BoxDecoration(
-              color: Colors.red.withValues(alpha: 0.1),
+              color: muted.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(AppRadius.md),
             ),
             child: IconButton(
               onPressed: onSignOut,
-              icon: const Icon(Icons.logout_rounded, color: Colors.redAccent),
+              icon: Icon(Icons.logout_rounded, color: muted),
               tooltip: context.l10n.authLogout,
             ),
           ),
@@ -206,12 +194,32 @@ class SettingsProfileCard extends StatelessWidget {
   }
 }
 
+/// Ayar satırlarının ikonu. Hepsi aynı renktedir.
+class SettingsIcon extends StatelessWidget {
+  final IconData icon;
+  final bool isDark;
+
+  const SettingsIcon({super.key, required this.icon, required this.isDark});
+
+  @override
+  Widget build(BuildContext context) {
+    final Color accent = AppColors.accent(isDark);
+    return Container(
+      padding: const EdgeInsets.all(7),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: isDark ? 0.16 : 0.10),
+        borderRadius: BorderRadius.circular(AppRadius.sm),
+      ),
+      child: Icon(icon, color: accent, size: 20),
+    );
+  }
+}
+
 /// Ayar tile widget'ı
 class SettingsTile extends StatelessWidget {
   final String title;
   final String? subtitle;
   final IconData icon;
-  final Color iconColor;
   final bool isDark;
   final bool isSwitch;
   final bool switchValue;
@@ -223,7 +231,6 @@ class SettingsTile extends StatelessWidget {
     required this.title,
     this.subtitle,
     required this.icon,
-    required this.iconColor,
     required this.isDark,
     this.isSwitch = false,
     this.switchValue = false,
@@ -236,14 +243,7 @@ class SettingsTile extends StatelessWidget {
     return ListTile(
       onTap: onTap,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      leading: Container(
-        padding: const EdgeInsets.all(6),
-        decoration: BoxDecoration(
-          color: iconColor,
-          borderRadius: BorderRadius.circular(AppRadius.sm),
-        ),
-        child: Icon(icon, color: Colors.white, size: 20),
-      ),
+      leading: SettingsIcon(icon: icon, isDark: isDark),
       title: Text(
         title,
         style: TextStyle(
@@ -265,7 +265,8 @@ class SettingsTile extends StatelessWidget {
           ? Switch.adaptive(
               value: switchValue,
               onChanged: onSwitchChanged,
-              activeThumbColor: Colors.green,
+              activeThumbColor: Colors.white,
+              activeTrackColor: isDark ? AppColors.violet : AppColors.primary,
             )
           : const Icon(Icons.arrow_forward_ios_rounded,
               size: 16, color: Colors.grey),
@@ -286,12 +287,12 @@ class SettingsSectionHeader extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(left: 18, bottom: 8, top: 4),
       child: Text(
-        title.toUpperCase(),
+        title,
         style: TextStyle(
-          fontSize: AppFont.xs,
+          fontFamily: AppFont.heading,
+          fontSize: AppFont.md,
           fontWeight: FontWeight.w800,
-          color: isDark ? AppColors.primaryLight : AppColors.primary,
-          letterSpacing: 1.2,
+          color: isDark ? Colors.white : AppColors.ink,
         ),
       ),
     );
@@ -380,15 +381,7 @@ class SettingsLanguageTile extends StatelessWidget {
 
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      leading: Container(
-        padding: const EdgeInsets.all(6),
-        decoration: BoxDecoration(
-          color: Colors.blue,
-          borderRadius: BorderRadius.circular(AppRadius.sm),
-        ),
-        child:
-            const Icon(Icons.language_rounded, color: Colors.white, size: 20),
-      ),
+      leading: SettingsIcon(icon: Icons.language_rounded, isDark: isDark),
       title: Text(
         context.l10n.settingsLang,
         style: TextStyle(
@@ -465,28 +458,17 @@ class SettingsThemeTile extends StatelessWidget {
     final String currentTheme = controller.themeMode;
 
     IconData themeIcon;
-    Color iconBgColor;
     if (currentTheme == 'dark') {
       themeIcon = Icons.dark_mode_rounded;
-      iconBgColor = Colors.deepPurple;
     } else if (currentTheme == 'light') {
       themeIcon = Icons.light_mode_rounded;
-      iconBgColor = Colors.amber.shade700;
     } else {
       themeIcon = Icons.brightness_auto_rounded;
-      iconBgColor = Colors.indigo;
     }
 
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      leading: Container(
-        padding: const EdgeInsets.all(6),
-        decoration: BoxDecoration(
-          color: iconBgColor,
-          borderRadius: BorderRadius.circular(AppRadius.sm),
-        ),
-        child: Icon(themeIcon, color: Colors.white, size: 20),
-      ),
+      leading: SettingsIcon(icon: themeIcon, isDark: isDark),
       title: Text(
         context.l10n.settingsTheme,
         style: TextStyle(

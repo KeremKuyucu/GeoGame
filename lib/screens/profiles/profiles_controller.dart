@@ -4,7 +4,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/services/auth_service.dart';
-import 'package:geogame/theme/app_theme.dart';
 
 /// Profiles için veri ve iş mantığı controller'ı
 class ProfilesController {
@@ -15,8 +14,28 @@ class ProfilesController {
 
   @visibleForTesting
   static void debugSetStats(Map<String, dynamic> stats) {
+    _cache(stats, AuthService.currentUserId);
+  }
+
+  /// Önbellek değişince artar; lobi kartları bunu dinler.
+  static final ValueNotifier<int> statsRevision = ValueNotifier<int>(0);
+
+  static void _cache(Map<String, dynamic>? stats, String? userId) {
     _cachedUserStats = stats;
-    _cachedUserId = AuthService.currentUserId;
+    _cachedUserId = userId;
+    statsRevision.value++;
+  }
+
+  /// Oturumdaki oyuncunun bu moddaki başarı yüzdesi.
+  /// Veri yoksa ya da mod hiç oynanmadıysa null.
+  static double? accuracyOf(GameType type) {
+    final stats = _cachedUserStats;
+    if (stats == null || _cachedUserId != AuthService.currentUserId) {
+      return null;
+    }
+    final correct = (stats['${type.key}_correct'] as num?) ?? 0;
+    final total = correct + ((stats['${type.key}_wrong'] as num?) ?? 0);
+    return total > 0 ? correct / total * 100 : null;
   }
 
   Map<String, dynamic>? userStats;
@@ -76,11 +95,6 @@ class ProfilesController {
   /// Stats verisini döndürür (null ise boş map)
   Map<String, dynamic> get statsData => userStats ?? {};
 
-  /// Tema durumuna göre arka plan renklerini döndürür
-  List<Color> getBackgroundColors(bool isDark) {
-    return AppColors.page(isDark);
-  }
-
   /// Kullanıcı profil verilerini Supabase'den çeker
   Future<void> fetchUserProfile() async {
     final String? currentId = AuthService.currentUserId;
@@ -107,12 +121,10 @@ class ProfilesController {
 
       if (data != null) {
         userStats = _parseProfileData(data);
-        _cachedUserStats = userStats;
-        _cachedUserId = currentId;
+        _cache(userStats, currentId);
       } else {
         userStats = null;
-        _cachedUserStats = null;
-        _cachedUserId = null;
+        _cache(null, null);
       }
       isLoading = false;
     } catch (e) {

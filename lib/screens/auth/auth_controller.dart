@@ -3,10 +3,6 @@ import 'package:geogame/screens/main_scaffold/main_scaffold_controller.dart';
 import 'package:geogame/theme/app_theme.dart';
 
 class AuthController {
-  // Colors
-  static const Color primaryColor = Color(0xFF4A00E0);
-  static const Color secondaryColor = Color(0xFF8E2DE2);
-
   void navigateToHome(BuildContext context) {
     MainScaffoldController.selectedIndex = 0;
     Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false);
@@ -17,9 +13,9 @@ class AuthController {
       SnackBar(
         content: Row(
           children: [
-            if (color == Colors.redAccent)
+            if (color == AppColors.danger)
               const Icon(Icons.error_outline, color: Colors.white),
-            if (color == Colors.greenAccent)
+            if (color == AppColors.success)
               const Icon(Icons.check_circle_outline, color: Colors.white),
             const SizedBox(width: 10),
             Expanded(
@@ -30,7 +26,7 @@ class AuthController {
             ),
           ],
         ),
-        backgroundColor: color.withValues(alpha: 0.9),
+        backgroundColor: color,
         behavior: SnackBarBehavior.floating,
         elevation: 0,
         margin: const EdgeInsets.all(20),

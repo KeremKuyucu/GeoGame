@@ -480,6 +480,7 @@ class _FindMapGameState extends State<FindMapGame>
                                     Localization.currentLanguage) ??
                                 '?',
                             style: const TextStyle(
+                              fontFamily: AppFont.heading,
                               fontSize: AppFont.xl,
                               fontWeight: FontWeight.bold,
                               color: Colors.white,
@@ -601,6 +602,20 @@ class _FindMapGameState extends State<FindMapGame>
   }
 }
 
+/// Kara, denizden ve komşu ülkeden kolayca ayrılmalı.
+abstract final class _MapColors {
+  static const Color seaTop = Color(0xFFE3F4FB);
+  static const Color seaBottom = Color(0xFFCDE9F6);
+  static const Color seaTopDark = Color(0xFF0A1929);
+  static const Color seaBottomDark = Color(0xFF10263D);
+
+  static Color land(bool isDark) =>
+      isDark ? const Color(0xFF41586A) : const Color(0xFF74A567);
+
+  static Color border(bool isDark) =>
+      isDark ? const Color(0xFF9FB6C6) : const Color(0xFF1F3A22);
+}
+
 void _paintOceanBackground(Canvas canvas, Size size, bool isDark) {
   final Rect rect = Offset.zero & size;
   final Paint oceanPaint = Paint()
@@ -608,8 +623,8 @@ void _paintOceanBackground(Canvas canvas, Size size, bool isDark) {
       begin: Alignment.topCenter,
       end: Alignment.bottomCenter,
       colors: isDark
-          ? [const Color(0xFF0A1929), const Color(0xFF132F4C)]
-          : [const Color(0xFFB3E5FC), const Color(0xFF81D4FA)],
+          ? const [_MapColors.seaTopDark, _MapColors.seaBottomDark]
+          : const [_MapColors.seaTop, _MapColors.seaBottom],
     ).createShader(rect);
   canvas.drawRect(rect, oceanPaint);
 }
@@ -624,12 +639,12 @@ void _paintStaticWorldBase(
 
   final Paint countryPaint = Paint()
     ..style = PaintingStyle.fill
-    ..color = isDark ? const Color(0xFF263238) : const Color(0xFFF5F5F5);
+    ..color = _MapColors.land(isDark);
 
   final Paint strokePaint = Paint()
     ..style = PaintingStyle.stroke
-    ..strokeWidth = 0.75
-    ..color = isDark ? Colors.white12 : Colors.black12;
+    ..strokeWidth = 1.0
+    ..color = _MapColors.border(isDark);
 
   canvas.drawPath(combinedPath, countryPaint);
   canvas.drawPath(combinedPath, strokePaint);
@@ -668,11 +683,11 @@ class WorldBaseMapPainter extends CustomPainter {
       final double scale = scaleNotifier.value;
       final Paint countryPaint = Paint()
         ..style = PaintingStyle.fill
-        ..color = isDark ? const Color(0xFF263238) : const Color(0xFFF5F5F5);
+        ..color = _MapColors.land(isDark);
       final Paint strokePaint = Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = max(0.35, 1.0 / scale)
-        ..color = isDark ? Colors.white12 : Colors.black12;
+        ..color = _MapColors.border(isDark);
 
       // Hafif kenar payı ile frustum culling
       final Rect paddedViewport = detailViewport.inflate(20.0);

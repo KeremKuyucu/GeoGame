@@ -51,7 +51,7 @@ class _AuthPageState extends State<AuthPage>
         _controller.showSnackBar(
           context,
           context.l10n.authGoogleLoginSuccess,
-          Colors.greenAccent,
+          AppColors.success,
         );
         widget.onLoginSuccess?.call();
         Future.delayed(const Duration(milliseconds: 300), () {
@@ -82,7 +82,7 @@ class _AuthPageState extends State<AuthPage>
         // Kullanıcı tarayıcıyı kapattı ya da iptal etti
         setState(() => _isLoading = false);
         if (error != context.l10n.authErrorGoogleCancelled) {
-          _controller.showSnackBar(context, error, Colors.redAccent);
+          _controller.showSnackBar(context, error, AppColors.danger);
         }
       }
       // Başarılıysa: Supabase signedIn eventi _authSub'ı tetikleyecek,
@@ -92,215 +92,107 @@ class _AuthPageState extends State<AuthPage>
     }
   }
 
+  void _continueAsGuest() {
+    if (Navigator.canPop(context)) {
+      Navigator.pop(context);
+    } else {
+      _controller.navigateToHome(context);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
       extendBodyBehindAppBar: true,
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
         leading: Navigator.canPop(context)
             ? IconButton(
-                icon: const Icon(Icons.arrow_back_ios_new_rounded,
-                    color: Colors.white),
+                icon: const Icon(Icons.arrow_back_ios_new_rounded),
+                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                 onPressed: () => Navigator.pop(context),
               )
             : null,
       ),
-      body: Stack(
-        children: [
-          const AuthBackground(),
-          const AuthDecorativeCircles(),
-          Center(
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: AppColors.page(isDark),
+          ),
+        ),
+        child: SafeArea(
+          child: Center(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
               physics: const BouncingScrollPhysics(),
               child: FadeTransition(
                 opacity: _opacityAnimation,
                 child: SlideTransition(
                   position: _slideAnimation,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const AuthLogo(),
-                      const SizedBox(height: 16),
-                      AuthTitle(subtitle: context.l10n.authLoginSubtitle),
-                      const SizedBox(height: 32),
-                      AuthGlassCard(
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withValues(alpha: 0.1),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: const Icon(
-                                  Icons.lock_open_rounded,
-                                  color: Colors.white,
-                                  size: 20,
-                                ),
-                              ),
-                              const SizedBox(width: 10),
-                              Text(
-                                context.l10n.authLogin,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: AppFont.xl,
-                                  fontWeight: FontWeight.bold,
-                                  letterSpacing: 0.5,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            context.l10n.authLoginPrompt,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.75),
-                              fontSize: AppFont.sm,
-                              height: 1.4,
-                            ),
-                          ),
-                          const SizedBox(height: 24),
-                          _AuthFeatureItem(
-                            icon: Icons.emoji_events_rounded,
-                            iconColor: const Color(0xFFFFB74D),
-                            title: context.l10n.authFeatureLeaderboardTitle,
-                            description: context.l10n.authFeatureLeaderboardDesc,
-                          ),
-                          _AuthFeatureItem(
-                            icon: Icons.cloud_done_rounded,
-                            iconColor: const Color(0xFF4FC3F7),
-                            title: context.l10n.authFeatureCloudSyncTitle,
-                            description: context.l10n.authFeatureCloudSyncDesc,
-                          ),
-                          _AuthFeatureItem(
-                            icon: Icons.bolt_rounded,
-                            iconColor: const Color(0xFF81C784),
-                            title: context.l10n.authFeatureInstantTitle,
-                            description: context.l10n.authFeatureInstantDesc,
-                          ),
-                          const SizedBox(height: 24),
-                          AuthGoogleButton(
-                            isLoading: _isLoading,
-                            onPressed: _handleGoogleLogin,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 24),
-                      TextButton(
-                        onPressed: () {
-                          if (Navigator.canPop(context)) {
-                            Navigator.pop(context);
-                          } else {
-                            _controller.navigateToHome(context);
-                          }
-                        },
-                        style: TextButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 20, vertical: 12),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(AppRadius.xl),
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 440),
+                    child: Column(
+                      children: [
+                        const AuthLogo(),
+                        const SizedBox(height: 16),
+                        AuthTitle(subtitle: l10n.authLoginPrompt),
+                        const SizedBox(height: 28),
+                        AuthFeatureCard(
                           children: [
-                            Text(
-                              context.l10n.authContinueAsGuest,
-                              style: TextStyle(
-                                color: Colors.white.withValues(alpha: 0.75),
-                                fontSize: AppFont.sm,
-                                fontWeight: FontWeight.w500,
-                              ),
+                            AuthFeatureItem(
+                              icon: Icons.emoji_events_rounded,
+                              title: l10n.authFeatureLeaderboardTitle,
+                              description: l10n.authFeatureLeaderboardDesc,
                             ),
-                            const SizedBox(width: 6),
-                            Icon(
-                              Icons.arrow_forward_rounded,
-                              size: 16,
-                              color: Colors.white.withValues(alpha: 0.75),
+                            AuthFeatureItem(
+                              icon: Icons.cloud_done_rounded,
+                              title: l10n.authFeatureCloudSyncTitle,
+                              description: l10n.authFeatureCloudSyncDesc,
+                            ),
+                            AuthFeatureItem(
+                              icon: Icons.bolt_rounded,
+                              title: l10n.authFeatureInstantTitle,
+                              description: l10n.authFeatureInstantDesc,
                             ),
                           ],
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: 28),
+                        AuthGoogleButton(
+                          isLoading: _isLoading,
+                          onPressed: _handleGoogleLogin,
+                        ),
+                        const SizedBox(height: 12),
+                        TextButton(
+                          onPressed: _continueAsGuest,
+                          style: TextButton.styleFrom(
+                            foregroundColor: AppColors.accent(isDark),
+                            minimumSize: const Size(0, 48),
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                          ),
+                          child: Text(
+                            l10n.authContinueAsGuest,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: AppFont.sm,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _AuthFeatureItem extends StatelessWidget {
-  final IconData icon;
-  final Color iconColor;
-  final String title;
-  final String description;
-
-  const _AuthFeatureItem({
-    required this.icon,
-    required this.iconColor,
-    required this.title,
-    required this.description,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(
-          color: Colors.white.withValues(alpha: 0.08),
-          width: 1,
         ),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: iconColor.withValues(alpha: 0.15),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, color: iconColor, size: 20),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: AppFont.sm,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                Text(
-                  description,
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.65),
-                    fontSize: AppFont.xs,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
       ),
     );
   }

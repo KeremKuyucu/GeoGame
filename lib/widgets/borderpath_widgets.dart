@@ -1,12 +1,23 @@
 import 'package:flutter/material.dart';
 
 import 'package:geogame/models/countries.dart';
+import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/widgets/flag_loader.dart';
 import 'package:geogame/screens/games/borderpath/borderpath_controller.dart';
 import 'package:geogame/theme/app_theme.dart';
 import 'package:geogame/theme/game_palette.dart';
+
+/// Gidilen yol oyunun renginde, hedef mavidir. Yeşil ve kırmızı bu oyunda
+/// kullanılmaz; doğru ve yanlış cevap sanılır.
+abstract final class _PathColors {
+  /// Üzerine beyaz yazı gelen hedef düğmesi.
+  static const Color targetFill = Color(0xFF1565C0);
+
+  static Color target(bool isDark) =>
+      isDark ? const Color(0xFF64B5F6) : targetFill;
+}
 
 /// Başlangıç, hedef, hamle sayısı ve gidilen yol
 class BorderPathHeader extends StatelessWidget {
@@ -40,9 +51,7 @@ class BorderPathHeader extends StatelessWidget {
                 child: _Endpoint(
                   label: l10n.gameBorderpathLabelStart,
                   country: controller.startCountry!,
-                  color: palette.isDark
-                      ? AppColors.successBright
-                      : AppColors.success,
+                  color: palette.accent,
                   palette: palette,
                 ),
               ),
@@ -52,9 +61,7 @@ class BorderPathHeader extends StatelessWidget {
                 child: _Endpoint(
                   label: l10n.gameBorderpathLabelTarget,
                   country: controller.targetCountry!,
-                  color: palette.isDark
-                      ? AppColors.dangerBright
-                      : AppColors.danger,
+                  color: _PathColors.target(palette.isDark),
                   palette: palette,
                 ),
               ),
@@ -447,14 +454,16 @@ class BorderPathNeighborsSection extends StatelessWidget {
                         title: Text(
                           option.getLocalizedName(Localization.currentLanguage),
                           style: TextStyle(
-                            color:
-                                isTarget ? Colors.red : controller.palette.text,
+                            color: isTarget
+                                ? _PathColors.target(controller.isDark)
+                                : controller.palette.text,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
                         trailing: isTarget
-                            ? const Icon(Icons.flag,
-                                color: Colors.red, size: 20)
+                            ? Icon(Icons.flag,
+                                color: _PathColors.target(controller.isDark),
+                                size: 20)
                             : null,
                         onTap: () => onSelected(option),
                       );
@@ -488,8 +497,13 @@ class _NeighborButton extends StatelessWidget {
     return FilledButton.icon(
       onPressed: onPressed,
       style: FilledButton.styleFrom(
-        backgroundColor: isTarget ? AppColors.danger : palette.base,
-        foregroundColor: Colors.white,
+        backgroundColor: isTarget
+            ? _PathColors.targetFill
+            : palette.text.withValues(alpha: palette.isDark ? 0.08 : 0.03),
+        foregroundColor: isTarget ? Colors.white : palette.text,
+        side: isTarget
+            ? null
+            : BorderSide(color: palette.text.withValues(alpha: 0.22)),
         minimumSize: const Size(0, 48),
         padding: const EdgeInsets.fromLTRB(10, 0, 16, 0),
         shape: RoundedRectangleBorder(
@@ -574,13 +588,14 @@ class PathMapPainter extends CustomPainter {
       Color strokeColor;
 
       if (currentPath.isNotEmpty && iso3 == currentPath.first.iso3) {
-        fillColor = Colors.green.withValues(alpha: 0.6);
-        strokeColor = Colors.green.shade800;
+        // Yolun çıkış noktası: aynı renk, daha dolu.
+        fillColor = pathColor.withValues(alpha: 0.9);
+        strokeColor = pathColor;
       } else if (iso3 == targetCountry.iso3) {
-        fillColor = Colors.red.withValues(alpha: 0.6);
-        strokeColor = Colors.red.shade800;
+        strokeColor = _PathColors.target(isDark);
+        fillColor = strokeColor.withValues(alpha: 0.75);
       } else if (currentPath.any((c) => c.iso3 == iso3)) {
-        fillColor = pathColor.withValues(alpha: 0.55);
+        fillColor = pathColor.withValues(alpha: 0.45);
         strokeColor = pathColor;
       } else {
         // Komşular (ama henüz seçilmemiş)
@@ -612,13 +627,12 @@ class PathMapPainter extends CustomPainter {
   }
 }
 
-/// Zafer Dialogu
+/// Hedefe ulaşınca açılan tebrik penceresi. Renkleri oyunun paletinden gelir.
 class BorderPathVictoryDialog extends StatelessWidget {
   final int score;
   final String performance;
   final int movesCount;
   final int optimalPathLength;
-  final Color performanceColor;
   final VoidCallback onMainMenu;
   final VoidCallback onNewGame;
 
@@ -628,226 +642,188 @@ class BorderPathVictoryDialog extends StatelessWidget {
     required this.performance,
     required this.movesCount,
     required this.optimalPathLength,
-    required this.performanceColor,
     required this.onMainMenu,
     required this.onNewGame,
   });
 
   @override
   Widget build(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color bgColor = isDark ? const Color(0xFF1E2746) : Colors.white;
-    final Color textColor = isDark ? Colors.white : Colors.black87;
+    final l10n = context.l10n;
+    final palette = GamePalette.of(
+      GameType.borderpath,
+      isDark: Theme.of(context).brightness == Brightness.dark,
+    );
+    final buttonShape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppRadius.md),
+    );
 
     return Dialog(
-      backgroundColor: Colors.transparent,
-      elevation: 0,
-      child: Container(
-        padding: const EdgeInsets.all(24),
-        decoration: BoxDecoration(
-          color: bgColor,
-          borderRadius: BorderRadius.circular(AppRadius.xl),
-          border: Border.all(
-            color: Colors.amber.withValues(alpha: 0.5),
-            width: 2,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.3),
-              blurRadius: 20,
-              offset: const Offset(0, 10),
-            ),
-          ],
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Trophy Icon with Glow
-            Container(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.amber.withValues(alpha: 0.4),
-                    blurRadius: 30,
-                    spreadRadius: 10,
-                  )
-                ],
+      backgroundColor: palette.card,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+      ),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 400),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 88,
+                height: 88,
+                decoration: BoxDecoration(
+                  color: AppColors.gold.withValues(alpha: 0.16),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.emoji_events_rounded,
+                  color: AppColors.gold,
+                  size: 52,
+                ),
               ),
-              child: const Icon(
-                Icons.emoji_events_rounded,
-                color: Colors.amber,
-                size: 80,
+              const SizedBox(height: 16),
+              Text(
+                l10n.gameCommonCongratulations,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: AppFont.heading,
+                  fontSize: AppFont.xxl,
+                  fontWeight: FontWeight.w900,
+                  color: palette.text,
+                  height: 1.15,
+                ),
               ),
-            ),
-            const SizedBox(height: 24),
-
-            // Title
-            Text(
-              context.l10n.gameCommonCongratulations,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: AppFont.xxl,
-                fontWeight: FontWeight.w900,
-                color: textColor,
-                letterSpacing: 1,
+              const SizedBox(height: 4),
+              Text(
+                l10n.gameBorderpathVictoryMsg,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: AppFont.md,
+                  color: palette.textMuted,
+                ),
               ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              context.l10n.gameBorderpathVictoryMsg,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: AppFont.md,
-                color: textColor.withValues(alpha: 0.7),
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            const SizedBox(height: 24),
-
-            // Stats Grid
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: isDark ? Colors.black26 : Colors.grey.shade100,
-                borderRadius: BorderRadius.circular(AppRadius.lg),
-              ),
-              child: Column(
-                children: [
-                  _buildStatRow(
-                    Icons.directions_walk_rounded,
-                    context.l10n.gameBorderpathStatMoves,
-                    '$movesCount',
-                    Colors.blue,
-                    textColor,
-                  ),
-                  const Divider(height: 24),
-                  _buildStatRow(
-                    Icons.map_rounded,
-                    context.l10n.gameBorderpathStatOptimal,
-                    '$optimalPathLength',
-                    Colors.purple,
-                    textColor,
-                  ),
-                  const Divider(height: 24),
-                  _buildStatRow(
-                    Icons.star_rounded,
-                    context.l10n.gameCommonScore,
-                    '$score',
-                    Colors.amber,
-                    textColor,
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 20),
-
-            // Performance Badge
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    performanceColor.withValues(alpha: 0.2),
-                    performanceColor.withValues(alpha: 0.05),
+              const SizedBox(height: 20),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                decoration: BoxDecoration(
+                  color: palette.accent
+                      .withValues(alpha: palette.isDark ? 0.12 : 0.06),
+                  borderRadius: BorderRadius.circular(AppRadius.lg),
+                ),
+                child: Column(
+                  children: [
+                    _stat(
+                      palette,
+                      Icons.directions_walk_rounded,
+                      l10n.gameBorderpathStatMoves,
+                      '$movesCount',
+                    ),
+                    Divider(height: 1, color: palette.cardBorder),
+                    _stat(
+                      palette,
+                      Icons.map_rounded,
+                      l10n.gameBorderpathStatOptimal,
+                      '$optimalPathLength',
+                    ),
+                    Divider(height: 1, color: palette.cardBorder),
+                    _stat(
+                      palette,
+                      Icons.star_rounded,
+                      l10n.gameCommonScore,
+                      '$score',
+                    ),
                   ],
                 ),
-                borderRadius: BorderRadius.circular(AppRadius.md),
-                border: Border.all(
-                  color: performanceColor.withValues(alpha: 0.5),
-                ),
               ),
-              child: Text(
+              const SizedBox(height: 16),
+              Text(
                 performance,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w700,
                   fontSize: AppFont.md,
-                  color: performanceColor,
+                  color: palette.text,
                 ),
               ),
-            ),
-
-            const SizedBox(height: 32),
-
-            // Action Buttons
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      side: BorderSide(
-                          color: isDark ? Colors.white54 : Colors.black26),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(AppRadius.md)),
-                      foregroundColor: textColor,
-                    ),
-                    onPressed: onMainMenu,
-                    child: Text(context.l10n.gameCommonMainMenu),
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      backgroundColor: AppColors.primary,
-                      foregroundColor: Colors.white,
-                      elevation: 4,
-                      shadowColor: AppColors.primary.withValues(alpha: 0.4),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(AppRadius.md)),
-                    ),
-                    onPressed: onNewGame,
-                    child: Text(
-                      context.l10n.gameCommonNewGame,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
+              const SizedBox(height: 24),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(0, 50),
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        side: BorderSide(
+                          color: palette.text.withValues(alpha: 0.22),
+                        ),
+                        shape: buttonShape,
+                        foregroundColor: palette.text,
+                      ),
+                      onPressed: onMainMenu,
+                      child: Text(
+                        l10n.gameCommonMainMenu,
+                        textAlign: TextAlign.center,
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: FilledButton(
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size(0, 50),
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        backgroundColor: palette.base,
+                        foregroundColor: Colors.white,
+                        shape: buttonShape,
+                      ),
+                      onPressed: onNewGame,
+                      child: Text(
+                        l10n.gameCommonNewGame,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontWeight: FontWeight.w800),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildStatRow(IconData icon, String label, String value,
-      Color iconColor, Color textColor) {
-    return Row(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: iconColor.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(AppRadius.sm),
-          ),
-          child: Icon(icon, color: iconColor, size: 20),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Text(
-            label,
-            style: TextStyle(
-              color: textColor.withValues(alpha: 0.7),
-              fontSize: AppFont.sm,
-              fontWeight: FontWeight.w500,
+  Widget _stat(
+      GamePalette palette, IconData icon, String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Row(
+        children: [
+          Icon(icon, color: palette.accent, size: 22),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              label,
+              style: TextStyle(
+                color: palette.textMuted,
+                fontSize: AppFont.sm,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
-        ),
-        Text(
-          value,
-          style: TextStyle(
-            color: textColor,
-            fontWeight: FontWeight.bold,
-            fontSize: AppFont.lg,
+          Text(
+            value,
+            style: TextStyle(
+              color: palette.text,
+              fontWeight: FontWeight.w800,
+              fontSize: AppFont.lg,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

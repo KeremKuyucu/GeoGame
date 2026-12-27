@@ -37,6 +37,7 @@ class GameAppBar extends StatelessWidget implements PreferredSizeWidget {
           child: Text(
             title,
             style: const TextStyle(
+              fontFamily: AppFont.heading,
               fontSize: AppFont.lg,
               fontWeight: FontWeight.w800,
             ),
@@ -92,7 +93,8 @@ class GameScoreBar extends StatelessWidget {
                 icon: Icons.star_rounded,
                 color: AppColors.gold,
                 value: session.totalScore,
-                label: l10n.profileScoreDisplay('${session.totalScore}'),
+                label: l10n.profileScoreDisplay(
+                    formatNumber(context, session.totalScore)),
                 palette: palette,
               ),
               _ScoreItem(
@@ -161,7 +163,7 @@ class _ScoreItem extends StatelessWidget {
             builder: (context, scale, child) =>
                 Transform.scale(scale: scale, child: child),
             child: Text(
-              '$value',
+              formatNumber(context, value),
               style: TextStyle(
                 fontSize: AppFont.md,
                 fontWeight: FontWeight.w800,
@@ -263,6 +265,14 @@ class _BonusButtonState extends State<_BonusButton> {
   @override
   Widget build(BuildContext context) {
     final isActive = BonusService.isActive;
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    // Beklerken sakin durur, yalnızca bonus çalışırken öne çıkar.
+    final Color background = isActive
+        ? const Color(0xFFBF360C)
+        : AppColors.gold.withValues(alpha: isDark ? 0.18 : 0.22);
+    final Color foreground = isActive
+        ? Colors.white
+        : (isDark ? const Color(0xFFFFD54F) : const Color(0xFF7A4100));
 
     return Center(
       child: Padding(
@@ -281,35 +291,8 @@ class _BonusButtonState extends State<_BonusButton> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
-                  gradient: isActive
-                      ? const LinearGradient(
-                          colors: [Color(0xFFFF8F00), Color(0xFFFF3D00)],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        )
-                      : LinearGradient(
-                          colors: [
-                            Colors.amber.shade600,
-                            Colors.orange.shade800,
-                          ],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
+                  color: background,
                   borderRadius: BorderRadius.circular(AppRadius.xl),
-                  border: Border.all(
-                    color: isActive
-                        ? Colors.amberAccent
-                        : Colors.amber.shade200.withValues(alpha: 0.6),
-                    width: isActive ? 1.5 : 1,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: (isActive ? Colors.deepOrange : Colors.amber)
-                          .withValues(alpha: 0.45),
-                      blurRadius: isActive ? 8 : 4,
-                      spreadRadius: isActive ? 1 : 0,
-                    ),
-                  ],
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -319,15 +302,15 @@ class _BonusButtonState extends State<_BonusButton> {
                           ? Icons.bolt_rounded
                           : Icons.play_circle_fill_rounded,
                       size: 15,
-                      color: Colors.white,
+                      color: foreground,
                     ),
                     const SizedBox(width: 4),
                     Text(
                       isActive
                           ? '2x ${BonusService.formattedRemainingTime}'
                           : '2x BONUS',
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: foreground,
                         fontSize: AppFont.xs,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 0.5,
@@ -389,7 +372,8 @@ class QuizBody extends StatelessWidget {
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: _maxWidth + 40),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
+              // Alttaki reklamla şıklar arasında boşluk kalsın.
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
               child: GameButtonModeUI(
                 palette: palette,
                 onButtonPressed: (index) => onAnswer(index),

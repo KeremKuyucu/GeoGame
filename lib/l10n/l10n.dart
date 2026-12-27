@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart' show NumberFormat;
 import 'package:geogame/l10n/generated/app_localizations.dart';
 import 'package:geogame/services/localization_service.dart';
 
@@ -27,4 +28,18 @@ extension AppLocalizationsX on AppLocalizations {
       _ => sector,
     };
   }
+}
+
+/// Sayıyı seçili dile göre ayırır: Türkçede 9.870, İngilizcede 9,870.
+String formatNumber(BuildContext context, num value) =>
+    NumberFormat.decimalPattern(Localizations.localeOf(context).languageCode)
+        .format(value);
+
+/// Yüzdeyi seçili dile göre yazar: Türkçede %57,1, İngilizcede 57.1%.
+String formatPercent(BuildContext context, double percent, {int digits = 1}) {
+  final format = NumberFormat.decimalPercentPattern(
+    locale: Localizations.localeOf(context).languageCode,
+    decimalDigits: digits,
+  );
+  return format.format(percent / 100);
 }

@@ -4,6 +4,7 @@ import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/game_log_service.dart';
 import 'package:geogame/screens/profiles/profiles_controller.dart';
 import 'package:geogame/theme/app_theme.dart';
+import 'package:geogame/widgets/page_scaffold.dart';
 
 /// Gezgin (oturum açmamış) profil görünümü
 class ProfilesGuestView extends StatelessWidget {
@@ -15,19 +16,11 @@ class ProfilesGuestView extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: Text(
-          context.l10n.profileTitle.toUpperCase(),
-          style: const TextStyle(
-            fontWeight: FontWeight.w900,
-            letterSpacing: 2,
-            color: Colors.teal,
-          ),
-        ),
-        centerTitle: true,
-      ),
+    final Color accent = AppColors.accent(isDark);
+
+    return PageScaffold(
+      icon: Icons.person_rounded,
+      title: context.l10n.profileTitle,
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 95.0),
@@ -40,27 +33,28 @@ class ProfilesGuestView extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(22),
                   decoration: BoxDecoration(
-                    color: Colors.teal.withValues(alpha: isDark ? 0.2 : 0.1),
+                    color: accent.withValues(alpha: isDark ? 0.2 : 0.1),
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: Colors.teal.withValues(alpha: 0.35),
+                      color: accent.withValues(alpha: 0.35),
                       width: 2,
                     ),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.explore_rounded,
                     size: 64,
-                    color: Colors.teal,
+                    color: accent,
                   ),
                 ),
                 const SizedBox(height: 18),
                 Text(
                   context.l10n.settingsGuest,
                   style: TextStyle(
+                    fontFamily: AppFont.heading,
                     fontSize: AppFont.xl,
                     fontWeight: FontWeight.w900,
                     letterSpacing: 0.5,
-                    color: isDark ? Colors.white : Colors.teal.shade900,
+                    color: isDark ? Colors.white : AppColors.ink,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -84,12 +78,10 @@ class ProfilesGuestView extends StatelessWidget {
                       width: double.infinity,
                       padding: const EdgeInsets.all(18),
                       decoration: BoxDecoration(
-                        color: isDark
-                            ? Colors.teal.shade900.withValues(alpha: 0.25)
-                            : Colors.teal.shade50.withValues(alpha: 0.7),
+                        color: isDark ? AppColors.surfaceDark : Colors.white,
                         borderRadius: BorderRadius.circular(AppRadius.lg),
                         border: Border.all(
-                          color: Colors.teal.withValues(alpha: isDark ? 0.35 : 0.45),
+                          color: accent.withValues(alpha: isDark ? 0.35 : 0.45),
                           width: 1.5,
                         ),
                       ),
@@ -98,12 +90,12 @@ class ProfilesGuestView extends StatelessWidget {
                           Container(
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
-                              color: Colors.teal.withValues(alpha: 0.2),
+                              color: accent.withValues(alpha: 0.2),
                               shape: BoxShape.circle,
                             ),
-                            child: const Icon(
+                            child: Icon(
                               Icons.military_tech_rounded,
-                              color: Colors.teal,
+                              color: accent,
                               size: 28,
                             ),
                           ),
@@ -113,13 +105,11 @@ class ProfilesGuestView extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  pendingScore > 0
-                                      ? '$pendingScore ${context.l10n.leaderboardScore}'
-                                      : '0 ${context.l10n.leaderboardScore}',
-                                  style: const TextStyle(
+                                  '${formatNumber(context, pendingScore)} ${context.l10n.leaderboardScore}',
+                                  style: TextStyle(
                                     fontSize: AppFont.lg,
                                     fontWeight: FontWeight.bold,
-                                    color: Colors.teal,
+                                    color: accent,
                                   ),
                                 ),
                                 const SizedBox(height: 4),
@@ -153,7 +143,7 @@ class ProfilesGuestView extends StatelessWidget {
                       style: const TextStyle(fontSize: AppFont.md, fontWeight: FontWeight.bold),
                     ),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.teal,
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(

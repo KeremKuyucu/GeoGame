@@ -37,7 +37,6 @@
   "authLogout": "Log Out",
   "authLogoutSuccess": "Log Out Successful",
   "authLoginSuccess": "Login Successful",
-  "authLoginSubtitle": "Please sign in to continue",
   "authEmail": "E-mail",
   "authLoginPrompt": "Login with Google to save your scores.",
   "authLoginDescription": "You can log in to GeoGame by clicking the button below.",
@@ -189,7 +188,7 @@
       }
     }
   },
-  "settingsLang": "Selected Language: ",
+  "settingsLang": "Language",
   "settingsAdPreferences": "Ad & Privacy Preferences",
   "settingsAdPreferencesDesc": "Manage targeted ads and data consent",
   "settingsNoContinentsActive": "Not Enough Countries Selected",
@@ -252,13 +251,6 @@
       }
     }
   },
-  "profileDistance": "Distance",
-  "profileFlag": "Flag",
-  "profileCapital": "Capital",
-  "profileBorderline": "Borderline",
-  "profileBorderpath": "Border Path",
-  "profileFindmap": "Find Map",
-  "profileCoatofarms": "Coat of Arms",
   "profileOfflineTitle": "No Internet Connection",
   "profileOfflineDesc": "An active internet connection is required to view your detailed profile statistics and achievements.",
   "profileOfflineScoresSafeTitle": "Your Scores Are Safe!",

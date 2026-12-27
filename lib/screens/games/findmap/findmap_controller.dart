@@ -39,7 +39,9 @@ class FindMapGameController {
       ? const Color(0xFF1E2746)
       : Colors.blue.shade50;
   Color get cardBg =>
-      SettingsController.settings.darkTheme ? Colors.black45 : Colors.white;
+      SettingsController.settings.darkTheme
+          ? const Color(0xFF1A2F44)
+          : Colors.white;
   Color get textColor =>
       SettingsController.settings.darkTheme ? Colors.white : Colors.black87;
 

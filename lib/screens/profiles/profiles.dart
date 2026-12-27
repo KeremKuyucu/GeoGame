@@ -8,6 +8,7 @@ import 'package:geogame/widgets/profile_offline_view.dart';
 
 import 'package:geogame/screens/profiles/profiles_controller.dart';
 import 'package:geogame/theme/app_theme.dart';
+import 'package:geogame/widgets/page_scaffold.dart';
 
 class Profiles extends StatefulWidget {
   const Profiles({super.key});
@@ -51,100 +52,12 @@ class _ProfilesState extends State<Profiles> {
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
 
-    PreferredSizeWidget buildCustomAppBar({List<Widget>? actions}) {
-      return AppBar(
-        automaticallyImplyLeading: false,
-        title: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [AppColors.primary, AppColors.pink],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(AppRadius.md),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.primary.withValues(alpha: 0.35),
-                    blurRadius: 10,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
-              ),
-              child: const Icon(
-                Icons.person_rounded,
-                color: Colors.white,
-                size: 20,
-              ),
-            ),
-            const SizedBox(width: 10),
-            Text(
-              context.l10n.profileTitle.toUpperCase(),
-              style: TextStyle(
-                fontWeight: FontWeight.w900,
-                letterSpacing: 2,
-                color: isDark ? Colors.white : AppColors.ink,
-                fontSize: AppFont.lg,
-              ),
-            ),
-          ],
-        ),
-        centerTitle: true,
-        backgroundColor: Colors.transparent,
-        surfaceTintColor: Colors.transparent,
-        scrolledUnderElevation: 0,
-        elevation: 0,
-        actions: actions,
-      );
-    }
-
-    Widget buildRefreshAction() {
-      return Container(
-        margin: const EdgeInsets.only(right: 14),
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: isDark
-              ? Colors.white.withValues(alpha: 0.08)
-              : Colors.black.withValues(alpha: 0.05),
-          border: Border.all(
-            color: isDark
-                ? Colors.white.withValues(alpha: 0.12)
-                : Colors.black.withValues(alpha: 0.06),
-          ),
-        ),
-        child: IconButton(
-          icon: const Icon(Icons.refresh_rounded, size: 20),
-          tooltip: context.l10n.commonRefresh,
-          onPressed: () => _controller.fetchUserProfile().then((_) {
-            if (mounted) setState(() {});
-          }),
-        ),
-      );
-    }
-
-    final double topInset = kToolbarHeight + MediaQuery.of(context).padding.top;
-
     if (_controller.isLoading) {
-      return Scaffold(
-        extendBodyBehindAppBar: true,
-        backgroundColor: Colors.transparent,
-        appBar: buildCustomAppBar(),
-        body: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: _controller.getBackgroundColors(isDark),
-            ),
-          ),
-          child: const Center(
-            child: CircularProgressIndicator(
-              valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
-            ),
-          ),
+      return PageScaffold(
+        icon: Icons.person_rounded,
+        title: context.l10n.profileTitle,
+        body: Center(
+          child: CircularProgressIndicator(color: AppColors.accent(isDark)),
         ),
       );
     }
@@ -153,70 +66,38 @@ class _ProfilesState extends State<Profiles> {
       return ProfilesGuestView(controller: _controller);
     }
 
-    if (_controller.isOffline && _controller.userStats == null) {
-      return Scaffold(
-        extendBodyBehindAppBar: true,
-        backgroundColor: Colors.transparent,
-        appBar: buildCustomAppBar(actions: [buildRefreshAction()]),
-        body: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: _controller.getBackgroundColors(isDark),
-            ),
-          ),
-          child: RefreshIndicator(
-            color: AppColors.pink,
-            backgroundColor: isDark ? AppColors.ink : Colors.white,
-            edgeOffset: topInset,
-            displacement: 32,
-            onRefresh: () async {
-              await _controller.fetchUserProfile();
-              if (mounted) setState(() {});
-            },
-            child: ProfileOfflineView(
-              name: _controller.userName,
-              avatarUrl: _controller.userAvatar,
-              onRetry: () => _controller.fetchUserProfile().then((_) {
-                if (mounted) setState(() {});
-              }),
-            ),
-          ),
-        ),
-      );
-    }
+    final bool showOffline =
+        _controller.isOffline && _controller.userStats == null;
 
-    return Scaffold(
-      extendBodyBehindAppBar: true,
-      backgroundColor: Colors.transparent,
-      appBar: buildCustomAppBar(actions: [buildRefreshAction()]),
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: _controller.getBackgroundColors(isDark),
-          ),
-        ),
-        child: RefreshIndicator(
-          color: AppColors.pink,
-          backgroundColor: isDark ? AppColors.ink : Colors.white,
-          edgeOffset: topInset,
-          displacement: 32,
-          onRefresh: () async {
-            await _controller.fetchUserProfile();
-            if (mounted) setState(() {});
-          },
-          child: ProfileViewWidget(
-            name: _controller.userName,
-            avatarUrl: _controller.userAvatar,
-            totalScore: _controller.totalScore,
-            stats: _controller.statsData,
-            isOwnProfile: true,
-          ),
-        ),
+    return PageScaffold(
+      icon: Icons.person_rounded,
+      title: context.l10n.profileTitle,
+      onRefresh: _refresh,
+      body: RefreshIndicator(
+        color: AppColors.accent(isDark),
+        backgroundColor: isDark ? AppColors.ink : Colors.white,
+        edgeOffset: kToolbarHeight + MediaQuery.of(context).padding.top,
+        displacement: 32,
+        onRefresh: _refresh,
+        child: showOffline
+            ? ProfileOfflineView(
+                name: _controller.userName,
+                avatarUrl: _controller.userAvatar,
+                onRetry: _refresh,
+              )
+            : ProfileViewWidget(
+                name: _controller.userName,
+                avatarUrl: _controller.userAvatar,
+                totalScore: _controller.totalScore,
+                stats: _controller.statsData,
+                isOwnProfile: true,
+              ),
       ),
     );
+  }
+
+  Future<void> _refresh() async {
+    await _controller.fetchUserProfile();
+    if (mounted) setState(() {});
   }
 }
