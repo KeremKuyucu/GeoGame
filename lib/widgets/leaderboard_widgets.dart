@@ -225,7 +225,7 @@ class LeaderboardPodiumItem extends StatelessWidget {
                       : Colors.white,
                   child: !hasAvatar
                       ? Text(
-                          name.isNotEmpty ? name[0].toUpperCase() : '?',
+                          name.isNotEmpty ? name.characters.first.toUpperCase() : '?',
                           style: TextStyle(
                             fontSize: avatarRadius * 0.9,
                             fontWeight: FontWeight.w900,
@@ -507,7 +507,7 @@ class LeaderboardUserCard extends StatelessWidget {
                         Theme.of(context).primaryColor.withValues(alpha: 0.18),
                     child: !hasAvatar
                         ? Text(
-                            name.isNotEmpty ? name[0].toUpperCase() : '?',
+                            name.isNotEmpty ? name.characters.first.toUpperCase() : '?',
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: AppFont.sm,

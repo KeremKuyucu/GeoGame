@@ -121,7 +121,7 @@ class SettingsProfileCard extends StatelessWidget {
             child: !hasAvatar
                 ? Text(
                     AuthService.user.name.isNotEmpty
-                        ? AuthService.user.name[0].toUpperCase()
+                        ? AuthService.user.name.characters.first.toUpperCase()
                         : '?',
                     style: TextStyle(
                       fontSize: AppFont.xxl,

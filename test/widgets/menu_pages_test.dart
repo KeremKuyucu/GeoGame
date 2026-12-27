@@ -151,6 +151,16 @@ void main() {
     });
   });
 
+  testWidgets('Sıralama: emojiyle başlayan adın baş harfi bozulmaz', (t) async {
+    addTearDown(() => LeaderboardController.debugUsers = null);
+    LeaderboardController.debugUsers = [
+      for (var i = 1; i <= 5; i++) {...player(i, '$i'), 'name': '🦊 Tilki'},
+    ];
+    await open(t, const Leaderboard());
+    expect(t.takeException(), isNull);
+    expect(find.text('🦊'), findsNWidgets(5));
+  });
+
   testWidgets('Profil: doğru ve yanlış sayıları dokununca açılır', (t) async {
     await open(
       t,
