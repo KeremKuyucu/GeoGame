@@ -52,13 +52,8 @@ class DistanceInputDashboard extends StatelessWidget {
               if (textEditingValue.text.isEmpty) {
                 return const Iterable<Country>.empty();
               }
-              return Country.all.where((Country country) {
-                final String name =
-                    country.getLocalizedName(Localization.currentLanguage);
-                return name
-                    .toLowerCase()
-                    .contains(textEditingValue.text.toLowerCase());
-              });
+              return Country.all.where((country) => country.matchesSearch(
+                  textEditingValue.text, Localization.currentLanguage));
             },
             onSelected: (Country selected) {
               controller.textController.text =

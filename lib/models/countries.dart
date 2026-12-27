@@ -198,6 +198,16 @@ class Country {
     return englishName;
   }
 
+  /// Arama metnini karşılaştırılacak hâle getirir. Dart küçük harfe çevirirken
+  /// Türkçe "I" harfini "i" yapar; "ırak" yazınca "Irak" bulunsun diye dört
+  /// i harfi tek sayılır.
+  static String _searchKey(String text) =>
+      text.replaceAll(RegExp('[İIı]'), 'i').toLowerCase();
+
+  /// Yazarak oynanan modlarda [typed] metni bu ülkeyi önerir mi?
+  bool matchesSearch(String typed, String languageCode) =>
+      _searchKey(getLocalizedName(languageCode)).contains(_searchKey(typed));
+
   bool checkAnswer(String guess, String languageCode) {
     final String localized =
         getLocalizedName(languageCode).toLowerCase().trim();

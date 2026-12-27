@@ -356,13 +356,9 @@ class BorderPathNeighborsSection extends StatelessWidget {
             if (textEditingValue.text.isEmpty) {
               return const Iterable<Country>.empty();
             }
-            return controller.availableNeighbors.where((Country country) {
-              final String name =
-                  country.getLocalizedName(Localization.currentLanguage);
-              return name
-                  .toLowerCase()
-                  .contains(textEditingValue.text.toLowerCase());
-            });
+            return controller.availableNeighbors.where((country) =>
+                country.matchesSearch(
+                    textEditingValue.text, Localization.currentLanguage));
           },
           onSelected: (Country selected) {
             controller.textController.text =
