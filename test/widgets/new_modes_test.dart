@@ -236,6 +236,35 @@ void main() {
     });
   });
 
+  testWidgets('lobi kartı ertesi gün uygulamaya dönünce yenilenir', (t) async {
+    await prepare(t);
+    DailyChallengeService.clock = () => DateTime(2027, 3, 1, 22);
+    addTearDown(() => DailyChallengeService.clock = DateTime.now);
+    for (var i = 0; i < 10; i++) {
+      await DailyChallengeService.recordAnswer('2027-03-01', i, true);
+    }
+    await show(t, Scaffold(body: DailyCard(onTap: () {})));
+    expect(find.text('Bugün: 10/10 doğru'), findsOneWidget);
+
+    // Uygulama arka planda kaldı, sabah yeniden açıldı.
+    DailyChallengeService.clock = () => DateTime(2027, 3, 2, 8);
+    for (final state in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      t.binding.handleAppLifecycleStateChanged(state);
+    }
+    await t.pump();
+    expect(find.text('Bugünün 10 sorusu hazır'), findsOneWidget);
+    // Supabase'in öne gelince başlattığı sayaçlar testte kalmasın.
+    Supabase.instance.client.auth.stopAutoRefresh();
+    await t.pump(const Duration(milliseconds: 1));
+  });
+
   testWidgets('küçük telefonda, büyük yazıda ve her dilde taşma olmaz',
       (t) async {
     await prepare(t, size: const Size(320, 568));

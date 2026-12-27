@@ -11,10 +11,30 @@ import 'package:geogame/widgets/question_widgets.dart';
 const Color _streakColor = Color(0xFFFF6D00);
 
 /// Lobideki günlük yarış kartı; bugünün durumunu gösterir.
-class DailyCard extends StatelessWidget {
+class DailyCard extends StatefulWidget {
   final VoidCallback onTap;
 
   const DailyCard({super.key, required this.onTap});
+
+  @override
+  State<DailyCard> createState() => _DailyCardState();
+}
+
+class _DailyCardState extends State<DailyCard> {
+  /// Uygulama gece arka planda kaldıysa kart dünün sonucunda kalmasın.
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: () => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +74,7 @@ class DailyCard extends StatelessWidget {
             borderRadius: radius,
             clipBehavior: Clip.antiAlias,
             child: InkWell(
-              onTap: onTap,
+              onTap: widget.onTap,
               child: Padding(
                 padding: const EdgeInsets.all(14),
                 child: Row(

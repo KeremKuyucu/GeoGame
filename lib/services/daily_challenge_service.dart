@@ -40,7 +40,11 @@ abstract final class DailyChallengeService {
       '${date.month.toString().padLeft(2, '0')}-'
       '${date.day.toString().padLeft(2, '0')}';
 
-  static String get today => dayKey(DateTime.now());
+  /// Testler günü ileri alabilsin diye değiştirilebilir.
+  @visibleForTesting
+  static DateTime Function() clock = DateTime.now;
+
+  static String get today => dayKey(clock());
 
   /// [day] gününün soruları. Oyuncunun kıta ayarından etkilenmez.
   ///
