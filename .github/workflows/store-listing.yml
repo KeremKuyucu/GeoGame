@@ -1,0 +1,84 @@
+# ============================================================
+# GeoGame – Update Store Listing
+# ============================================================
+# Manual only. Syncs the Google Play listing with this repository:
+#
+#   texts        – store/store_listing.txt
+#   banner       – store/images/<lang>/feature_graphic.png
+#   screenshots  – store/images/<lang>/1.png ... 8.png
+#
+# Only what differs from the live listing is sent. "preview" lists the
+# differences without changing anything; run it before "publish".
+# App releases are not touched (see release.yml and promote.yml).
+# ============================================================
+
+name: GeoGame – Update Store Listing
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'preview = only list differences, publish = send them to Google Play'
+        required: true
+        default: 'preview'
+        type: choice
+        options:
+          - preview
+          - publish
+      only:
+        description: 'What to compare'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - text
+          - images
+
+# Shares promote.yml's group: two Play edits must not be open at the same time.
+concurrency:
+  group: promote-production
+  cancel-in-progress: false
+
+jobs:
+  listing:
+    name: Google Play listing (${{ inputs.mode }})
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: .github/scripts/requirements.txt
+
+      - name: Install Python dependencies
+        run: pip install -r .github/scripts/requirements.txt
+
+      - name: Sync store listing
+        env:
+          SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          MODE: ${{ inputs.mode }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          if [ -z "$SERVICE_ACCOUNT_JSON" ]; then
+            echo "::error::PLAY_SERVICE_ACCOUNT_JSON is missing or empty."
+            exit 1
+          fi
+          printf '%s' "$SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/play-service-account.json"
+          ARGS=(--service-account "$RUNNER_TEMP/play-service-account.json" --only "$ONLY")
+          if [ "$MODE" = "publish" ]; then
+            ARGS+=(--publish)
+          fi
+          python .github/scripts/upload_store_listing.py "${ARGS[@]}"
+
+      - name: Remove service account JSON
+        if: always()
+        run: rm -f "$RUNNER_TEMP/play-service-account.json"

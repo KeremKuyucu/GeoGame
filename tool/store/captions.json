@@ -1,0 +1,86 @@
+{
+  "tr": {
+    "hero": "Dünyayı ne kadar tanıyorsun?",
+    "hero_sub": "7 oyun, 250 ülke ve bölge",
+    "flag": "Bayrağı gör, ülkeyi bil",
+    "findmap": "Haritada yerini bul",
+    "distance": "Her tahminde biraz daha yaklaş",
+    "borderpath": "Sınırları aşarak hedefe ulaş",
+    "coatofarms": "Armasından ülkeyi tanı",
+    "borderline": "Şeklinden tanıyabilir misin?",
+    "themes": "Gündüz de oyna, gece de",
+    "themes_sub": "Açık ve koyu tema, 7 dil"
+  },
+  "en": {
+    "hero": "How well do you know the world?",
+    "hero_sub": "7 games, 250 countries and territories",
+    "flag": "See the flag, name the country",
+    "findmap": "Find it on the map",
+    "distance": "Get closer with every guess",
+    "borderpath": "Cross borders to reach your target",
+    "coatofarms": "Know a country by its coat of arms",
+    "borderline": "Can you tell it by its shape?",
+    "themes": "Play by day or by night",
+    "themes_sub": "Light and dark themes, 7 languages"
+  },
+  "de": {
+    "hero": "Wie gut kennst du die Welt?",
+    "hero_sub": "7 Spiele, 250 Länder und Gebiete",
+    "flag": "Flagge sehen, Land erkennen",
+    "findmap": "Finde es auf der Karte",
+    "distance": "Mit jedem Tipp näher dran",
+    "borderpath": "Über Grenzen bis ans Ziel",
+    "coatofarms": "Erkenne Länder an ihrem Wappen",
+    "borderline": "Erkennst du den Umriss?",
+    "themes": "Spiele bei Tag und bei Nacht",
+    "themes_sub": "Helles und dunkles Design, 7 Sprachen"
+  },
+  "es": {
+    "hero": "¿Cuánto sabes del mundo?",
+    "hero_sub": "7 juegos, 250 países y territorios",
+    "flag": "Mira la bandera y adivina el país",
+    "findmap": "Encuéntralo en el mapa",
+    "distance": "Más cerca con cada intento",
+    "borderpath": "Cruza fronteras hasta tu destino",
+    "coatofarms": "Reconoce cada país por su escudo",
+    "borderline": "¿Lo reconoces por su forma?",
+    "themes": "Juega de día o de noche",
+    "themes_sub": "Tema claro y oscuro, 7 idiomas"
+  },
+  "fr": {
+    "hero": "Tu connais bien le monde ?",
+    "hero_sub": "7 jeux, 250 pays et territoires",
+    "flag": "Un drapeau, un pays à trouver",
+    "findmap": "Trouve-le sur la carte",
+    "distance": "Plus près à chaque essai",
+    "borderpath": "De frontière en frontière",
+    "coatofarms": "Reconnais un pays à ses armoiries",
+    "borderline": "Tu le reconnais à sa forme ?",
+    "themes": "Joue de jour comme de nuit",
+    "themes_sub": "Thèmes clair et sombre, 7 langues"
+  },
+  "pt": {
+    "hero": "Quanto você conhece o mundo?",
+    "hero_sub": "7 jogos, 250 países e territórios",
+    "flag": "Veja a bandeira, diga o país",
+    "findmap": "Encontre no mapa",
+    "distance": "Mais perto a cada palpite",
+    "borderpath": "Cruze fronteiras até o destino",
+    "coatofarms": "Reconheça o país pelo brasão",
+    "borderline": "Reconhece pelo contorno?",
+    "themes": "Jogue de dia ou de noite",
+    "themes_sub": "Temas claro e escuro, 7 idiomas"
+  },
+  "ru": {
+    "hero": "Хорошо ли ты знаешь мир?",
+    "hero_sub": "7 игр, 250 стран и территорий",
+    "flag": "Узнай страну по флагу",
+    "findmap": "Найди страну на карте",
+    "distance": "Ближе с каждой попыткой",
+    "borderpath": "Через границы прямо к цели",
+    "coatofarms": "Узнай страну по гербу",
+    "borderline": "Узнаешь страну по контуру?",
+    "themes": "Играй и днём, и ночью",
+    "themes_sub": "Светлая и тёмная тема, 7 языков"
+  }
+}

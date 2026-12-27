@@ -88,7 +88,8 @@ To build and run the project locally:
    ```
 
 4. **Useful Scripts & Docs:**
-   * `scripts/take_screenshots.ps1`: Interactive ADB tool to take full-screen device screenshots into `store/screenshots/`.
+   * `python tool/store/build_images.py screenshots`: Re-renders the images in `store/screenshots/` from the app's own code; no device needed (requires Python with Pillow).
+   * `python tool/store/build_images.py --langs tr,en`: Builds the Google Play screenshots and feature graphic into `store/images/` (also requires Chrome or Edge).
    * `.github/scripts/upload_play_store.py`: Resumable AAB upload tool for Google Play Console.
    * [docs/SUPABASE.md](docs/SUPABASE.md): Supabase database schema, triggers, views, and RLS setup for self-hosting.
 
@@ -98,6 +99,7 @@ To build and run the project locally:
 
 * **Testing:** Pushing a `v*` tag builds the app and publishes it to the Google Play internal track, a Vercel preview, and a GitHub pre-release.
 * **Production:** Run the **GeoGame – Promote to Production** workflow in GitHub Actions with the tested tag to release that build on Google Play, the live web app, and GitHub.
+* **Store listing:** Run the **GeoGame – Update Store Listing** workflow to sync `store/store_listing.txt` and `store/images/` with Google Play. It only sends what changed; `preview` lists the differences first.
 
 ---
 
