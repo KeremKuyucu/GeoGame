@@ -207,20 +207,21 @@ def ground():
 STYLE = """
 @font-face{font-family:R;font-weight:900;src:url(%(black)s)}
 @font-face{font-family:R;font-weight:500;src:url(%(medium)s)}
+@font-face{font-family:N;font-weight:200 1000;src:url(%(heading)s)}
 *{margin:0;box-sizing:border-box}
 html,body{overflow:hidden;background:#160843}
 body{position:relative;font-family:R}
 body *{position:absolute}
 .head{width:940px;text-align:center}
 .head>*,.brand>*{position:static}
-h1{font-weight:900;font-size:112px;line-height:1.04;letter-spacing:-.022em;text-wrap:balance}
+h1{font-family:N;font-weight:900;font-size:112px;line-height:1.04;letter-spacing:-.022em;text-wrap:balance}
 p{font-weight:500;font-size:44px;margin-top:26px;opacity:.86;text-wrap:balance}
 .phone{background:#0B0B10;box-shadow:0 0 0 3px #3b3b46,0 50px 90px rgba(0,0,0,.42)}
 .phone i{background:#0B0B10;border-radius:50%%}
 .cut{box-shadow:0 28px 60px rgba(0,0,0,.34)}
 .flag{border-radius:12px;box-shadow:0 22px 44px rgba(0,0,0,.34)}
 .clip{overflow:hidden;top:0;height:1920px;width:1080px}
-.brand{display:flex;align-items:center;gap:20px;color:#fff;font-weight:900;letter-spacing:.09em}
+.brand{font-family:N;display:flex;align-items:center;gap:20px;color:#fff;font-weight:900;letter-spacing:.09em}
 """
 FIT = """<script>document.fonts.ready.then(()=>{for(const b of document.querySelectorAll('.head')){
 const h=b.querySelector('h1');let s=parseFloat(getComputedStyle(h).fontSize);
@@ -353,7 +354,8 @@ def browser():
 
 def render(body, w, h, out):
     fonts = Path(shutil.which("flutter")).resolve().parent / "cache/artifacts/material_fonts"
-    style = STYLE % {"black": uri(fonts / "roboto-black.ttf"), "medium": uri(fonts / "roboto-medium.ttf")}
+    style = STYLE % {"black": uri(fonts / "roboto-black.ttf"), "medium": uri(fonts / "roboto-medium.ttf"),
+                     "heading": uri(ROOT / "assets/fonts/Nunito.ttf")}
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         page = Path(tmp) / "page.html"
         page.write_text(f'<!doctype html><meta charset="utf8"><style>{style}</style>'

@@ -66,6 +66,11 @@ Future<void> _loadFonts() async {
     roboto.addFont(read('roboto-$w.ttf'));
   }
   await roboto.load();
+  await (FontLoader('Nunito')
+        ..addFont(File('assets/fonts/Nunito.ttf')
+            .readAsBytes()
+            .then(ByteData.sublistView)))
+      .load();
   await (FontLoader('MaterialIcons')
         ..addFont(read('materialicons-regular.otf')))
       .load();
@@ -200,7 +205,27 @@ Future<void> _game(
 final _options = find.byType(GameOptionButton);
 final _score = find.byType(GameScoreBar);
 
+/// Lobi kartları ve profil aynı örnek istatistiği gösterir.
+void _sampleStats() {
+  // Mod satırları ile toplamlar birbirini tutar.
+  ProfilesController.debugSetStats({
+    'total_score': 9870,
+    'total_correct': 280,
+    'total_wrong': 126,
+    'country_stats': {
+      for (final c in Country.all.take(84))
+        c.iso3: {'correct': 3, 'wrong': 1, 'score': 130},
+    },
+    for (final (i, g) in GameType.values.indexed) ...{
+      'score_${g.key}': 2100 - i * 230,
+      '${g.key}_correct': 58 - i * 6,
+      '${g.key}_wrong': 9 + i * 3,
+    },
+  });
+}
+
 Future<void> _lobby(WidgetTester t) async {
+  _sampleStats();
   LastGameService.notifier.value = GameType.flag;
   AuthService.user = UserProfile(name: 'GeoGame', avatarUrl: '');
   for (final dark in [false, true]) {
@@ -318,21 +343,7 @@ Future<void> _geo(WidgetTester t) async {
 }
 
 Future<void> _profile(WidgetTester t) async {
-  // Mod satırları ile toplamlar birbirini tutar.
-  ProfilesController.debugSetStats({
-    'total_score': 9870,
-    'total_correct': 280,
-    'total_wrong': 126,
-    'country_stats': {
-      for (final c in Country.all.take(84))
-        c.iso3: {'correct': 3, 'wrong': 1, 'score': 130},
-    },
-    for (final (i, g) in GameType.values.indexed) ...{
-      'score_${g.key}': 2100 - i * 230,
-      '${g.key}_correct': 58 - i * 6,
-      '${g.key}_wrong': 9 + i * 3,
-    },
-  });
+  _sampleStats();
   await _show(t, Builder(builder: AppRoutes.routes['/profile']!));
   await _shoot(t, 'profile');
 
@@ -341,7 +352,8 @@ Future<void> _profile(WidgetTester t) async {
     for (var i = 0; i < 24; i++)
       {
         'rank': i + 1,
-        'uid': '$i',
+        // 'x' sahte oturumdaki oyuncu; kendi sırası altta görünür.
+        'uid': i == 16 ? 'x' : '$i',
         'name': '${Localization.current.leaderboardPlayer} ${i + 1}',
         'avatar_url': '',
         'total_score': 9800 - i * 370,
