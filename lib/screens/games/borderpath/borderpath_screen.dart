@@ -17,6 +17,10 @@ class BorderPathGame extends StatefulWidget {
 class _BorderPathGameState extends State<BorderPathGame> {
   final BorderPathGameController _controller = BorderPathGameController();
 
+  /// Klavye açılınca düzen değişir; anahtar sayesinde yazı alanı odağını ve
+  /// metnini kaybetmeden yeni yerine taşınır.
+  final GlobalKey _neighborsKey = GlobalKey();
+
   @override
   void initState() {
     super.initState();
@@ -52,7 +56,7 @@ class _BorderPathGameState extends State<BorderPathGame> {
 
   void _showVictoryDialog() {
     _controller.completeGame();
-    final score = _controller.getScore();
+    final score = _controller.earnedScore;
     final performance = _controller.getPerformanceText();
 
     showDialog(
@@ -94,6 +98,7 @@ class _BorderPathGameState extends State<BorderPathGame> {
           final neighbors = _controller.gameWon
               ? const SizedBox.shrink()
               : BorderPathNeighborsSection(
+                  key: _neighborsKey,
                   controller: _controller,
                   onCountrySelected: _selectCountry,
                 );

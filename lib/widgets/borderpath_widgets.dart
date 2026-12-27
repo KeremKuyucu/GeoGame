@@ -653,139 +653,146 @@ class BorderPathVictoryDialog extends StatelessWidget {
       borderRadius: BorderRadius.circular(AppRadius.md),
     );
 
-    return Dialog(
-      backgroundColor: palette.card,
-      surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.xl),
-      ),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 400),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 88,
-                height: 88,
-                decoration: BoxDecoration(
-                  color: AppColors.gold.withValues(alpha: 0.16),
-                  shape: BoxShape.circle,
+    // Geri tuşu yalnızca pencereyi kapatırsa bitmiş haritada kalınır.
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) onMainMenu();
+      },
+      child: Dialog(
+        backgroundColor: palette.card,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+        ),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 400),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 88,
+                  height: 88,
+                  decoration: BoxDecoration(
+                    color: AppColors.gold.withValues(alpha: 0.16),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.emoji_events_rounded,
+                    color: AppColors.gold,
+                    size: 52,
+                  ),
                 ),
-                child: const Icon(
-                  Icons.emoji_events_rounded,
-                  color: AppColors.gold,
-                  size: 52,
+                const SizedBox(height: 16),
+                Text(
+                  l10n.gameCommonCongratulations,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: AppFont.heading,
+                    fontSize: AppFont.xxl,
+                    fontWeight: FontWeight.w900,
+                    color: palette.text,
+                    height: 1.15,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                l10n.gameCommonCongratulations,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: AppFont.heading,
-                  fontSize: AppFont.xxl,
-                  fontWeight: FontWeight.w900,
-                  color: palette.text,
-                  height: 1.15,
+                const SizedBox(height: 4),
+                Text(
+                  l10n.gameBorderpathVictoryMsg,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: AppFont.md,
+                    color: palette.textMuted,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                l10n.gameBorderpathVictoryMsg,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: AppFont.md,
-                  color: palette.textMuted,
+                const SizedBox(height: 20),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: palette.accent
+                        .withValues(alpha: palette.isDark ? 0.12 : 0.06),
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
+                  ),
+                  child: Column(
+                    children: [
+                      _stat(
+                        palette,
+                        Icons.directions_walk_rounded,
+                        l10n.gameBorderpathStatMoves,
+                        '$movesCount',
+                      ),
+                      Divider(height: 1, color: palette.cardBorder),
+                      _stat(
+                        palette,
+                        Icons.map_rounded,
+                        l10n.gameBorderpathStatOptimal,
+                        '$optimalPathLength',
+                      ),
+                      Divider(height: 1, color: palette.cardBorder),
+                      _stat(
+                        palette,
+                        Icons.star_rounded,
+                        l10n.gameCommonScore,
+                        '$score',
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 20),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                decoration: BoxDecoration(
-                  color: palette.accent
-                      .withValues(alpha: palette.isDark ? 0.12 : 0.06),
-                  borderRadius: BorderRadius.circular(AppRadius.lg),
+                const SizedBox(height: 16),
+                Text(
+                  performance,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: AppFont.md,
+                    color: palette.text,
+                  ),
                 ),
-                child: Column(
+                const SizedBox(height: 24),
+                Row(
                   children: [
-                    _stat(
-                      palette,
-                      Icons.directions_walk_rounded,
-                      l10n.gameBorderpathStatMoves,
-                      '$movesCount',
+                    Expanded(
+                      child: OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size(0, 50),
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          side: BorderSide(
+                            color: palette.text.withValues(alpha: 0.22),
+                          ),
+                          shape: buttonShape,
+                          foregroundColor: palette.text,
+                        ),
+                        onPressed: onMainMenu,
+                        child: Text(
+                          l10n.gameCommonMainMenu,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
                     ),
-                    Divider(height: 1, color: palette.cardBorder),
-                    _stat(
-                      palette,
-                      Icons.map_rounded,
-                      l10n.gameBorderpathStatOptimal,
-                      '$optimalPathLength',
-                    ),
-                    Divider(height: 1, color: palette.cardBorder),
-                    _stat(
-                      palette,
-                      Icons.star_rounded,
-                      l10n.gameCommonScore,
-                      '$score',
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: FilledButton(
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size(0, 50),
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          backgroundColor: palette.base,
+                          foregroundColor: Colors.white,
+                          shape: buttonShape,
+                        ),
+                        onPressed: onNewGame,
+                        child: Text(
+                          l10n.gameCommonNewGame,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontWeight: FontWeight.w800),
+                        ),
+                      ),
                     ),
                   ],
                 ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                performance,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: AppFont.md,
-                  color: palette.text,
-                ),
-              ),
-              const SizedBox(height: 24),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size(0, 50),
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        side: BorderSide(
-                          color: palette.text.withValues(alpha: 0.22),
-                        ),
-                        shape: buttonShape,
-                        foregroundColor: palette.text,
-                      ),
-                      onPressed: onMainMenu,
-                      child: Text(
-                        l10n.gameCommonMainMenu,
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: FilledButton(
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size(0, 50),
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        backgroundColor: palette.base,
-                        foregroundColor: Colors.white,
-                        shape: buttonShape,
-                      ),
-                      onPressed: onNewGame,
-                      child: Text(
-                        l10n.gameCommonNewGame,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(fontWeight: FontWeight.w800),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

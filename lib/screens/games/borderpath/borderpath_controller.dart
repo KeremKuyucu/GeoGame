@@ -143,6 +143,9 @@ class BorderPathGameController {
     );
   }
 
+  /// Son turda skora eklenen puan (havuz çarpanı ve 2x bonus dahil).
+  int get earnedScore => GameSession.current.lastQuestionScoreEarned;
+
   int getScore() {
     final wrongCount = (movesCount - optimalPathLength).clamp(0, 1000);
     return (100 - wrongCount * 10).clamp(20, 100);

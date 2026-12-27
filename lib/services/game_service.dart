@@ -220,10 +220,14 @@ class GameService {
   static Country neighborSubject = Country.empty();
   static final List<String> _recentNeighborSubjects = [];
 
+  /// Kıta ayarına bakılmadan sorulabilecek ülkeler.
+  static List<Country> get _universe =>
+      SettingsController.gameFilter.includeNonUN
+          ? Country.all
+          : Country.all.where((c) => c.isUNMember).toList();
+
   static void _startNeighborRound() {
-    final universe = SettingsController.gameFilter.includeNonUN
-        ? Country.all
-        : Country.all.where((c) => c.isUNMember).toList();
+    final universe = _universe;
     final avoid = _recentNeighborSubjects.toSet();
     // Okyanusya gibi kara komşusu az havuzlarda tüm ülkelerden sorulur.
     final question = QuestionFactory.notNeighbor(
@@ -472,9 +476,13 @@ class GameService {
   // BORDER PATH GAME (Optimized)
   // --------------------------------------------------------------------------
 
-  static BorderPathGameData? createBorderPathGame() {
-    final connectedCountries =
-        Country.activePool.where((c) => c.borders.isNotEmpty).toList();
+  /// Seçili kıtalarda yol kurulamıyorsa (ör. yalnız Antarktika) tüm
+  /// ülkelerden sorulur.
+  static BorderPathGameData? createBorderPathGame() =>
+      _borderPathFrom(Country.activePool) ?? _borderPathFrom(_universe);
+
+  static BorderPathGameData? _borderPathFrom(List<Country> pool) {
+    final connectedCountries = pool.where((c) => c.borders.isNotEmpty).toList();
 
     if (connectedCountries.length < 2) return null;
 
