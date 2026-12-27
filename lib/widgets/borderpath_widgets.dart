@@ -387,6 +387,8 @@ class BorderPathNeighborsSection extends StatelessWidget {
               child: TextField(
                 controller: fieldController,
                 focusNode: focusNode,
+                // Boş kalırsa ekran yeniden çizilince yazılanlar silinir.
+                onChanged: (text) => controller.textController.text = text,
                 style: TextStyle(
                     color: controller.palette.text,
                     fontSize: AppFont.lg,
