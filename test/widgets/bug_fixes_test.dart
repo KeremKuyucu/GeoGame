@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -133,6 +134,29 @@ void main() {
         }
       }
       expect(checked, greaterThanOrEqualTo(200));
+    });
+
+    test('no coat of arms image is cut off', () async {
+      final cutOff = <String>[];
+      final files = Directory('assets/coat_of_arms')
+          .listSync()
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.webp'));
+      for (final file in files) {
+        final codec = await ui.instantiateImageCodec(file.readAsBytesSync());
+        final image = (await codec.getNextFrame()).image;
+        final pixels = (await image.toByteData())!;
+        // A partially downloaded source leaves the bottom rows transparent
+        final from = (image.height * 0.85).floor() * image.width;
+        var visible = false;
+        for (var i = from; i < image.width * image.height && !visible; i++) {
+          visible = pixels.getUint8(i * 4 + 3) > 16;
+        }
+        if (!visible) cutOff.add(file.uri.pathSegments.last);
+        image.dispose();
+        codec.dispose();
+      }
+      expect(cutOff, isEmpty);
     });
 
     testWidgets('CoatOfArmsLoader renders Image.asset when iso2 is provided',
