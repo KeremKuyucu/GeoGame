@@ -238,7 +238,7 @@
   "gameHigherlowerRuleWelcome": "Zwei Länder werden gezeigt. Wähle je nach Frage das Land mit mehr Einwohnern oder mit größerer Fläche.",
   "gameHigherlowerRuleHowToPlay": "Nach deiner Antwort siehst du beide Werte. Jede richtige Antwort verlängert deine Serie, eine falsche setzt sie zurück.",
   "gameHigherlowerRuleScore": "Punkte: Startet bei 20 und steigt mit jeder Antwort in deiner Serie um 5, höchstens auf 50. Eine falsche Antwort bringt nichts.",
-  "gameHigherlowerRuleTip": "Tipp: Die Einwohnerzahlen stammen von 2020. Länder mit sehr ähnlichen Werten werden nicht gefragt.",
+  "gameHigherlowerRuleTip": "Tipp: Die Einwohnerzahlen stammen von etwa 2020. Länder mit sehr ähnlichen Werten werden nicht gefragt.",
   "gameHigherlowerAskPopulation": "Welches Land hat mehr Einwohner?",
   "gameHigherlowerAskArea": "Welches Land hat die größere Fläche?",
   "gameNotneighborTitle": "Kein Nachbar",

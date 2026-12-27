@@ -329,7 +329,7 @@
   "gameHigherlowerRuleWelcome": "Two countries are shown. Choose the one with the larger population or the larger area, whichever is asked.",
   "gameHigherlowerRuleHowToPlay": "Both values are revealed after you answer. Every correct answer extends your streak; a wrong one resets it.",
   "gameHigherlowerRuleScore": "Score: Starts at 20 points and rises by 5 with every answer in your streak, up to 50. A wrong answer earns nothing.",
-  "gameHigherlowerRuleTip": "Tip: Population figures are from 2020. Countries with very close values are never asked.",
+  "gameHigherlowerRuleTip": "Tip: Population figures are from around 2020. Countries with very close values are never asked.",
   "gameHigherlowerAskPopulation": "Which country has the larger population?",
   "gameHigherlowerAskArea": "Which country has the larger area?",
   "gameNotneighborTitle": "Not a Neighbor",

@@ -238,7 +238,7 @@
   "gameHigherlowerRuleWelcome": "Ekranda iki ülke gösterilecek. Sorulana göre nüfusu ya da yüzölçümü büyük olanı seçmeniz gerekiyor.",
   "gameHigherlowerRuleHowToPlay": "Cevaptan sonra iki ülkenin değeri de gösterilir. Her doğru cevap serinizi uzatır, yanlış cevap sıfırlar.",
   "gameHigherlowerRuleScore": "Puan: 20 puanla başlar, seri uzadıkça her soruda 5 artar, en fazla 50 olur. Yanlış cevap puan getirmez.",
-  "gameHigherlowerRuleTip": "İpucu: Nüfuslar 2020 verisidir. Değerleri birbirine çok yakın ülkeler sorulmaz.",
+  "gameHigherlowerRuleTip": "İpucu: Nüfuslar yaklaşık 2020 verisidir. Değerleri birbirine çok yakın ülkeler sorulmaz.",
   "gameHigherlowerAskPopulation": "Hangisinin nüfusu daha fazla?",
   "gameHigherlowerAskArea": "Hangisinin yüzölçümü daha büyük?",
   "gameNotneighborTitle": "Hangisi Komşu Değildir?",

@@ -238,7 +238,7 @@
   "gameHigherlowerRuleWelcome": "Deux pays sont affichés. Choisissez le plus peuplé ou le plus étendu, selon la question.",
   "gameHigherlowerRuleHowToPlay": "Les deux valeurs s'affichent après votre réponse. Chaque bonne réponse prolonge votre série, une erreur la remet à zéro.",
   "gameHigherlowerRuleScore": "Score : Débute à 20 et augmente de 5 à chaque réponse de votre série, jusqu'à 50. Une erreur ne rapporte rien.",
-  "gameHigherlowerRuleTip": "Astuce : Les populations datent de 2020. Les pays aux valeurs très proches ne sont jamais proposés.",
+  "gameHigherlowerRuleTip": "Astuce : Les populations datent d'environ 2020. Les pays aux valeurs très proches ne sont jamais proposés.",
   "gameHigherlowerAskPopulation": "Quel pays est le plus peuplé ?",
   "gameHigherlowerAskArea": "Quel pays est le plus étendu ?",
   "gameNotneighborTitle": "Pas un voisin",

@@ -15,7 +15,8 @@
 
 **GeoGame** is a modern, cross-platform geography trivia and strategy game designed to test and sharpen your world knowledge through interactive challenges.
 
-* 🎮 **7 Unique Game Modes:** Coat of Arms, Flags, Capitals, Distance (Wordle-style), Borderline, Border Path, and Interactive Map.
+* 🎮 **9 Unique Game Modes:** Coat of Arms, Flags, Capitals, Distance (Wordle-style), Borderline, Border Path, Interactive Map, Higher or Lower, and Not a Neighbor.
+* 📅 **Daily Challenge:** 10 questions a day, the same for everyone, with a day streak.
 * 📱 **Cross-Platform:** Available on **Android** and **Web**.
 * 🌐 **Full 7-Language Localization:** English 🇬🇧, Turkish 🇹🇷, German 🇩🇪, French 🇫🇷, Spanish 🇪🇸, Portuguese 🇵🇹, Russian 🇷🇺.
 * 🏆 **Competitive & Social:** Real-time global leaderboards, detailed player stats.
@@ -42,6 +43,9 @@
 | 🗺️ **Borderline (Sınır Hattı)** | Identify a country purely by its geographical border outline and silhouette. |
 | 🛤️ **Border Path (Sınır Yolu)** | Strategic puzzle: navigate from a starting nation to a target nation by stepping only through neighboring borders in minimal moves. |
 | 🔍 **Find on Map (Haritada Bul)** | Locate and tap the requested country directly on the interactive world map. |
+| ⚖️ **Higher or Lower (Büyük mü Küçük mü?)** | Pick the country with the larger population or area and keep your streak going. |
+| 🚧 **Not a Neighbor (Hangisi Komşu Değildir?)** | Three of the four options share a land border with the country; find the one that does not. |
+| 📅 **Daily Challenge (Günlük Yarış)** | 10 mixed questions generated from the date: one try each, playable once a day, no server needed. |
 
 ---
 

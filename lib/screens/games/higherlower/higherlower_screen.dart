@@ -17,9 +17,6 @@ class HigherLowerGame extends StatefulWidget {
 class _HigherLowerGameState extends State<HigherLowerGame> {
   final HigherLowerController _controller = HigherLowerController();
 
-  @visibleForTesting
-  HigherLowerController get debugController => _controller;
-
   @override
   void initState() {
     super.initState();
@@ -63,7 +60,9 @@ class _HigherLowerGameState extends State<HigherLowerGame> {
                 ),
                 QuestionFooter(
                   palette: palette,
-                  hint: l10n.gameCommonBestStreak(_controller.bestStreak),
+                  hint: _controller.bestStreak == 0
+                      ? null
+                      : l10n.gameCommonBestStreak(_controller.bestStreak),
                   nextLabel: l10n.gameCommonNextQuestion,
                   onNext: _controller.selected == null ? null : _next,
                 ),

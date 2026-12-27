@@ -238,7 +238,7 @@
   "gameHigherlowerRuleWelcome": "São mostrados dois países. Escolha o que tem mais população ou maior área, conforme a pergunta.",
   "gameHigherlowerRuleHowToPlay": "Depois de responder, verá os dois valores. Cada resposta certa aumenta a sua sequência; uma errada reinicia-a.",
   "gameHigherlowerRuleScore": "Pontuação: Começa em 20 e sobe 5 por cada resposta da sequência, até 50. Uma resposta errada não dá pontos.",
-  "gameHigherlowerRuleTip": "Dica: Os dados de população são de 2020. Países com valores muito próximos nunca são perguntados.",
+  "gameHigherlowerRuleTip": "Dica: Os dados de população são de cerca de 2020. Países com valores muito próximos nunca são perguntados.",
   "gameHigherlowerAskPopulation": "Que país tem mais população?",
   "gameHigherlowerAskArea": "Que país tem maior área?",
   "gameNotneighborTitle": "Qual não é vizinho?",
