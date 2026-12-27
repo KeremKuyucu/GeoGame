@@ -17,6 +17,9 @@ class HigherLowerGame extends StatefulWidget {
 class _HigherLowerGameState extends State<HigherLowerGame> {
   final HigherLowerController _controller = HigherLowerController();
 
+  @visibleForTesting
+  HigherLowerController get debugController => _controller;
+
   @override
   void initState() {
     super.initState();
