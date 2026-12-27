@@ -75,6 +75,9 @@ class AuthService {
       } else if (event == AuthChangeEvent.signedOut) {
         user = UserProfile.anonymous();
       }
+    }, onError: (Object error) {
+      // İnternetsiz açılışta oturum yenilenemezse de buraya düşer.
+      debugPrint('Supabase auth error: $error');
     });
   }
 

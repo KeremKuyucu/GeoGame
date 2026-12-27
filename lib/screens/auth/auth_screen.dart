@@ -17,11 +17,12 @@ class AuthPage extends StatefulWidget {
 }
 
 class _AuthPageState extends State<AuthPage>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   final AuthController _controller = AuthController();
   StreamSubscription<AuthState>? _authSub;
   bool _isLoading = false;
   bool _hasNavigated = false;
+  Timer? _returnTimer;
 
   late AnimationController _animController;
   late Animation<double> _opacityAnimation;
@@ -30,6 +31,7 @@ class _AuthPageState extends State<AuthPage>
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
 
     _animController = AnimationController(
       vsync: this,
@@ -58,13 +60,34 @@ class _AuthPageState extends State<AuthPage>
           if (mounted) _controller.navigateToHome(context);
         });
       }
+    }, onError: (Object error) {
+      // Google sayfasında vazgeçildi ya da bağlantı koptu.
+      debugPrint('❌ Login error: $error');
+      if (!mounted || !_isLoading) return;
+      setState(() => _isLoading = false);
+      _controller.showSnackBar(
+          context, context.l10n.authErrorLoginFailed, AppColors.danger);
     });
 
     _animController.forward();
   }
 
+  /// Tarayıcı giriş yapılmadan kapatılırsa hiçbir olay gelmez; uygulamaya
+  /// dönülünce düğme yeniden açılır. Kısa bekleme, başarılı girişin gelmesi
+  /// içindir.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed || !_isLoading) return;
+    _returnTimer?.cancel();
+    _returnTimer = Timer(const Duration(seconds: 2), () {
+      if (mounted && !_hasNavigated) setState(() => _isLoading = false);
+    });
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _returnTimer?.cancel();
     _authSub?.cancel();
     _animController.dispose();
     super.dispose();
