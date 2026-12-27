@@ -14,6 +14,7 @@ import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/game_log_service.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/services/haptic_service.dart';
+import 'package:geogame/services/question_factory.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
 import 'package:geogame/theme/app_theme.dart';
 
@@ -89,7 +90,10 @@ class GameService {
     // Cache'i temizle veya güncelle (Eğer ülke listesi değişmişse diye)
     _cachedCountryMap = null;
 
-    if (type != GameType.borderpath) {
+    // Bu oyunlar sorularını kendi denetleyicilerinde kurar.
+    if (type != GameType.borderpath &&
+        type != GameType.higherlower &&
+        type != GameType.daily) {
       await startNewRound();
     }
   }
@@ -122,7 +126,10 @@ class GameService {
           'start': (100 * multiplier).round().clamp(20, 100),
           'min':   (40  * multiplier).round().clamp(8,  40),
         };
-      default: // capital, flag, borderline, findmap, coatofarms
+      case GameType.higherlower:
+        final score = higherLowerScore(0, multiplier: multiplier);
+        return {'start': score, 'min': score};
+      default: // capital, flag, borderline, findmap, coatofarms, notneighbor
         return {
           'start': (50  * multiplier).round().clamp(10, 50),
           'min':   (20  * multiplier).round().clamp(4,  20),
@@ -136,6 +143,11 @@ class GameService {
 
   static Future<void> startNewRound() async {
     debugPrint('🔄 Yeni soru seçiliyor...');
+
+    if (_currentGameType == GameType.notneighbor) {
+      _startNeighborRound();
+      return;
+    }
 
     List<Country> available;
     if (_currentGameType == GameType.coatofarms) {
@@ -201,6 +213,34 @@ class GameService {
       ..clear()
       ..addAll(options.map((c) => c.iso3));
 
+    GameLogService.startNewQuestion();
+  }
+
+  /// "Hangisi Komşu Değildir?" sorusunda komşuları sorulan ülke.
+  static Country neighborSubject = Country.empty();
+  static final List<String> _recentNeighborSubjects = [];
+
+  static void _startNeighborRound() {
+    final universe = SettingsController.gameFilter.includeNonUN
+        ? Country.all
+        : Country.all.where((c) => c.isUNMember).toList();
+    final avoid = _recentNeighborSubjects.toSet();
+    // Okyanusya gibi kara komşusu az havuzlarda tüm ülkelerden sorulur.
+    final question = QuestionFactory.notNeighbor(
+            Country.activePool, universe, _random.nextInt, avoid: avoid) ??
+        QuestionFactory.notNeighbor(universe, universe, _random.nextInt,
+            avoid: avoid);
+    if (question == null) return;
+
+    neighborSubject = question.subject;
+    _recentNeighborSubjects.add(question.subject.iso3);
+    if (_recentNeighborSubjects.length > 15) {
+      _recentNeighborSubjects.removeAt(0);
+    }
+
+    Country.targetCountry = question.answer;
+    _buttons = GameButton.createButtons(question.options);
+    buttonsRevision.value++;
     GameLogService.startNewQuestion();
   }
 
@@ -279,7 +319,8 @@ class GameService {
 
     final isCorrect =
         guessIso3 != null && guessIso3 == Country.targetCountry.iso3;
-    final bool isButtonMode = SettingsController.gameFilter.isButtonMode;
+    final bool isButtonMode =
+        !type.hasTypingMode || SettingsController.gameFilter.isButtonMode;
 
     if (isCorrect) {
       _isRevealing = true;
@@ -369,7 +410,7 @@ class GameService {
     final target = Country.targetCountry;
 
     // Mesafeyi ve yönü hesapla
-    final distance = _calculateDistance(
+    final distance = distanceKm(
       guessedCountry.latitude,
       guessedCountry.longitude,
       target.latitude,
@@ -636,6 +677,13 @@ class GameService {
     return (rawScore * m).round().clamp((20 * m).round(), 100);
   }
 
+  /// "Büyük mü Küçük mü?" puanı: seri uzadıkça artar, [streak] bu cevaptan
+  /// önceki seridir.
+  static int higherLowerScore(int streak, {double? multiplier}) {
+    final m = multiplier ?? _poolMultiplier();
+    return (math.min(20 + streak * 5, 50) * m).round();
+  }
+
   /// Border Path performans metnini döner.
   static String getBorderPathPerformanceKey(int score) {
     if (score == 100) return 'game_borderpath.perf_perfect';
@@ -648,7 +696,8 @@ class GameService {
   // MATH HELPERS
   // --------------------------------------------------------------------------
 
-  static double _calculateDistance(
+  /// İki nokta arasındaki kuş uçuşu mesafe.
+  static double distanceKm(
       double lat1, double lon1, double lat2, double lon2) {
     const r = 6371.0; // Dünya yarıçapı (km)
     double toRad(double d) => d * math.pi / 180.0;

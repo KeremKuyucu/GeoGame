@@ -17,6 +17,9 @@ extension GameTypeUI on GameType {
       GameType.borderpath => Icons.route_rounded,
       GameType.findmap => Icons.explore_rounded,
       GameType.coatofarms => Icons.shield_rounded,
+      GameType.higherlower => Icons.balance_rounded,
+      GameType.notneighbor => Icons.group_off_rounded,
+      GameType.daily => Icons.today_rounded,
     };
   }
 

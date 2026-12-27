@@ -170,12 +170,19 @@ void main() {
       expect(LastGameService.notifier.value, GameType.borderpath);
     });
 
-    test('günün modu bir haftada her oyunu bir kez seçer', () {
-      final week = {
-        for (var d = 1; d <= 7; d++)
+    test('günün modu sırayla her oyunu bir kez seçer, yarışı seçmez', () {
+      final round = {
+        for (var d = 1; d <= LastGameService.modes.length; d++)
           LastGameService.modeOfTheDay(DateTime(2027, 3, 25 + d)),
       };
-      expect(week.length, GameType.values.length);
+      expect(round, LastGameService.modes.toSet());
+      expect(round, isNot(contains(GameType.daily)));
+    });
+
+    test('günlük yarış öne çıkan karta geçmez', () async {
+      await LastGameService.remember(GameType.flag);
+      await LastGameService.remember(GameType.daily);
+      expect(LastGameService.notifier.value, GameType.flag);
     });
   });
 }

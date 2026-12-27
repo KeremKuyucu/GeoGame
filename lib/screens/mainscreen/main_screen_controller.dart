@@ -3,6 +3,7 @@ import 'package:geogame/screens/main_scaffold/main_scaffold_controller.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/l10n/l10n.dart';
+import 'package:geogame/services/daily_challenge_service.dart';
 import 'package:geogame/services/last_game_service.dart';
 import 'package:geogame/widgets/game_intro_screen.dart';
 import 'package:geogame/theme/app_theme.dart';
@@ -24,8 +25,22 @@ class MainScreenController {
       showNoContinentWarning();
       return;
     }
+    _openIntro(metadata);
+  }
 
-    // Intro ekranını göster
+  /// Günlük yarış kıta ayarından etkilenmez. Bugünün yarışı başladıysa ya da
+  /// bittiyse kurallar atlanır.
+  void startDaily() {
+    final metadata = GameMetadata.of(GameType.daily);
+    if (DailyChallengeService.answersOf(DailyChallengeService.today)
+        .isNotEmpty) {
+      Navigator.pushNamed(context, metadata.route);
+    } else {
+      _openIntro(metadata);
+    }
+  }
+
+  void _openIntro(GameMetadata metadata) {
     Navigator.push(
       context,
       PageRouteBuilder(

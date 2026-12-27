@@ -75,6 +75,7 @@ void main() {
     GameType.capital,
     GameType.coatofarms,
     GameType.borderline,
+    GameType.notneighbor,
   ]) {
     testWidgets('${type.key}: yanlış, doğru ve yeni soru', (t) async {
       await open(t, game(type));
@@ -110,6 +111,10 @@ void main() {
         t.widget<BorderPathMapArea>(find.byType(BorderPathMapArea)).controller;
     final start = controller.startCountry!;
     expect(controller.canUndo, isFalse);
+    // Kanada, Rusya gibi büyük haritaların yüklenmesi uzun sürebilir.
+    for (var i = 0; i < 20 && controller.availableNeighbors.isEmpty; i++) {
+      await settle(t, 2);
+    }
 
     controller.selectCountry(controller.availableNeighbors
         .firstWhere((c) => c.iso3 != controller.targetCountry!.iso3));

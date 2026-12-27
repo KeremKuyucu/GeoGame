@@ -9,6 +9,9 @@ import 'package:geogame/screens/games/distance/distance_screen.dart';
 import 'package:geogame/screens/games/flag/flag_screen.dart';
 import 'package:geogame/screens/games/findmap/findmap_screen.dart';
 import 'package:geogame/screens/games/coat_of_arms/coat_of_arms_screen.dart';
+import 'package:geogame/screens/games/daily/daily_screen.dart';
+import 'package:geogame/screens/games/higherlower/higherlower_screen.dart';
+import 'package:geogame/screens/games/notneighbor/notneighbor_screen.dart';
 import 'package:geogame/screens/main_scaffold/main_scaffold.dart';
 import 'package:geogame/screens/mainscreen/main_screen.dart';
 import 'package:geogame/screens/leaderboard/leaderboard.dart';
@@ -27,6 +30,9 @@ class AppRoutes {
     '/game/borderpath': (context) => const BorderPathGame(),
     '/game/findmap': (context) => const FindMapGame(),
     '/game/coatofarms': (context) => const CoatOfArmsGame(),
+    '/game/higherlower': (context) => const HigherLowerGame(),
+    '/game/notneighbor': (context) => const NotNeighborGame(),
+    '/game/daily': (context) => const DailyGame(),
 
     '/games': (context) => const MainScreen(),
     '/leaderboard': (context) => const Leaderboard(),

@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 
 import 'package:geogame/models/countries.dart';
 import 'package:geogame/models/game_metadata.dart';
-import 'package:geogame/widgets/flag_loader.dart';
 import 'package:geogame/widgets/game_widgets.dart';
+import 'package:geogame/widgets/question_widgets.dart';
 
 import 'package:geogame/screens/games/flag/flag_controller.dart';
-import 'package:geogame/theme/app_theme.dart';
 
 class FlagGame extends StatefulWidget {
   const FlagGame({super.key});
@@ -84,38 +83,9 @@ class _FlagGameState extends State<FlagGame>
         onPass: _handlePass,
         question: ScaleTransition(
           scale: _fadeAnimation,
-          child: FutureBuilder<bool>(
-            future: FlagLoader.checkFlagAsset(_controller.targetIso2),
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return const SizedBox(
-                  height: 220,
-                  child: Center(child: CircularProgressIndicator()),
-                );
-              }
-              // FittedBox sayesinde köşe ve gölge, farklı oranlardaki
-              // (Nepal, İsviçre) bayrakların kendi kenarına oturur.
-              return SizedBox(
-                width: double.infinity,
-                height: 230,
-                child: FittedBox(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(AppRadius.md),
-                      boxShadow: palette.shadow,
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(AppRadius.md),
-                      child: FlagLoader.buildNaturalFlagImage(
-                        existsLocally: snapshot.data ?? false,
-                        iso2: _controller.targetIso2,
-                        url: _controller.targetFlagUrl,
-                      ),
-                    ),
-                  ),
-                ),
-              );
-            },
+          child: FlagQuestion(
+            country: Country.targetCountry,
+            palette: palette,
           ),
         ),
       ),

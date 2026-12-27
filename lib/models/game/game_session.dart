@@ -92,8 +92,13 @@ class GameSession {
 
   /// Doğru cevap verildiğinde çağrılır.
   /// İsteğe bağlı [customScore] ve [customWrongCount] alabilir.
+  /// [applyBonus] false ise 2x puan bonusu uygulanmaz.
   /// Soru sonucunu [QuestionResult] olarak döndürür ve yeni soru için hazırlar.
-  QuestionResult submitCorrect({int? customScore, int? customWrongCount}) {
+  QuestionResult submitCorrect({
+    int? customScore,
+    int? customWrongCount,
+    bool applyBonus = true,
+  }) {
     correctCount++;
 
     if (customWrongCount != null && customWrongCount > 0) {
@@ -102,7 +107,8 @@ class GameSession {
     }
 
     final baseScore = customScore ?? currentQuestionScore;
-    final multiplied = baseScore * BonusService.scoreMultiplier;
+    final multiplied =
+        applyBonus ? baseScore * BonusService.scoreMultiplier : baseScore;
 
     lastQuestionScoreEarned = multiplied;
     lastQuestionWrongCount = currentQuestionWrongCount;

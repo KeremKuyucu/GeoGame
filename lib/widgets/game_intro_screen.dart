@@ -24,10 +24,8 @@ class GameIntroScreen extends StatefulWidget {
 class _GameIntroScreenState extends State<GameIntroScreen> {
   static const double _maxContentWidth = 600;
 
-  /// Mesafe hep yazarak, Haritada Bul hep dokunarak oynanır.
-  bool get _hasAnswerModes =>
-      widget.metadata.type != GameType.distance &&
-      widget.metadata.type != GameType.findmap;
+  /// Mesafe hep yazarak, Haritada Bul ve şıklı modlar hep dokunarak oynanır.
+  bool get _hasAnswerModes => widget.metadata.type.hasTypingMode;
 
   @override
   Widget build(BuildContext context) {

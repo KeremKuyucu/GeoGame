@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 
 import 'package:geogame/models/countries.dart';
 import 'package:geogame/models/game_metadata.dart';
-import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/widgets/game_widgets.dart';
+import 'package:geogame/widgets/question_widgets.dart';
 
 import 'package:geogame/screens/games/capital/capital_controller.dart';
-import 'package:geogame/theme/app_theme.dart';
 
 class CapitalGame extends StatefulWidget {
   const CapitalGame({super.key});
@@ -85,43 +84,9 @@ class _CapitalGameState extends State<CapitalGame>
         onPass: _handlePass,
         question: FadeTransition(
           opacity: _fadeAnimation,
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(vertical: 36, horizontal: 24),
-            decoration: BoxDecoration(
-              color: palette.card,
-              borderRadius: BorderRadius.circular(AppRadius.xl),
-              border: Border.all(color: palette.cardBorder),
-              boxShadow: palette.shadow,
-            ),
-            child: Column(
-              children: [
-                Icon(Icons.location_city_rounded,
-                    size: 44, color: palette.accent),
-                const SizedBox(height: 16),
-                Text(
-                  context.l10n.gameCapitalContent,
-                  style: TextStyle(
-                    fontSize: AppFont.sm,
-                    fontWeight: FontWeight.w500,
-                    color: palette.textMuted,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  _controller.targetCapital,
-                  style: TextStyle(
-                    fontFamily: AppFont.heading,
-                    fontSize: AppFont.display,
-                    fontWeight: FontWeight.w900,
-                    color: palette.text,
-                    height: 1.1,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              ],
-            ),
+          child: CapitalQuestion(
+            capital: _controller.targetCapital,
+            palette: palette,
           ),
         ),
       ),

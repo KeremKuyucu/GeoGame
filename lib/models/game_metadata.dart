@@ -8,9 +8,19 @@ enum GameType {
   borderline,
   borderpath,
   findmap,
-  coatofarms;
+  coatofarms,
+  higherlower,
+  notneighbor,
+  daily;
 
   String get key => name;
+
+  /// Ülke adı yazarak da oynanabilen modlar. Diğerlerinde "Yazarak bilme"
+  /// ayarı yok sayılır.
+  bool get hasTypingMode => switch (this) {
+        distance || findmap || higherlower || notneighbor || daily => false,
+        _ => true,
+      };
 }
 
 typedef L10nSelector = String Function(AppLocalizations l10n);
@@ -205,6 +215,75 @@ final List<GameMetadata> gameMetadataList = [
           kind: GameRuleKind.tip,
           icon: Icons.lightbulb_outline,
           text: (l10n) => l10n.gameCoatofarmsRuleTip),
+    ],
+  ),
+  GameMetadata(
+    type: GameType.higherlower,
+    title: (l10n) => l10n.gameHigherlowerTitle,
+    description: (l10n) => l10n.gameHigherlowerDescription,
+    img: 'assets/images/higherlower.webp',
+    color: const Color(0xFFAD1457),
+    route: '/game/higherlower',
+    iconData: Icons.balance,
+    rules: [
+      GameRule(icon: Icons.balance, text: (l10n) => l10n.gameHigherlowerRuleWelcome),
+      GameRule(
+          icon: Icons.videogame_asset,
+          text: (l10n) => l10n.gameHigherlowerRuleHowToPlay),
+      GameRule(
+          kind: GameRuleKind.score,
+          icon: Icons.star_border,
+          text: (l10n) => l10n.gameHigherlowerRuleScore),
+      GameRule(
+          kind: GameRuleKind.tip,
+          icon: Icons.lightbulb_outline,
+          text: (l10n) => l10n.gameHigherlowerRuleTip),
+    ],
+  ),
+  GameMetadata(
+    type: GameType.notneighbor,
+    title: (l10n) => l10n.gameNotneighborTitle,
+    description: (l10n) => l10n.gameNotneighborDescription,
+    img: 'assets/images/notneighbor.webp',
+    color: const Color(0xFF00695C),
+    route: '/game/notneighbor',
+    iconData: Icons.group_off,
+    rules: [
+      GameRule(icon: Icons.group_off, text: (l10n) => l10n.gameNotneighborRuleWelcome),
+      GameRule(
+          icon: Icons.videogame_asset,
+          text: (l10n) => l10n.gameNotneighborRuleHowToPlay),
+      GameRule(
+          kind: GameRuleKind.score,
+          icon: Icons.star_border,
+          text: (l10n) => l10n.gameCommonScoreSystemGeneric),
+      GameRule(
+          kind: GameRuleKind.tip,
+          icon: Icons.lightbulb_outline,
+          text: (l10n) => l10n.gameNotneighborRuleTip),
+    ],
+  ),
+  GameMetadata(
+    type: GameType.daily,
+    title: (l10n) => l10n.gameDailyTitle,
+    description: (l10n) => l10n.gameDailyDescription,
+    img: 'assets/images/daily.webp',
+    color: const Color(0xFF6200EE),
+    route: '/game/daily',
+    iconData: Icons.today,
+    rules: [
+      GameRule(icon: Icons.today, text: (l10n) => l10n.gameDailyRuleWelcome),
+      GameRule(
+          icon: Icons.videogame_asset,
+          text: (l10n) => l10n.gameDailyRuleHowToPlay),
+      GameRule(
+          kind: GameRuleKind.score,
+          icon: Icons.star_border,
+          text: (l10n) => l10n.gameDailyRuleScore),
+      GameRule(
+          kind: GameRuleKind.tip,
+          icon: Icons.lightbulb_outline,
+          text: (l10n) => l10n.gameDailyRuleTip),
     ],
   ),
 ];

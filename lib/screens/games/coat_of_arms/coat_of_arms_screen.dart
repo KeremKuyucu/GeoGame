@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 
 import 'package:geogame/models/countries.dart';
 import 'package:geogame/models/game_metadata.dart';
-import 'package:geogame/widgets/coat_of_arms_loader.dart';
 import 'package:geogame/widgets/game_widgets.dart';
+import 'package:geogame/widgets/question_widgets.dart';
 
 import 'package:geogame/screens/games/coat_of_arms/coat_of_arms_controller.dart';
-import 'package:geogame/theme/app_theme.dart';
 
 class CoatOfArmsGame extends StatefulWidget {
   const CoatOfArmsGame({super.key});
@@ -84,20 +83,9 @@ class _CoatOfArmsGameState extends State<CoatOfArmsGame>
         onPass: _handlePass,
         question: ScaleTransition(
           scale: _fadeAnimation,
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: palette.card,
-              borderRadius: BorderRadius.circular(AppRadius.xl),
-              border: Border.all(color: palette.cardBorder),
-              boxShadow: palette.shadow,
-            ),
-            child: CoatOfArmsLoader.buildCoatOfArmsImage(
-              iso2: _controller.targetIso2,
-              url: _controller.targetCoatOfArmsUrl,
-              height: 250,
-            ),
+          child: CoatOfArmsQuestion(
+            country: Country.targetCountry,
+            palette: palette,
           ),
         ),
       ),

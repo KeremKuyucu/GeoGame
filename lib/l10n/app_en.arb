@@ -314,5 +314,86 @@
         "type": "int"
       }
     }
-  }
+  },
+  "gameCommonNextQuestion": "Next question",
+  "gameCommonBestStreak": "Best streak: {count}",
+  "@gameCommonBestStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gameHigherlowerTitle": "Higher or Lower?",
+  "gameHigherlowerDescription": "Pick the country with the larger population or area.",
+  "gameHigherlowerRuleWelcome": "Two countries are shown. Choose the one with the larger population or the larger area, whichever is asked.",
+  "gameHigherlowerRuleHowToPlay": "Both values are revealed after you answer. Every correct answer extends your streak; a wrong one resets it.",
+  "gameHigherlowerRuleScore": "Score: Starts at 20 points and rises by 5 with every answer in your streak, up to 50. A wrong answer earns nothing.",
+  "gameHigherlowerRuleTip": "Tip: Population figures are from 2020. Countries with very close values are never asked.",
+  "gameHigherlowerAskPopulation": "Which country has the larger population?",
+  "gameHigherlowerAskArea": "Which country has the larger area?",
+  "gameNotneighborTitle": "Not a Neighbor",
+  "gameNotneighborDescription": "Find the country that does not share a border.",
+  "gameNotneighborRuleWelcome": "A country and four options are shown. Three of them share a land border with it, one does not.",
+  "gameNotneighborRuleHowToPlay": "Tap the country that is not a neighbor. Keep guessing until you find the correct answer.",
+  "gameNotneighborRuleTip": "Tip: Only land borders count. Countries separated by sea are not neighbors.",
+  "gameNotneighborAsk": "Which one does not border this country?",
+  "gameDailyTitle": "Daily Challenge",
+  "gameDailyDescription": "10 questions a day, the same for everyone.",
+  "gameDailyRuleWelcome": "Every day brings 10 new questions mixed from flags, capitals, coats of arms, comparisons and neighbors.",
+  "gameDailyRuleHowToPlay": "You get one try per question. If you leave, you continue from the question where you stopped.",
+  "gameDailyRuleScore": "Score: 50 points per correct answer. Each day counts once and the 2x bonus does not apply.",
+  "gameDailyRuleTip": "Tip: Finish the challenge every day to grow your day streak. New questions arrive at midnight.",
+  "gameDailyProgress": "Question {current}/{total}",
+  "@gameDailyProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDailySeeResult": "See result",
+  "gameDailyReady": "Today's {total} questions are ready",
+  "@gameDailyReady": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDailyInProgress": "Continue: {done}/{total}",
+  "@gameDailyInProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDailyDone": "Today: {correct}/{total} correct",
+  "@gameDailyDone": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDailyDayStreak": "Day streak: {count}",
+  "@gameDailyDayStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gameDailyCompleted": "Today's challenge complete!",
+  "gameDailyComeBack": "New questions arrive tomorrow."
 }

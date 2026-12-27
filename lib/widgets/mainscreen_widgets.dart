@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:geogame/models/game_metadata.dart';
+import 'package:geogame/widgets/daily_widgets.dart';
 import 'package:geogame/widgets/game_card.dart';
 import 'package:geogame/screens/mainscreen/main_screen_controller.dart';
 import 'package:geogame/screens/profiles/profiles_controller.dart';
@@ -39,7 +40,9 @@ class MainScreenGames extends StatelessWidget {
         final lastPlayed = LastGameService.notifier.value;
         final featured = lastPlayed ?? LastGameService.modeOfTheDay();
         final others =
-            gameMetadataList.where((m) => m.type != featured).toList();
+            gameMetadataList
+                .where((m) => m.type != featured && m.type != GameType.daily)
+                .toList();
 
         return LayoutBuilder(
           builder: (context, constraints) {
@@ -68,6 +71,12 @@ class MainScreenGames extends StatelessWidget {
                             controller.startGame(GameMetadata.of(featured)),
                       ),
                     ),
+                  ),
+                ),
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(side, 14, side, 0),
+                  sliver: SliverToBoxAdapter(
+                    child: DailyCard(onTap: controller.startDaily),
                   ),
                 ),
                 SliverPadding(

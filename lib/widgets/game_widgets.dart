@@ -23,8 +23,9 @@ import 'package:geogame/theme/game_palette.dart';
 /// Oyun AppBar widget'ı
 class GameAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
+  final bool showBonus;
 
-  const GameAppBar({super.key, required this.title});
+  const GameAppBar({super.key, required this.title, this.showBonus = true});
 
   @override
   Widget build(BuildContext context) {
@@ -49,8 +50,8 @@ class GameAppBar extends StatelessWidget implements PreferredSizeWidget {
         tooltip: MaterialLocalizations.of(context).backButtonTooltip,
         onPressed: () => GameScaffold.handleGameExit(context),
       ),
-      actions: const [
-        if (!kIsWeb) _BonusButton(),
+      actions: [
+        if (!kIsWeb && showBonus) const _BonusButton(),
       ],
     );
   }
@@ -355,29 +356,14 @@ class QuizBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Widget centeredQuestion = Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: _maxWidth),
-          child: question,
-        ),
-      ),
-    );
-
     if (isButtonMode) {
       return Column(
         children: [
-          Expanded(child: centeredQuestion),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: _maxWidth + 40),
-            child: Padding(
-              // Alttaki reklamla şıklar arasında boşluk kalsın.
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
-              child: GameButtonModeUI(
-                palette: palette,
-                onButtonPressed: (index) => onAnswer(index),
-              ),
+          Expanded(child: QuestionArea(child: question)),
+          OptionArea(
+            child: GameButtonModeUI(
+              palette: palette,
+              onButtonPressed: (index) => onAnswer(index),
             ),
           ),
         ],
@@ -413,6 +399,58 @@ class QuizBody extends StatelessWidget {
   }
 }
 
+/// Sorunun ortalandığı, sığmazsa kaydırılan üst bölge.
+/// [questionKey] değişince yeni soru yumuşakça belirir.
+class QuestionArea extends StatelessWidget {
+  final Widget child;
+  final Key? questionKey;
+
+  const QuestionArea({super.key, required this.child, this.questionKey});
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget content = Center(
+      key: questionKey,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: QuizBody._maxWidth),
+          child: child,
+        ),
+      ),
+    );
+    if (questionKey == null) return content;
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 250),
+      child: content,
+    );
+  }
+}
+
+/// Şıkların başparmağa yakın alt bölgesi.
+class OptionArea extends StatelessWidget {
+  final Widget child;
+  final double bottom;
+
+  const OptionArea({
+    super.key,
+    required this.child,
+    // Alttaki reklamla şıklar arasında boşluk kalsın.
+    this.bottom = 32,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: QuizBody._maxWidth + 40),
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(20, 4, 20, bottom),
+        child: child,
+      ),
+    );
+  }
+}
+
 /// Çoktan seçmeli buton UI'ı
 class GameButtonModeUI extends StatelessWidget {
   final GamePalette palette;
@@ -431,25 +469,48 @@ class GameButtonModeUI extends StatelessWidget {
       builder: (context, _, __) {
         if (GameService.buttonCount < 4) return const SizedBox.shrink();
 
-        Widget option(int index) => Expanded(
-              child: GameOptionButton(
-                // Yeni soruda sallanma animasyonu baştan kurulsun.
-                key: ObjectKey(GameService.buttonAt(index)),
-                button: GameService.buttonAt(index),
-                palette: palette,
-                onPressed: () => onButtonPressed(index),
-              ),
-            );
-
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(children: [option(0), const SizedBox(width: 12), option(1)]),
-            const SizedBox(height: 12),
-            Row(children: [option(2), const SizedBox(width: 12), option(3)]),
-          ],
+        return GameOptionGrid(
+          buttons: [for (var i = 0; i < 4; i++) GameService.buttonAt(i)],
+          palette: palette,
+          onPressed: onButtonPressed,
         );
       },
+    );
+  }
+}
+
+/// İkişerli iki sıra halinde dört şık. [onPressed] null ise dokunulamaz.
+class GameOptionGrid extends StatelessWidget {
+  final List<GameButton> buttons;
+  final GamePalette palette;
+  final ValueChanged<int>? onPressed;
+
+  const GameOptionGrid({
+    super.key,
+    required this.buttons,
+    required this.palette,
+    required this.onPressed,
+  });
+
+  Widget _option(int index) => Expanded(
+        child: GameOptionButton(
+          // Yeni soruda sallanma animasyonu baştan kurulsun.
+          key: ObjectKey(buttons[index]),
+          button: buttons[index],
+          palette: palette,
+          onPressed: onPressed == null ? null : () => onPressed!(index),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(children: [_option(0), const SizedBox(width: 12), _option(1)]),
+        const SizedBox(height: 12),
+        Row(children: [_option(2), const SizedBox(width: 12), _option(3)]),
+      ],
     );
   }
 }
@@ -458,7 +519,7 @@ class GameButtonModeUI extends StatelessWidget {
 class GameOptionButton extends StatefulWidget {
   final GameButton button;
   final GamePalette palette;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
 
   const GameOptionButton({
     super.key,
@@ -772,10 +833,18 @@ class GameScaffold extends StatelessWidget {
   final GameType type;
   final Widget body;
 
+  /// Verilirse skor çubuğunun yerine geçer.
+  final Widget? header;
+
+  /// 2x puan bonusunun geçmediği modlarda düğmesi gizlenir.
+  final bool showBonus;
+
   const GameScaffold({
     super.key,
     required this.type,
     required this.body,
+    this.header,
+    this.showBonus = true,
   });
 
   /// Oyunlardan çıkış mantığı (Hem AppBar Geri/Home tuşları hem de cihazın Geri tuşu için ortak)
@@ -824,7 +893,10 @@ class GameScaffold extends StatelessWidget {
       },
       child: Scaffold(
         extendBodyBehindAppBar: true,
-        appBar: GameAppBar(title: GameMetadata.of(type).title(context.l10n)),
+        appBar: GameAppBar(
+          title: GameMetadata.of(type).title(context.l10n),
+          showBonus: showBonus,
+        ),
         body: DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(
@@ -836,11 +908,12 @@ class GameScaffold extends StatelessWidget {
           child: SafeArea(
             child: Column(
               children: [
-                GameScoreBar(
-                  palette: palette,
-                  // Mesafe oyununda ilk tahminde bilmek şans işi.
-                  showStreak: type != GameType.distance,
-                ),
+                header ??
+                    GameScoreBar(
+                      palette: palette,
+                      // Mesafe oyununda ilk tahminde bilmek şans işi.
+                      showStreak: type != GameType.distance,
+                    ),
                 Expanded(child: body),
                 const AdBannerWidget(),
               ],
