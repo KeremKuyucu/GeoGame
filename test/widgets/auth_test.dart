@@ -85,8 +85,8 @@ void main() {
 
   testWidgets('giriş hatayla dönerse haber verilir ve yeniden denenebilir',
       (t) async {
-    AuthService.initAuthStateListener();
     await open(t);
+    AuthService.initAuthStateListener();
     await tapGoogle(t);
     // Google sayfasında "İptal"e basılınca Supabase bunu yayınlar.
     Supabase.instance.client.auth
