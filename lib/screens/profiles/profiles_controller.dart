@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/services/auth_service.dart';
+import 'package:geogame/services/game_log_service.dart';
 
 /// Profiles için veri ve iş mantığı controller'ı
 class ProfilesController {
@@ -109,6 +110,8 @@ class ProfilesController {
       isLoading = false;
       return;
     }
+
+    await GameLogService.syncBeforeReading();
 
     try {
       // leaderboard_v2 yerine doğrudan kullanıcıya özel view

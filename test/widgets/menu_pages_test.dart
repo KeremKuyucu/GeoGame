@@ -14,6 +14,7 @@ import 'package:geogame/screens/leaderboard/leaderboard_controller.dart';
 import 'package:geogame/screens/mainscreen/main_screen.dart';
 import 'package:geogame/screens/profiles/profiles_controller.dart';
 import 'package:geogame/screens/settings/settings_screen.dart';
+import 'package:geogame/services/game_log_service.dart';
 import 'package:geogame/services/last_game_service.dart';
 import 'package:geogame/theme/app_theme.dart';
 import 'package:geogame/widgets/borderpath_widgets.dart';
@@ -55,6 +56,7 @@ void main() {
       ..devicePixelRatio = 1;
     addTearDown(t.view.reset);
     SharedPreferences.setMockInitialValues({});
+    GameLogService.debugResetLock();
     t.binding.defaultBinaryMessenger.setMockStreamHandler(
       const EventChannel('com.llfbandit.app_links/events'),
       MockStreamHandler.inline(onListen: (_, __) {}),

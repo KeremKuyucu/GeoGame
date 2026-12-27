@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/l10n/l10n.dart';
+import 'package:geogame/services/game_log_service.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/widgets/profile_view_widget.dart';
 import 'package:geogame/theme/app_theme.dart';
@@ -37,6 +38,8 @@ class LeaderboardController {
     }
     errorMessage = null;
     isOffline = false;
+
+    await GameLogService.syncBeforeReading();
 
     try {
       final response = await _supabase

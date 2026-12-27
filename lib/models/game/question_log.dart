@@ -11,6 +11,9 @@ class QuestionLog {
   final int scoreEarned;
   final DateTime playedAt;
 
+  /// Soruyu cevaplayan hesap; misafirken oynandıysa null.
+  final String? ownerId;
+
   const QuestionLog({
     required this.questionId,
     required this.gameType,
@@ -19,6 +22,7 @@ class QuestionLog {
     required this.wrongCount,
     required this.scoreEarned,
     required this.playedAt,
+    this.ownerId,
   });
 
   factory QuestionLog.create({
@@ -29,6 +33,7 @@ class QuestionLog {
     required int scoreEarned,
     DateTime? playedAt,
     String? questionId,
+    String? ownerId,
   }) {
     return QuestionLog(
       questionId: questionId ?? const Uuid().v4(),
@@ -38,6 +43,7 @@ class QuestionLog {
       wrongCount: wrongCount,
       scoreEarned: scoreEarned,
       playedAt: playedAt ?? DateTime.now().toUtc(),
+      ownerId: ownerId,
     );
   }
 
@@ -71,6 +77,7 @@ class QuestionLog {
           ? DateTime.tryParse(json['played_at'].toString())?.toUtc() ??
               DateTime.now().toUtc()
           : DateTime.now().toUtc(),
+      ownerId: json['owner_id'] as String?,
     );
   }
 
@@ -82,6 +89,7 @@ class QuestionLog {
         'wrong_count': wrongCount,
         'score_earned': scoreEarned,
         'played_at': playedAt.toIso8601String(),
+        if (ownerId != null) 'owner_id': ownerId,
       };
 
   Map<String, dynamic> toSupabasePayload(String userId) => {

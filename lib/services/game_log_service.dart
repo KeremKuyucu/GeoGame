@@ -17,11 +17,14 @@ abstract final class GameLogService {
 
   /// Eşzamanlı okuma/yazma çakışmalarını önleyen kilit
   static Future<void> _lock = Future.value();
-  static bool _isSyncing = false;
+  static Future<void>? _activeSync;
 
   /// Her test kendi sahte saatinde çalışır; sıra öncekine bağlı kalmasın.
   @visibleForTesting
-  static void debugResetLock() => _lock = Future.value();
+  static void debugResetLock() {
+    _lock = Future.value();
+    _activeSync = null;
+  }
 
   static Future<T> _synchronized<T>(Future<T> Function() action) {
     final completer = Completer<T>();
@@ -105,6 +108,7 @@ abstract final class GameLogService {
       wrongCount: finalWrongCount,
       scoreEarned: finalScoreEarned,
       playedAt: finalStartTime,
+      ownerId: _currentUserId,
     );
 
     await _synchronized(() async {
@@ -113,6 +117,21 @@ abstract final class GameLogService {
       rawList.add(jsonEncode(log.toJson()));
       await prefs.setStringList(_unsentLogsKey, rawList);
     });
+  }
+
+  static String? get _currentUserId {
+    try {
+      return AuthService.currentUserId;
+    } catch (_) {
+      return null; // Supabase başlatılamadı.
+    }
+  }
+
+  /// Çıkış yapmış bir hesabın bekleyen kaydı başka hesaba yazılmaz, sahibini
+  /// bekler. Misafirken oynananlar giriş yapan hesaba geçer.
+  static bool _belongsToCurrentUser(Map<String, dynamic> log) {
+    final owner = log['owner_id'];
+    return owner == null || owner == _currentUserId;
   }
 
   /// Yerelde bekleyen (henüz senkronize edilmemiş) toplam puanı hesaplar.
@@ -124,6 +143,7 @@ abstract final class GameLogService {
         int total = 0;
         for (final item in rawList) {
           final log = jsonDecode(item) as Map<String, dynamic>;
+          if (!_belongsToCurrentUser(log)) continue;
           total += (log['score_earned'] as num?)?.toInt() ?? 0;
         }
         return total;
@@ -199,14 +219,22 @@ abstract final class GameLogService {
   /// Toplu (Batch) sync: Bekleyen logları backend'e gönderir.
   /// Ağ isteği sırasında yeni soru logları eklense dahi veri kaybı oluşmaz;
   /// sadece başarıyla gönderilen ID'ler kuyruktan silinir.
-  static Future<void> syncPendingLogs() async {
-    if (_isSyncing) return;
+  ///
+  /// Gönderim sürerken yeniden çağrılırsa aynı gönderimin bitmesi beklenir.
+  static Future<void> syncPendingLogs() =>
+      _activeSync ??= _sync().whenComplete(() => _activeSync = null);
+
+  /// Profil ve sıralama okunmadan önce çağrılır: oyundan yeni çıkıldıysa eski
+  /// puan görünmesin. Bağlantı yavaşsa sayfa bekletilmez.
+  static Future<void> syncBeforeReading() => syncPendingLogs()
+      .timeout(const Duration(seconds: 4), onTimeout: () {});
+
+  static Future<void> _sync() async {
     if (!AuthService.isAuthenticated) return;
 
     final uid = AuthService.currentUserId;
     if (uid == null) return;
 
-    _isSyncing = true;
     try {
       // 1. Bekleyen logların güvenli anlık görüntüsünü al
       final List<QuestionLog> pendingBatch = await _synchronized(() async {
@@ -215,8 +243,10 @@ abstract final class GameLogService {
         final List<QuestionLog> logs = [];
         for (final item in rawList) {
           try {
-            logs.add(
-                QuestionLog.fromJson(jsonDecode(item) as Map<String, dynamic>));
+            final data = jsonDecode(item) as Map<String, dynamic>;
+            if (_belongsToCurrentUser(data)) {
+              logs.add(QuestionLog.fromJson(data));
+            }
           } catch (e) {
             debugPrint('⚠️ Bozuk log atlandı: $e');
           }
@@ -273,8 +303,6 @@ abstract final class GameLogService {
         message: e.toString(),
         stackTrace: stack,
       );
-    } finally {
-      _isSyncing = false;
     }
   }
 }
