@@ -210,20 +210,8 @@ class _FindMapGameState extends State<FindMapGame>
     final double currentScale = _scaleNotifier.value;
 
     // 1. ÖNCE MARKER KONTROLÜ (KÜÇÜK ÜLKELER)
-    Country? hitCountry;
-
-    for (var country in _controller.smallCountries) {
-      final center = _controller.transformedSmallCountryCenters[country.iso3];
-      if (center == null) continue;
-
-      // LocalPosition (2000x1000 space) ile merkez arasındaki mesafe
-      final distance = (details.localPosition - center).distance;
-
-      if (distance <= _hitBaseRadius / currentScale) {
-        hitCountry = country;
-        break;
-      }
-    }
+    Country? hitCountry = _controller.smallCountryAt(
+        details.localPosition, _hitBaseRadius / currentScale);
 
     // 2. NORMAL HARİTA KONTROLÜ
     // Marker bulunamadıysa ray-casting ile kontrol et

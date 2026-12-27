@@ -100,13 +100,26 @@ class FindMapGameController {
           smallCountries.add(country);
           // Merkez noktasını BİR KEZ hesapla ve sakla.
           // Bu, her karede (frame) hesaplama yapmayı önler.
-          smallCountryCenters[iso] = bounds.center;
+          smallCountryCenters[iso] = _mainIslandCenter(path);
         }
       } catch (_) {
         // Country.all içinde olmayan bir ISO kodu varsa (örn: disputed territories), atla.
         continue;
       }
     }
+  }
+
+  /// En büyük kara parçasının ortası. Bütün adaların ortası, Kiribati gibi
+  /// 180. meridyenin iki yanına yayılan ülkelerde başka bir kıtaya düşer.
+  static Offset _mainIslandCenter(Path path) {
+    var main = Rect.zero;
+    for (final metric in path.computeMetrics()) {
+      final bounds = metric.extractPath(0, metric.length).getBounds();
+      if (bounds.width * bounds.height > main.width * main.height) {
+        main = bounds;
+      }
+    }
+    return main.isEmpty ? path.getBounds().center : main.center;
   }
 
   void startNewRound() {
@@ -116,6 +129,10 @@ class FindMapGameController {
     final possibleTargets = Country.activePool
         .where((c) => countryPaths.containsKey(c.iso3))
         .toList();
+    // Az önce bulunan ülke art arda sorulmasın.
+    if (possibleTargets.length > 1) {
+      possibleTargets.removeWhere((c) => c.iso3 == targetCountry?.iso3);
+    }
 
     if (possibleTargets.isEmpty) {
       // Fallback
@@ -210,6 +227,22 @@ class FindMapGameController {
     return Offset(pointVec.x, pointVec.y);
   }
 
+  /// İşareti [point] noktasına en yakın küçük ülke; [radius] içinde yoksa null.
+  Country? smallCountryAt(Offset point, double radius) {
+    Country? nearest;
+    var nearestDistance = radius;
+    for (final country in smallCountries) {
+      final center = transformedSmallCountryCenters[country.iso3];
+      if (center == null) continue;
+      final distance = (point - center).distance;
+      if (distance <= nearestDistance) {
+        nearest = country;
+        nearestDistance = distance;
+      }
+    }
+    return nearest;
+  }
+
   /// Tıklanan konumu kontrol eder ve ülkeyi döner (Normal Path Hit Test)
   Country? handleTap(Offset localPosition) {
     try {
@@ -244,6 +277,8 @@ class FindMapGameController {
       final result = GameSession.current.submitCorrect(
         customScore: hintUsed ? 0 : null,
       );
+      // Kayıt beklenirken eski soru ekranda kalıp ikinci kez puan vermesin.
+      startNewRound();
 
       await GameLogService.logQuestion(
         gameType: 'findmap',
@@ -252,7 +287,6 @@ class FindMapGameController {
         result: result,
       );
     }
-    startNewRound();
   }
 
   void handleWrongAnswer() {
