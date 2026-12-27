@@ -177,6 +177,43 @@ void main() {
     expect(find.text('Doğru: 58'), findsNothing);
   });
 
+  testWidgets('Profil: kaydırmayı ağırlaştıran bulanıklık yok, açık satır kalır',
+      (t) async {
+    await open(
+      t,
+      const Scaffold(
+        body: ProfileViewWidget(
+          name: 'GeoGame',
+          avatarUrl: '',
+          totalScore: 2100,
+          stats: {
+            'flag_correct': 58,
+            'flag_wrong': 9,
+            'country_stats': {
+              'TUR': {'score': 10, 'correct': 3, 'wrong': 1},
+            },
+          },
+        ),
+      ),
+    );
+    expect(find.byType(BackdropFilter), findsNothing);
+    await t.ensureVisible(find.text('Bayrak Avı'));
+    await t.tap(find.text('Bayrak Avı'));
+    await settle(t);
+    expect(find.text('Doğru: 58'), findsOneWidget);
+
+    // Sekme değişip dönünce satır açık kalır.
+    await t.ensureVisible(find.byIcon(Icons.public_rounded).last);
+    await t.tap(find.byIcon(Icons.public_rounded).last);
+    await settle(t);
+    expect(find.text('Doğru: 58'), findsNothing);
+    expect(find.byType(BackdropFilter), findsNothing);
+    await t.tap(find.byIcon(Icons.sports_esports_rounded));
+    await settle(t);
+    expect(find.text('Doğru: 58'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
   group('Lobi: başarı bilgisi', () {
     setUp(() => LastGameService.notifier.value = GameType.flag);
     tearDown(() {

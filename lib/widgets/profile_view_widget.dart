@@ -1,4 +1,3 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:geogame/models/countries.dart';
 import 'package:geogame/models/game_metadata.dart';
@@ -199,99 +198,93 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
           ),
         ],
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppRadius.xl),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
-          child: Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppRadius.xl),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: isDark
-                    ? [
-                        const Color(0xFF38146E).withValues(alpha: 0.90),
-                        const Color(0xFF1B1138).withValues(alpha: 0.95),
-                        const Color(0xFF100B22).withValues(alpha: 0.98),
-                      ]
-                    : [
-                        AppColors.primary,
-                        AppColors.violet,
-                        const Color(0xFF9038FF),
-                      ],
-              ),
-              border: Border.all(
-                color: Colors.white.withValues(alpha: isDark ? 0.15 : 0.35),
-                width: 1.2,
-              ),
-            ),
-            child: Row(
-              children: [
-                // Avatar & Parıldayan Çerçeve
-                Hero(
-                  tag: 'profile_avatar',
-                  child: Container(
-                    padding: const EdgeInsets.all(3),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.white.withValues(alpha: 0.30),
-                    ),
-                    child: CircleAvatar(
-                      radius: 36,
-                      backgroundImage: widget.avatarUrl.isNotEmpty
-                          ? NetworkImage(widget.avatarUrl)
-                          : null,
-                      onBackgroundImageError: widget.avatarUrl.isNotEmpty
-                          ? (_, __) {}
-                          : null,
-                      backgroundColor: isDark
-                          ? const Color(0xFF261845)
-                          : Colors.white,
-                      child: widget.avatarUrl.isEmpty
-                          ? Icon(
-                              Icons.person_rounded,
-                              size: 38,
-                              color: isDark ? Colors.white70 : AppColors.primary,
-                            )
-                          : null,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 16),
-
-                // İsim & Puan
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        widget.name.trim().isNotEmpty
-                            ? widget.name
-                            : context.l10n.settingsGuest,
-                        style: const TextStyle(
-                          fontFamily: AppFont.heading,
-                          fontSize: AppFont.xl,
-                          fontWeight: FontWeight.w900,
-                          color: Colors.white,
-                          letterSpacing: 0.4,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                        maxLines: 1,
-                      ),
-                      const SizedBox(height: 10),
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
-                        child: _buildTotalScoreBadge(),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+      child: Container(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: isDark
+                ? [
+                    const Color(0xFF38146E).withValues(alpha: 0.90),
+                    const Color(0xFF1B1138).withValues(alpha: 0.95),
+                    const Color(0xFF100B22).withValues(alpha: 0.98),
+                  ]
+                : [
+                    AppColors.primary,
+                    AppColors.violet,
+                    const Color(0xFF9038FF),
+                  ],
           ),
+          border: Border.all(
+            color: Colors.white.withValues(alpha: isDark ? 0.15 : 0.35),
+            width: 1.2,
+          ),
+        ),
+        child: Row(
+          children: [
+            // Avatar & Parıldayan Çerçeve
+            Hero(
+              tag: 'profile_avatar',
+              child: Container(
+                padding: const EdgeInsets.all(3),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white.withValues(alpha: 0.30),
+                ),
+                child: CircleAvatar(
+                  radius: 36,
+                  backgroundImage: widget.avatarUrl.isNotEmpty
+                      ? NetworkImage(widget.avatarUrl)
+                      : null,
+                  onBackgroundImageError: widget.avatarUrl.isNotEmpty
+                      ? (_, __) {}
+                      : null,
+                  backgroundColor: isDark
+                      ? const Color(0xFF261845)
+                      : Colors.white,
+                  child: widget.avatarUrl.isEmpty
+                      ? Icon(
+                          Icons.person_rounded,
+                          size: 38,
+                          color: isDark ? Colors.white70 : AppColors.primary,
+                        )
+                      : null,
+                ),
+              ),
+            ),
+            const SizedBox(width: 16),
+
+            // İsim & Puan
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    widget.name.trim().isNotEmpty
+                        ? widget.name
+                        : context.l10n.settingsGuest,
+                    style: const TextStyle(
+                      fontFamily: AppFont.heading,
+                      fontSize: AppFont.xl,
+                      fontWeight: FontWeight.w900,
+                      color: Colors.white,
+                      letterSpacing: 0.4,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                  ),
+                  const SizedBox(height: 10),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: _buildTotalScoreBadge(),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -403,52 +396,46 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
           ),
         ],
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-          child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 6.0),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppRadius.lg),
-              color: isDark
-                  ? AppColors.surfaceDark.withValues(alpha: 0.85)
-                  : Colors.white.withValues(alpha: 0.88),
-              border: Border.all(
-                color: isDark
-                    ? Colors.white.withValues(alpha: 0.09)
-                    : Colors.white.withValues(alpha: 0.8),
-                width: 1.2,
-              ),
-            ),
-            child: Column(
-              children: [
-                Icon(icon, color: color, size: 20),
-                const SizedBox(height: 6),
-                Text(
-                  value,
-                  style: TextStyle(
-                    fontSize: AppFont.md,
-                    fontWeight: FontWeight.w900,
-                    color: isDark ? Colors.white : Colors.black87,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: AppFont.xs,
-                    color: isDark ? Colors.grey.shade400 : Colors.grey.shade600,
-                    fontWeight: FontWeight.w600,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            ),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 6.0),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          color: isDark
+              ? AppColors.surfaceDark.withValues(alpha: 0.85)
+              : Colors.white.withValues(alpha: 0.88),
+          border: Border.all(
+            color: isDark
+                ? Colors.white.withValues(alpha: 0.09)
+                : Colors.white.withValues(alpha: 0.8),
+            width: 1.2,
           ),
+        ),
+        child: Column(
+          children: [
+            Icon(icon, color: color, size: 20),
+            const SizedBox(height: 6),
+            Text(
+              value,
+              style: TextStyle(
+                fontSize: AppFont.md,
+                fontWeight: FontWeight.w900,
+                color: isDark ? Colors.white : Colors.black87,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            const SizedBox(height: 2),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: AppFont.xs,
+                color: isDark ? Colors.grey.shade400 : Colors.grey.shade600,
+                fontWeight: FontWeight.w600,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
         ),
       ),
     );
@@ -567,221 +554,57 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
           ),
         ],
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppRadius.xl),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-          child: Container(
-            padding: const EdgeInsets.all(20.0),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppRadius.xl),
-              color: isDark
-                  ? AppColors.surfaceDark.withValues(alpha: 0.85)
-                  : Colors.white.withValues(alpha: 0.90),
-              border: Border.all(
-                color: isDark
-                    ? Colors.white.withValues(alpha: 0.09)
-                    : Colors.white.withValues(alpha: 0.8),
-                width: 1.2,
+      child: Container(
+        padding: const EdgeInsets.all(20.0),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+          color: isDark
+              ? AppColors.surfaceDark.withValues(alpha: 0.85)
+              : Colors.white.withValues(alpha: 0.90),
+          border: Border.all(
+            color: isDark
+                ? Colors.white.withValues(alpha: 0.09)
+                : Colors.white.withValues(alpha: 0.8),
+            width: 1.2,
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              context.l10n.profileStatsTitle,
+              style: TextStyle(
+                color: isDark ? Colors.white : AppColors.ink,
+                fontFamily: AppFont.heading,
+                fontSize: AppFont.lg,
+                fontWeight: FontWeight.w900,
               ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  context.l10n.profileStatsTitle,
-                  style: TextStyle(
-                    color: isDark ? Colors.white : AppColors.ink,
-                    fontFamily: AppFont.heading,
-                    fontSize: AppFont.lg,
-                    fontWeight: FontWeight.w900,
+            const SizedBox(height: 12),
+            ...GameType.values.map((type) {
+              final isLast = type == GameType.values.last;
+
+              return Column(
+                children: [
+                  _ModeStatRow(
+                    type: type,
+                    stats: widget.stats,
+                    expandedModes: _expandedModes,
                   ),
-                ),
-                const SizedBox(height: 12),
-                ...GameType.values.map((type) {
-                  final isLast = type == GameType.values.last;
-
-                  return Column(
-                    children: [
-                      _buildSection(type, isDark),
-                      if (!isLast)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 4.0),
-                          child: Divider(
-                            color: isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.06),
-                            height: 1,
-                          ),
-                        ),
-                    ],
-                  );
-                }),
-              ],
-            ),
-          ),
+                  if (!isLast)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4.0),
+                      child: Divider(
+                        color: isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.06),
+                        height: 1,
+                      ),
+                    ),
+                ],
+              );
+            }),
+          ],
         ),
       ),
-    );
-  }
-
-  /// Oyun modu satırı: puan, başarı çubuğu ve yüzde.
-  /// Doğru ve yanlış sayıları satıra dokununca açılır.
-  Widget _buildSection(GameType type, bool isDark) {
-    final prefix = type.key;
-    final color = type.accent(isDark);
-    final int score = (widget.stats['score_$prefix'] ?? 0).toInt();
-    final int correct = (widget.stats['${prefix}_correct'] ?? 0).toInt();
-    final int wrong = (widget.stats['${prefix}_wrong'] ?? 0).toInt();
-    final int total = correct + wrong;
-    final double successRate = total > 0 ? (correct / total) : 0.0;
-    final bool isExpanded = _expandedModes.contains(type);
-    final Color muted = isDark ? Colors.grey.shade400 : Colors.grey.shade700;
-
-    return Semantics(
-      button: true,
-      expanded: isExpanded,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(AppRadius.md),
-        onTap: () => setState(() {
-          if (!_expandedModes.remove(type)) _expandedModes.add(type);
-        }),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(AppRadius.md),
-                ),
-                child: Icon(type.icon, color: color, size: 20),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            GameMetadata.of(type).title(context.l10n),
-                            style: TextStyle(
-                              color: isDark ? Colors.white : AppColors.ink,
-                              fontSize: AppFont.sm,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        // Büyük yazıda puan küçülür, oyun adına yer kalır.
-                        ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 150),
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              '${formatNumber(context, score)} ${context.l10n.leaderboardScore}',
-                              style: TextStyle(
-                                color: isDark ? Colors.white : AppColors.ink,
-                                fontSize: AppFont.sm,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(AppRadius.sm),
-                            child: LinearProgressIndicator(
-                              value: successRate,
-                              backgroundColor: isDark
-                                  ? Colors.white.withValues(alpha: 0.10)
-                                  : Colors.grey.shade200,
-                              valueColor: AlwaysStoppedAnimation<Color>(color),
-                              minHeight: 6,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Text(
-                          formatPercent(context, successRate * 100, digits: 0),
-                          style: TextStyle(
-                            color: muted,
-                            fontSize: AppFont.xs,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ],
-                    ),
-                    AnimatedSize(
-                      duration: const Duration(milliseconds: 180),
-                      curve: Curves.easeOut,
-                      alignment: Alignment.topCenter,
-                      child: isExpanded
-                          ? Padding(
-                              padding: const EdgeInsets.only(top: 8),
-                              child: Wrap(
-                                spacing: 16,
-                                runSpacing: 4,
-                                children: [
-                                  _buildCount(
-                                    icon: Icons.check_rounded,
-                                    label:
-                                        context.l10n.profileCorrectLabel(correct),
-                                    color: AppColors.successOn(isDark),
-                                  ),
-                                  _buildCount(
-                                    icon: Icons.close_rounded,
-                                    label: context.l10n.profileWrongLabel(wrong),
-                                    color: AppColors.dangerOn(isDark),
-                                  ),
-                                ],
-                              ),
-                            )
-                          : const SizedBox(width: double.infinity),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 6),
-              AnimatedRotation(
-                turns: isExpanded ? 0.5 : 0,
-                duration: const Duration(milliseconds: 180),
-                child: Icon(Icons.expand_more_rounded, size: 20, color: muted),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  /// Doğru veya yanlış sayısı: ikon ve yazı.
-  Widget _buildCount({
-    required IconData icon,
-    required String label,
-    required Color color,
-  }) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 14, color: color),
-        const SizedBox(width: 4),
-        Text(
-          label,
-          style: TextStyle(
-            color: color,
-            fontSize: AppFont.xs,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      ],
     );
   }
 
@@ -911,145 +734,139 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
               ),
             ],
           ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(AppRadius.xl),
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-              child: Container(
-                padding: const EdgeInsets.all(18.0),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(AppRadius.xl),
-                  color: isDark
-                      ? AppColors.surfaceDark.withValues(alpha: 0.85)
-                      : Colors.white.withValues(alpha: 0.90),
-                  border: Border.all(
-                    color: isDark
-                        ? Colors.white.withValues(alpha: 0.09)
-                        : Colors.white.withValues(alpha: 0.8),
-                    width: 1.2,
+          child: Container(
+            padding: const EdgeInsets.all(18.0),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppRadius.xl),
+              color: isDark
+                  ? AppColors.surfaceDark.withValues(alpha: 0.85)
+                  : Colors.white.withValues(alpha: 0.90),
+              border: Border.all(
+                color: isDark
+                    ? Colors.white.withValues(alpha: 0.09)
+                    : Colors.white.withValues(alpha: 0.8),
+                width: 1.2,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${context.l10n.profileAllCountries} (${filteredList.length})',
+                  style: TextStyle(
+                    fontSize: AppFont.md,
+                    fontWeight: FontWeight.w900,
+                    color: isDark ? Colors.white : Colors.black87,
                   ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '${context.l10n.profileAllCountries} (${filteredList.length})',
-                      style: TextStyle(
-                        fontSize: AppFont.md,
-                        fontWeight: FontWeight.w900,
-                        color: isDark ? Colors.white : Colors.black87,
+                const SizedBox(height: 14),
+
+                // Arama Girişi
+                TextField(
+                  controller: _searchController,
+                  decoration: InputDecoration(
+                    hintText: context.l10n.profileSearchCountry,
+                    hintStyle: TextStyle(
+                      fontSize: AppFont.sm,
+                      color: isDark
+                          ? Colors.grey.shade500
+                          : Colors.grey.shade400,
+                    ),
+                    prefixIcon: const Icon(
+                      Icons.search_rounded,
+                      size: 20,
+                      color: AppColors.violet,
+                    ),
+                    suffixIcon: _searchQuery.isNotEmpty
+                        ? IconButton(
+                            icon: const Icon(Icons.clear_rounded, size: 18),
+                            onPressed: () {
+                              _searchController.clear();
+                              setState(() => _searchQuery = '');
+                            },
+                          )
+                        : null,
+                    isDense: true,
+                    filled: true,
+                    fillColor: isDark
+                        ? Colors.black26
+                        : Colors.grey.shade100,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(AppRadius.lg),
+                      borderSide: BorderSide.none,
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(AppRadius.lg),
+                      borderSide: const BorderSide(
+                        color: AppColors.violet,
+                        width: 1.5,
                       ),
                     ),
-                    const SizedBox(height: 14),
-
-                    // Arama Girişi
-                    TextField(
-                      controller: _searchController,
-                      decoration: InputDecoration(
-                        hintText: context.l10n.profileSearchCountry,
-                        hintStyle: TextStyle(
-                          fontSize: AppFont.sm,
-                          color: isDark
-                              ? Colors.grey.shade500
-                              : Colors.grey.shade400,
-                        ),
-                        prefixIcon: const Icon(
-                          Icons.search_rounded,
-                          size: 20,
-                          color: AppColors.violet,
-                        ),
-                        suffixIcon: _searchQuery.isNotEmpty
-                            ? IconButton(
-                                icon: const Icon(Icons.clear_rounded, size: 18),
-                                onPressed: () {
-                                  _searchController.clear();
-                                  setState(() => _searchQuery = '');
-                                },
-                              )
-                            : null,
-                        isDense: true,
-                        filled: true,
-                        fillColor: isDark
-                            ? Colors.black26
-                            : Colors.grey.shade100,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(AppRadius.lg),
-                          borderSide: BorderSide.none,
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(AppRadius.lg),
-                          borderSide: const BorderSide(
-                            color: AppColors.violet,
-                            width: 1.5,
-                          ),
-                        ),
-                      ),
-                      onChanged: (val) => setState(() => _searchQuery = val),
-                    ),
-                    const SizedBox(height: 12),
-
-                    // Sıralama Çipleri
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        children: [
-                          _buildSortChip(
-                            'score',
-                            context.l10n.leaderboardScore,
-                          ),
-                          const SizedBox(width: 6),
-                          _buildSortChip(
-                            'correct',
-                            context.l10n.profileTotalCorrect,
-                          ),
-                          const SizedBox(width: 6),
-                          _buildSortChip(
-                            'wrong',
-                            context.l10n.profileTotalWrong,
-                          ),
-                          const SizedBox(width: 6),
-                          _buildSortChip('name', 'A-Z'),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-
-                    // Ülke Listesi
-                    if (filteredList.isEmpty)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 24.0),
-                        child: Center(
-                          child: Text(
-                            context.l10n.profileNoCountryStats,
-                            style: TextStyle(
-                              color: isDark
-                                  ? Colors.grey.shade400
-                                  : Colors.grey.shade600,
-                            ),
-                          ),
-                        ),
-                      )
-                    else
-                      ListView.separated(
-                        shrinkWrap: true,
-                        // Verilmezse AppBar yüksekliği kadar boşluk ekler.
-                        padding: EdgeInsets.zero,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: filteredList.length,
-                        separatorBuilder: (_, __) => Divider(
-                          height: 1,
-                          color: isDark
-                              ? Colors.white.withValues(alpha: 0.06)
-                              : Colors.black.withValues(alpha: 0.06),
-                        ),
-                        itemBuilder: (context, index) {
-                          final item = filteredList[index];
-                          return _buildCountryTile(item, isDark);
-                        },
-                      ),
-                  ],
+                  ),
+                  onChanged: (val) => setState(() => _searchQuery = val),
                 ),
-              ),
+                const SizedBox(height: 12),
+
+                // Sıralama Çipleri
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      _buildSortChip(
+                        'score',
+                        context.l10n.leaderboardScore,
+                      ),
+                      const SizedBox(width: 6),
+                      _buildSortChip(
+                        'correct',
+                        context.l10n.profileTotalCorrect,
+                      ),
+                      const SizedBox(width: 6),
+                      _buildSortChip(
+                        'wrong',
+                        context.l10n.profileTotalWrong,
+                      ),
+                      const SizedBox(width: 6),
+                      _buildSortChip('name', 'A-Z'),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 14),
+
+                // Ülke Listesi
+                if (filteredList.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 24.0),
+                    child: Center(
+                      child: Text(
+                        context.l10n.profileNoCountryStats,
+                        style: TextStyle(
+                          color: isDark
+                              ? Colors.grey.shade400
+                              : Colors.grey.shade600,
+                        ),
+                      ),
+                    ),
+                  )
+                else
+                  ListView.separated(
+                    shrinkWrap: true,
+                    // Verilmezse AppBar yüksekliği kadar boşluk ekler.
+                    padding: EdgeInsets.zero,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: filteredList.length,
+                    separatorBuilder: (_, __) => Divider(
+                      height: 1,
+                      color: isDark
+                          ? Colors.white.withValues(alpha: 0.06)
+                          : Colors.black.withValues(alpha: 0.06),
+                    ),
+                    itemBuilder: (context, index) {
+                      final item = filteredList[index];
+                      return _buildCountryTile(item, isDark);
+                    },
+                  ),
+              ],
             ),
           ),
         ),
@@ -1077,122 +894,118 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
           ),
         ],
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppRadius.xl),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-          child: Container(
-            padding: const EdgeInsets.all(18.0),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppRadius.xl),
-              color: isDark
-                  ? AppColors.surfaceDark.withValues(alpha: 0.85)
-                  : Colors.white.withValues(alpha: 0.90),
-              border: Border.all(
-                color: isDark
-                    ? Colors.white.withValues(alpha: 0.09)
-                    : Colors.white.withValues(alpha: 0.8),
-                width: 1.2,
-              ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+      child: Container(
+        padding: const EdgeInsets.all(18.0),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+          color: isDark
+              ? AppColors.surfaceDark.withValues(alpha: 0.85)
+              : Colors.white.withValues(alpha: 0.90),
+          border: Border.all(
+            color: isDark
+                ? Colors.white.withValues(alpha: 0.09)
+                : Colors.white.withValues(alpha: 0.8),
+            width: 1.2,
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
               children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(6),
-                      decoration: BoxDecoration(
-                        color: iconColor.withValues(alpha: 0.16),
-                        borderRadius: BorderRadius.circular(AppRadius.md),
-                      ),
-                      child: Icon(icon, color: iconColor, size: 20),
-                    ),
-                    const SizedBox(width: 10),
-                    Text(
-                      title,
-                      style: TextStyle(
-                        fontSize: AppFont.md,
-                        fontWeight: FontWeight.w900,
-                        color: isDark ? Colors.white : Colors.black87,
-                      ),
-                    ),
-                  ],
+                Container(
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(
+                    color: iconColor.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
+                  ),
+                  child: Icon(icon, color: iconColor, size: 20),
                 ),
-                const SizedBox(height: 14),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: items.map((c) {
-                      return Container(
-                        width: 135,
-                        margin: const EdgeInsets.only(right: 10),
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: isDark
-                              ? (isWeakSection
-                                  ? AppColors.dangerBright.withValues(alpha: 0.12)
-                                  : AppColors.primary.withValues(alpha: 0.14))
-                              : (isWeakSection
-                                  ? const Color(0xFFFFEBEE)
-                                  : const Color(0xFFF3E8FF)),
-                          borderRadius: BorderRadius.circular(AppRadius.lg),
-                          border: Border.all(
-                            color: isWeakSection
-                                ? AppColors.dangerBright.withValues(alpha: 0.35)
-                                : AppColors.violet.withValues(alpha: 0.35),
-                          ),
-                        ),
-                        child: Column(
-                          children: [
-                            Text(
-                              c.flagEmoji.isNotEmpty ? c.flagEmoji : '🌐',
-                              style: const TextStyle(fontSize: AppFont.xxl),
-                            ),
-                            const SizedBox(height: 6),
-                            Text(
-                              c.name,
-                              style: const TextStyle(
-                                fontSize: AppFont.xs,
-                                fontWeight: FontWeight.bold,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              textAlign: TextAlign.center,
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              isWeakSection
-                                  ? '${formatNumber(context, c.wrong)} ${context.l10n.profileTotalWrong}'
-                                  : '${formatNumber(context, c.score)} ${context.l10n.leaderboardScore}',
-                              style: TextStyle(
-                                fontSize: AppFont.xs,
-                                fontWeight: FontWeight.w800,
-                                color: isWeakSection
-                                    ? AppColors.dangerOn(isDark)
-                                    : AppColors.accent(isDark),
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              '${formatPercent(context, c.accuracy, digits: 0)} ${context.l10n.profileAccuracy}',
-                              style: TextStyle(
-                                fontSize: AppFont.xs,
-                                fontWeight: FontWeight.w600,
-                                color: isDark
-                                    ? Colors.grey.shade400
-                                    : Colors.grey.shade600,
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
-                    }).toList(),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: AppFont.md,
+                      fontWeight: FontWeight.w900,
+                      color: isDark ? Colors.white : Colors.black87,
+                    ),
                   ),
                 ),
               ],
             ),
-          ),
+            const SizedBox(height: 14),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: items.map((c) {
+                  return Container(
+                    width: 135,
+                    margin: const EdgeInsets.only(right: 10),
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: isDark
+                          ? (isWeakSection
+                              ? AppColors.dangerBright.withValues(alpha: 0.12)
+                              : AppColors.primary.withValues(alpha: 0.14))
+                          : (isWeakSection
+                              ? const Color(0xFFFFEBEE)
+                              : const Color(0xFFF3E8FF)),
+                      borderRadius: BorderRadius.circular(AppRadius.lg),
+                      border: Border.all(
+                        color: isWeakSection
+                            ? AppColors.dangerBright.withValues(alpha: 0.35)
+                            : AppColors.violet.withValues(alpha: 0.35),
+                      ),
+                    ),
+                    child: Column(
+                      children: [
+                        Text(
+                          c.flagEmoji.isNotEmpty ? c.flagEmoji : '🌐',
+                          style: const TextStyle(fontSize: AppFont.xxl),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          c.name,
+                          style: const TextStyle(
+                            fontSize: AppFont.xs,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          isWeakSection
+                              ? '${formatNumber(context, c.wrong)} ${context.l10n.profileTotalWrong}'
+                              : '${formatNumber(context, c.score)} ${context.l10n.leaderboardScore}',
+                          style: TextStyle(
+                            fontSize: AppFont.xs,
+                            fontWeight: FontWeight.w800,
+                            color: isWeakSection
+                                ? AppColors.dangerOn(isDark)
+                                : AppColors.accent(isDark),
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          '${formatPercent(context, c.accuracy, digits: 0)} ${context.l10n.profileAccuracy}',
+                          style: TextStyle(
+                            fontSize: AppFont.xs,
+                            fontWeight: FontWeight.w600,
+                            color: isDark
+                                ? Colors.grey.shade400
+                                : Colors.grey.shade600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }).toList(),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -1275,12 +1088,12 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
                 Wrap(
                   spacing: 12,
                   children: [
-                    _buildCount(
+                    _CountLabel(
                       icon: Icons.check_rounded,
                       label: '${item.correct}',
                       color: AppColors.successOn(isDark),
                     ),
-                    _buildCount(
+                    _CountLabel(
                       icon: Icons.close_rounded,
                       label: '${item.wrong}',
                       color: AppColors.dangerOn(isDark),
@@ -1310,6 +1123,200 @@ class _ProfileViewWidgetState extends State<ProfileViewWidget> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Oyun modu satırı: puan, başarı çubuğu ve yüzde.
+/// Doğru ve yanlış sayıları satıra dokununca açılır.
+/// Ayrı widget: açılıp kapanırken yalnızca bu satır yeniden kurulur.
+class _ModeStatRow extends StatefulWidget {
+  final GameType type;
+  final Map<String, dynamic> stats;
+
+  /// Açık satırlar; sekme değişip dönünce de açık kalsınlar diye sayfada durur.
+  final Set<GameType> expandedModes;
+
+  const _ModeStatRow({
+    required this.type,
+    required this.stats,
+    required this.expandedModes,
+  });
+
+  @override
+  State<_ModeStatRow> createState() => _ModeStatRowState();
+}
+
+class _ModeStatRowState extends State<_ModeStatRow> {
+  @override
+  Widget build(BuildContext context) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final GameType type = widget.type;
+    final prefix = type.key;
+    final color = type.accent(isDark);
+    final int score = (widget.stats['score_$prefix'] ?? 0).toInt();
+    final int correct = (widget.stats['${prefix}_correct'] ?? 0).toInt();
+    final int wrong = (widget.stats['${prefix}_wrong'] ?? 0).toInt();
+    final int total = correct + wrong;
+    final double successRate = total > 0 ? (correct / total) : 0.0;
+    final bool isExpanded = widget.expandedModes.contains(type);
+    final Color muted = isDark ? Colors.grey.shade400 : Colors.grey.shade700;
+
+    return Semantics(
+      button: true,
+      expanded: isExpanded,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        onTap: () => setState(() {
+          if (!widget.expandedModes.remove(type)) widget.expandedModes.add(type);
+        }),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
+                ),
+                child: Icon(type.icon, color: color, size: 20),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            GameMetadata.of(type).title(context.l10n),
+                            style: TextStyle(
+                              color: isDark ? Colors.white : AppColors.ink,
+                              fontSize: AppFont.sm,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        // Büyük yazıda puan küçülür, oyun adına yer kalır.
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 150),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              '${formatNumber(context, score)} ${context.l10n.leaderboardScore}',
+                              style: TextStyle(
+                                color: isDark ? Colors.white : AppColors.ink,
+                                fontSize: AppFont.sm,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(AppRadius.sm),
+                            child: LinearProgressIndicator(
+                              value: successRate,
+                              backgroundColor: isDark
+                                  ? Colors.white.withValues(alpha: 0.10)
+                                  : Colors.grey.shade200,
+                              valueColor: AlwaysStoppedAnimation<Color>(color),
+                              minHeight: 6,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Text(
+                          formatPercent(context, successRate * 100, digits: 0),
+                          style: TextStyle(
+                            color: muted,
+                            fontSize: AppFont.xs,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                    AnimatedSize(
+                      duration: const Duration(milliseconds: 180),
+                      curve: Curves.easeOut,
+                      alignment: Alignment.topCenter,
+                      child: isExpanded
+                          ? Padding(
+                              padding: const EdgeInsets.only(top: 8),
+                              child: Wrap(
+                                spacing: 16,
+                                runSpacing: 4,
+                                children: [
+                                  _CountLabel(
+                                    icon: Icons.check_rounded,
+                                    label:
+                                        context.l10n.profileCorrectLabel(correct),
+                                    color: AppColors.successOn(isDark),
+                                  ),
+                                  _CountLabel(
+                                    icon: Icons.close_rounded,
+                                    label: context.l10n.profileWrongLabel(wrong),
+                                    color: AppColors.dangerOn(isDark),
+                                  ),
+                                ],
+                              ),
+                            )
+                          : const SizedBox(width: double.infinity),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 6),
+              AnimatedRotation(
+                turns: isExpanded ? 0.5 : 0,
+                duration: const Duration(milliseconds: 180),
+                child: Icon(Icons.expand_more_rounded, size: 20, color: muted),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Doğru veya yanlış sayısı: ikon ve yazı.
+class _CountLabel extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final Color color;
+
+  const _CountLabel({
+    required this.icon,
+    required this.label,
+    required this.color,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 14, color: color),
+        const SizedBox(width: 4),
+        Text(
+          label,
+          style: TextStyle(
+            color: color,
+            fontSize: AppFont.xs,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
     );
   }
 }
