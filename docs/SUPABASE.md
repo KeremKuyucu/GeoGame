@@ -30,7 +30,7 @@ flowchart LR
 4. **Views (`security_invoker = 'on'`):**
    * `leaderboard_v2` — Powers the Global Leaderboard (`LeaderboardController`, top 100 by rank).
    * `user_profile_detail` — Powers the Player Profile & Country Mastery stats (`ProfilesController`).
-5. **Feedback (`FeedbackDialog`):** Authenticated users can insert feedback entries into `public.feedbacks`.
+5. **Feedback (`FeedbackDialog`):** Authenticated users can insert bug reports and suggestions into `public.feedbacks`. The type is prefixed to `sebep` (`[Hata]` / `[Öneri]`), and app version, platform and language are appended to `message`.
 
 ---
 

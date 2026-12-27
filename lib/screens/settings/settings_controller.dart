@@ -189,9 +189,32 @@ class SettingsController {
   Future<void> openWebsite() => launchURL('https://geogame.kuyucu.dev');
   Future<void> openGitHub() => launchURL('https://github.com/KeremKuyucu/GeoGame');
 
+  /// Bildirim göndermek oturum ister. Kullanıcı boşuna yazmasın diye giriş,
+  /// form açılmadan önce kontrol edilir.
   void showFeedbackDialog(BuildContext context) {
+    if (!isAuthenticated) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(context.l10n.authLoginRequired),
+            behavior: SnackBarBehavior.floating,
+            persist: false,
+            action: SnackBarAction(
+              label: context.l10n.authLogin,
+              onPressed: () {
+                if (context.mounted) navigateToAuth(context);
+              },
+            ),
+          ),
+        );
+      return;
+    }
+
     showDialog(
       context: context,
+      // Yanlışlıkla dışarı dokununca yazılanlar silinmesin.
+      barrierDismissible: false,
       builder: (BuildContext context) => const FeedbackDialog(),
     );
   }
