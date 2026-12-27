@@ -25,6 +25,29 @@ void main() {
     expect(find.byType(CapitalQuestion), findsOneWidget);
   });
 
+  testWidgets('Komşu Değildir: küçük kıtada aynı ülke art arda sorulmaz',
+      (t) async {
+    // Kuzey Amerika'da en az üç kara komşusu olan yalnız üç ülke var.
+    await openGame(
+      t,
+      GameType.notneighbor,
+      filter: GameFilter(
+        southAmerica: false,
+        asia: false,
+        africa: false,
+        europe: false,
+        oceania: false,
+        antarctic: false,
+      ),
+    );
+    for (var i = 0; i < 100; i++) {
+      final previous = GameService.neighborSubject.iso3;
+      await GameService.startNewRound();
+      expect(GameService.neighborSubject.iso3, isNot(previous));
+    }
+    await settle(t, 2);
+  });
+
   group('Mesafe', () {
     testWidgets('aynı adı taşıyan iki ülkeden seçilen sayılır', (t) async {
       // Fransızcada iki Saint-Martin var.

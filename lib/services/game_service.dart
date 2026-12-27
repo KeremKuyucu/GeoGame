@@ -227,12 +227,20 @@ class GameService {
 
   static void _startNeighborRound() {
     final universe = _universe;
-    final avoid = _recentNeighborSubjects.toSet();
+    var subjects =
+        QuestionFactory.neighborSubjects(Country.activePool, universe);
     // Okyanusya gibi kara komşusu az havuzlarda tüm ülkelerden sorulur.
+    if (subjects.isEmpty) {
+      subjects = QuestionFactory.neighborSubjects(universe, universe);
+    }
+    // Küçük havuzda hepsi yakın zamanda sorulmuştur; yalnız son yarısından
+    // kaçınılır ki aynı ülke art arda gelmesin.
+    final recent = _recentNeighborSubjects.reversed
+        .where((iso3) => subjects.any((c) => c.iso3 == iso3))
+        .take(subjects.length ~/ 2);
     final question = QuestionFactory.notNeighbor(
-            Country.activePool, universe, _random.nextInt, avoid: avoid) ??
-        QuestionFactory.notNeighbor(universe, universe, _random.nextInt,
-            avoid: avoid);
+        subjects, universe, _random.nextInt,
+        avoid: recent.toSet());
     if (question == null) return;
 
     neighborSubject = question.subject;

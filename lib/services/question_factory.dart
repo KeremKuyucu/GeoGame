@@ -86,6 +86,14 @@ abstract final class QuestionFactory {
 
   static double _ratio(num a, num b) => math.max(a, b) / math.min(a, b);
 
+  static List<Country> _neighborsOf(Country country, List<Country> universe) =>
+      universe.where((c) => country.borders.contains(c.iso3)).toList();
+
+  /// [pool] içinde komşuları sorulabilecek, en az üç kara komşusu olanlar.
+  static List<Country> neighborSubjects(
+          List<Country> pool, List<Country> universe) =>
+      pool.where((c) => _neighborsOf(c, universe).length >= 3).toList();
+
   /// Üç kara komşusu ve bir komşu olmayan ülke. Sorulan ülke [pool] içinden,
   /// şıklar [universe] içinden seçilir. Uygun ülke yoksa null döner.
   static QuizQuestion? notNeighbor(
@@ -94,11 +102,7 @@ abstract final class QuestionFactory {
     NextInt nextInt, {
     Set<String> avoid = const {},
   }) {
-    List<Country> neighborsOf(Country country) =>
-        universe.where((c) => country.borders.contains(c.iso3)).toList();
-
-    final eligible =
-        pool.where((c) => neighborsOf(c).length >= 3).toList();
+    final eligible = neighborSubjects(pool, universe);
     if (eligible.isEmpty) return null;
     final fresh = eligible.where((c) => !avoid.contains(c.iso3)).toList();
     final candidates = fresh.isNotEmpty ? fresh : eligible;
@@ -125,7 +129,7 @@ abstract final class QuestionFactory {
 
     final options = [
       stranger,
-      ...neighborsOf(subject).shuffledWith(nextInt).take(3),
+      ..._neighborsOf(subject, universe).shuffledWith(nextInt).take(3),
     ].shuffledWith(nextInt);
     return QuizQuestion(
       type: GameType.notneighbor,
