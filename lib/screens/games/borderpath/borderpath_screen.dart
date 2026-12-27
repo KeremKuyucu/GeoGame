@@ -103,8 +103,9 @@ class _BorderPathGameState extends State<BorderPathGame> {
                   onCountrySelected: _selectCountry,
                 );
 
-          // Klavye açıkken veya çok kısa ekranda harita ezilmesin.
-          if (constraints.maxHeight < 420) {
+          // Klavye açıkken, çok kısa ekranda veya büyük yazıda harita ezilmesin.
+          final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+          if (constraints.maxHeight < 70 + 350 * textScale) {
             return SingleChildScrollView(
               reverse: true,
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),

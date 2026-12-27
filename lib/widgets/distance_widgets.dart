@@ -159,16 +159,25 @@ class DistanceInputDashboard extends StatelessWidget {
           const SizedBox(height: 6),
           Row(
             children: [
-              TextButton.icon(
-                onPressed:
-                    controller.guesses.isEmpty ? null : onClearGuesses,
-                icon: const Icon(Icons.delete_sweep_outlined, size: 20),
-                label: Text(context.l10n.gameCommonClearGuesses),
-                style: TextButton.styleFrom(
-                  foregroundColor: controller.palette.textMuted,
+              // Uzun çeviride ve büyük yazıda kısalır, Pas dışarı taşmaz.
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    onPressed:
+                        controller.guesses.isEmpty ? null : onClearGuesses,
+                    icon: const Icon(Icons.delete_sweep_outlined, size: 20),
+                    label: Text(
+                      context.l10n.gameCommonClearGuesses,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    style: TextButton.styleFrom(
+                      foregroundColor: controller.palette.textMuted,
+                    ),
+                  ),
                 ),
               ),
-              const Spacer(),
               TextButton.icon(
                 onPressed: onPass,
                 icon: const Icon(Icons.skip_next_rounded, size: 20),

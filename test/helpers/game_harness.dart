@@ -44,13 +44,14 @@ Future<void> loadRealFonts() async {
   await (FontLoader('Nunito')..addFont(read('assets/fonts/Nunito.ttf'))).load();
 }
 
-/// [type] oyununu Türkçe ve telefon boyutunda açar. Sunucuya istek gitmez.
+/// [type] oyununu telefon boyutunda açar, dil verilmezse Türkçe. Sunucuya istek gitmez.
 Future<void> openGame(
   WidgetTester t,
   GameType type, {
   bool buttonMode = true,
   GameFilter? filter,
   Size size = const Size(360, 760),
+  String lang = 'tr',
 }) async {
   t.view
     ..physicalSize = size
@@ -67,8 +68,8 @@ Future<void> openGame(
   SettingsController.gameFilter.isButtonMode = buttonMode;
   SettingsController.settings
     ..telemetryEnabled = false
-    ..language = 'tr';
-  Localization.localeNotifier.value = const Locale('tr');
+    ..language = lang;
+  Localization.localeNotifier.value = Locale(lang);
   addTearDown(() {
     SettingsController.gameFilter = GameFilter();
     SettingsController.settings.language = '';
@@ -90,7 +91,7 @@ Future<void> openGame(
     theme: AppTheme.light,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
-    locale: const Locale('tr'),
+    locale: Locale(lang),
     routes: {'/home': (_) => const Scaffold(body: Text('LOBİ'))},
     home: Builder(builder: AppRoutes.routes[GameMetadata.of(type).route]!),
   ));
