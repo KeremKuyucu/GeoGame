@@ -14,7 +14,7 @@ import 'package:geogame/theme/game_palette.dart';
 /// Distance oyunu input dashboard'u
 class DistanceInputDashboard extends StatelessWidget {
   final DistanceGameController controller;
-  final VoidCallback onAnswerSubmit;
+  final ValueChanged<Country> onAnswerSubmit;
   final VoidCallback onClearGuesses;
   final VoidCallback onPass;
 
@@ -59,7 +59,7 @@ class DistanceInputDashboard extends StatelessWidget {
               controller.textController.text =
                   selected.getLocalizedName(Localization.currentLanguage);
               FocusScope.of(context).unfocus();
-              onAnswerSubmit();
+              onAnswerSubmit(selected);
             },
             fieldViewBuilder:
                 (context, fieldController, focusNode, onFieldSubmitted) {

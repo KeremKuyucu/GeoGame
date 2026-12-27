@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:geogame/models/countries.dart';
 import 'package:geogame/widgets/distance_widgets.dart';
 import 'package:geogame/widgets/game_widgets.dart';
 import 'package:geogame/models/game_metadata.dart';
@@ -32,8 +33,8 @@ class _DistanceGameState extends State<DistanceGame> {
     await _controller.initializeGame();
   }
 
-  Future<void> _checkAnswer() async {
-    final result = await _controller.checkAnswer();
+  Future<void> _checkAnswer(Country selected) async {
+    final result = await _controller.checkAnswer(selected: selected);
     if (!mounted) return;
 
     if (result == null) {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:geogame/screens/settings/settings_controller.dart';
+import 'package:geogame/models/countries.dart';
 import 'package:geogame/models/game/guess_result.dart';
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/services/game_service.dart';
@@ -22,11 +23,12 @@ class DistanceGameController {
     await GameService.initializeGame(GameType.distance);
   }
 
-  Future<GuessResultModel?> checkAnswer() async {
+  Future<GuessResultModel?> checkAnswer({Country? selected}) async {
     final inputText = textController.text.trim();
     if (inputText.isEmpty) return null;
 
-    final result = await GameService.processDistanceGuess(inputText);
+    final result =
+        await GameService.processDistanceGuess(inputText, selected: selected);
     textController.clear();
     return result;
   }

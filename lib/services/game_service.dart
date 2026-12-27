@@ -72,6 +72,7 @@ class GameService {
     // Oyun başladığında deste ve geçmişi temizle ki yeni taze bir deste oluşsun
     _unaskedDeck.clear();
     _lastRoundOptionIso3s.clear();
+    _distanceGuesses.clear();
     _lastPoolSize = 0;
 
     final multiplier = _poolMultiplier();
@@ -149,18 +150,16 @@ class GameService {
       return;
     }
 
-    List<Country> available;
-    if (_currentGameType == GameType.coatofarms) {
-      final pool =
-          Country.activePool.where((c) => c.coatOfArmsUrl.isNotEmpty).toList();
-      available = pool.length >= 4
-          ? pool
-          : Country.all
-              .where((c) => c.coatOfArmsUrl.isNotEmpty)
-              .toList();
-    } else {
-      available = Country.activePool;
-    }
+    // Arması ya da başkenti olmayan yer (ör. Antarktika) sorulursa soru
+    // boş görünür.
+    bool canAsk(Country c) => switch (_currentGameType) {
+          GameType.coatofarms => c.coatOfArmsUrl.isNotEmpty,
+          GameType.capital => c.capital.isNotEmpty,
+          _ => true,
+        };
+    final pool = Country.activePool.where(canAsk).toList();
+    final available =
+        pool.length >= 4 ? pool : Country.all.where(canAsk).toList();
 
     if (available.length < 4) {
       debugPrint('⚠️ Yetersiz havuz boyutu: ${available.length}');
@@ -398,11 +397,13 @@ class GameService {
   // DISTANCE GAME
   // --------------------------------------------------------------------------
 
-  static Future<GuessResultModel?> processDistanceGuess(
-      String inputText) async {
+  /// [selected] listeden seçilen ülkedir; aynı adı taşıyan iki ülke
+  /// (Fransızcada Saint-Martin) yalnızca addan ayırt edilemez.
+  static Future<GuessResultModel?> processDistanceGuess(String inputText,
+      {Country? selected}) async {
     if (inputText.isEmpty) return null;
 
-    final guessedCountry = _findCountryByName(inputText);
+    final guessedCountry = selected ?? _findCountryByName(inputText);
     if (guessedCountry == null) {
       debugPrint('❌ Country didn\'t find: $inputText');
       return null;
