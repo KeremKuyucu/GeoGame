@@ -8,11 +8,34 @@ import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/theme/app_theme.dart';
 
 /// GeoGame ana uygulama widget'ı (MaterialApp, Temalar, Yerelleştirme ve Rotalar)
-class Geogame extends StatelessWidget {
+class Geogame extends StatefulWidget {
   static final GlobalKey<ScaffoldMessengerState> messengerKey =
       GlobalKey<ScaffoldMessengerState>();
 
   const Geogame({super.key});
+
+  @override
+  State<Geogame> createState() => _GeogameState();
+}
+
+class _GeogameState extends State<Geogame> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// Google girişinden dönüş bağlantısını Supabase işler. Sayfa sanılıp
+  /// açılırsa açılış ekranı yeniden çıkar.
+  @override
+  Future<bool> didPushRouteInformation(RouteInformation route) async =>
+      route.uri.host == 'login-callback';
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +46,7 @@ class Geogame extends StatelessWidget {
           valueListenable: SettingsController.themeModeNotifier,
           builder: (BuildContext context, ThemeMode themeMode, _) {
             return MaterialApp(
-              scaffoldMessengerKey: messengerKey,
+              scaffoldMessengerKey: Geogame.messengerKey,
               debugShowCheckedModeBanner: false,
               title: 'GeoGame',
               locale: locale,
