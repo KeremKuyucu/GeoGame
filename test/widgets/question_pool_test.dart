@@ -49,7 +49,7 @@ void main() {
   });
 
   group('Mesafe', () {
-    testWidgets('aynı adı taşıyan iki ülkeden seçilen sayılır', (t) async {
+    testWidgets('benzer adlı iki ülkeden seçilen sayılır', (t) async {
       // Fransızcada iki Saint-Martin var.
       await openGame(t, GameType.distance,
           buttonMode: false, filter: GameFilter(includeNonUN: true));
@@ -58,7 +58,8 @@ void main() {
       Country.targetCountry = byIso('SXM');
       await t.enterText(find.byType(TextField), 'Saint-Martin');
       await settle(t, 2);
-      await t.tap(find.widgetWithText(ListTile, 'Saint-Martin').last);
+      await t.tap(
+          find.widgetWithText(ListTile, 'Saint-Martin (partie néerlandaise)'));
       await settle(t, 3);
       expect(GameSession.current.correctCount, 1);
     });

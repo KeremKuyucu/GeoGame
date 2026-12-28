@@ -407,8 +407,7 @@ class GameService {
   // DISTANCE GAME
   // --------------------------------------------------------------------------
 
-  /// [selected] listeden seçilen ülkedir; aynı adı taşıyan iki ülke
-  /// (Fransızcada Saint-Martin) yalnızca addan ayırt edilemez.
+  /// [selected] listeden seçilen ülkedir; verilmezse ada bakılır.
   static Future<GuessResultModel?> processDistanceGuess(String inputText,
       {Country? selected}) async {
     if (inputText.isEmpty) return null;
