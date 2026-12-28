@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:geogame/services/auth_service.dart';
 import 'package:geogame/services/ad_service.dart';
+import 'package:geogame/services/game_service.dart';
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/widgets/settings_widgets.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
@@ -160,6 +161,18 @@ class _SettingsPageState extends State<SettingsPage> {
 
           // Kıta filtreleri
           SettingsSectionHeader(title: context.l10n.settingsContinentTitle),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 0, 18, 10),
+            child: Text(
+              GameService.scorePercent < 100
+                  ? context.l10n.settingsScorePercent(GameService.scorePercent)
+                  : context.l10n.settingsScoreFull,
+              style: TextStyle(
+                fontSize: AppFont.sm,
+                color: isDark ? Colors.grey[300] : Colors.grey[800],
+              ),
+            ),
+          ),
           SettingsContainer(
             isDark: isDark,
             children: [
@@ -235,6 +248,7 @@ class _SettingsPageState extends State<SettingsPage> {
               SettingsDivider(isDark: isDark),
               SettingsTile(
                 title: context.l10n.settingsUnMembers,
+                subtitle: context.l10n.settingsUnMembersDesc,
                 icon: Icons.flag_circle_rounded,
                 isDark: isDark,
                 isSwitch: true,

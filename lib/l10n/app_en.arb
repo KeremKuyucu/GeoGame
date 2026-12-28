@@ -201,6 +201,24 @@
   "settingsMultipleChoiceMode": "Multiple Choice Mode",
   "settingsContinentTitle": "Continent Options",
   "settingsUnMembers": "Countries without UN Membership",
+  "settingsUnMembersDesc": "When off, questions give fewer points.",
+  "settingsScorePercent": "Fewer selected countries means fewer points. Right now each question gives {percent}% of the full score.",
+  "@settingsScorePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsScoreFull": "All countries are on, so questions give the full score.",
+  "gameIntroScorePercent": "Some countries are off in Settings, so this game gives {percent}% of the full score. For full points, turn them all on under Continent Options in Settings.",
+  "@gameIntroScorePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "settingsUseAnonymousData": "Share Usage & Diagnostic Data",
   "settingsTelemetryDialogTitle": "Disable Usage Data",
   "settingsTelemetryDialogMessage": "When this setting is disabled, diagnostic reports and usage statistics will not be sent to the developer. Are you sure you want to disable it?",

@@ -75,7 +75,7 @@ class GameService {
     _distanceGuesses.clear();
     _lastPoolSize = 0;
 
-    final multiplier = _poolMultiplier();
+    final multiplier = poolMultiplier();
     final scores = getInitialScores(type, multiplier);
     debugPrint(
         '🎯 Havuz çarpanı: ${multiplier.toStringAsFixed(2)}x '
@@ -102,17 +102,19 @@ class GameService {
   /// Seçilen ülke havuzunun büyüklüğüne göre bir puan çarpanı döner.
   ///
   /// Formül: multiplier = (ratio × 0.7 + 0.3).clamp(0.3, 1.0)
-  /// - Tüm dünya seçili (195/195) → 1.0x (tam puan)
-  /// - Yarı havuz (97/195)        → ~0.65x
-  /// - Çok küçük havuz (10/195)   → ~0.34x
+  /// - BM dışı ülkeler dahil hepsi açık (250/250) → 1.0x (tam puan)
+  /// - Varsayılan, BM üyeleri (193/250) → 0.84x
   /// - Minimum sınır              → 0.3x
-  static double _poolMultiplier() {
+  static double poolMultiplier() {
     final total = Country.all.length;
     final pool  = Country.activePool.length;
     if (total == 0) return 1.0;
     final ratio = pool / total;
     return (ratio * 0.7 + 0.3).clamp(0.3, 1.0);
   }
+
+  /// Soruların verdiği puanın tam puana oranı, yüzde olarak.
+  static int get scorePercent => (poolMultiplier() * 100).round();
 
   static Map<String, int> getInitialScores(GameType type, double multiplier) {
     switch (type) {
@@ -688,7 +690,7 @@ class GameService {
   /// Havuz çarpanı uygulanır: küçük havuzda tam skor bile düşük kalır.
   static int calculateBorderPathScore(int moves, int optimalMoves,
       {double? multiplier}) {
-    final m = multiplier ?? _poolMultiplier();
+    final m = multiplier ?? poolMultiplier();
     final int wrongCount = (moves - optimalMoves).clamp(0, 1000);
     final rawScore = (100 - wrongCount * 10).clamp(20, 100);
     return (rawScore * m).round().clamp((20 * m).round(), 100);
@@ -697,7 +699,7 @@ class GameService {
   /// "Büyük mü Küçük mü?" puanı: seri uzadıkça artar, [streak] bu cevaptan
   /// önceki seridir.
   static int higherLowerScore(int streak, {double? multiplier}) {
-    final m = multiplier ?? _poolMultiplier();
+    final m = multiplier ?? poolMultiplier();
     return (math.min(20 + streak * 5, 50) * m).round();
   }
 

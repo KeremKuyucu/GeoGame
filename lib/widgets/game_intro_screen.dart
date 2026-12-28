@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
+import 'package:geogame/services/game_service.dart';
 import 'package:geogame/theme/app_theme.dart';
 import 'package:geogame/theme/game_palette.dart';
 
@@ -26,6 +27,10 @@ class _GameIntroScreenState extends State<GameIntroScreen> {
 
   /// Mesafe hep yazarak, Haritada Bul ve şıklı modlar hep dokunarak oynanır.
   bool get _hasAnswerModes => widget.metadata.type.hasTypingMode;
+
+  /// Günlük yarışın soruları ve puanı ayarlardan etkilenmez.
+  bool get _isScoreReduced =>
+      widget.metadata.type != GameType.daily && GameService.scorePercent < 100;
 
   @override
   Widget build(BuildContext context) {
@@ -88,9 +93,22 @@ class _GameIntroScreenState extends State<GameIntroScreen> {
                               ),
                             const SizedBox(height: 18),
                             for (final rule in notes)
-                              _RuleNote(
-                                rule: rule,
+                              _NoteBox(
+                                icon: rule.kind == GameRuleKind.score
+                                    ? Icons.star_rounded
+                                    : Icons.lightbulb_rounded,
+                                iconColor: rule.kind == GameRuleKind.score
+                                    ? AppColors.gold
+                                    : palette.accent,
                                 text: rule.text(l10n),
+                                palette: palette,
+                              ),
+                            if (_isScoreReduced)
+                              _NoteBox(
+                                icon: Icons.info_rounded,
+                                iconColor: palette.accent,
+                                text: l10n.gameIntroScorePercent(
+                                    GameService.scorePercent),
                                 palette: palette,
                               ),
                           ],
@@ -338,22 +356,22 @@ class _RuleStep extends StatelessWidget {
   }
 }
 
-/// Puanlama ve ipucu kutusu.
-class _RuleNote extends StatelessWidget {
-  final GameRule rule;
+/// Puanlama, ipucu ve bilgi kutusu.
+class _NoteBox extends StatelessWidget {
+  final IconData icon;
+  final Color iconColor;
   final String text;
   final GamePalette palette;
 
-  const _RuleNote({
-    required this.rule,
+  const _NoteBox({
+    required this.icon,
+    required this.iconColor,
     required this.text,
     required this.palette,
   });
 
   @override
   Widget build(BuildContext context) {
-    final bool isScore = rule.kind == GameRuleKind.score;
-
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 10),
@@ -365,11 +383,7 @@ class _RuleNote extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(
-            isScore ? Icons.star_rounded : Icons.lightbulb_rounded,
-            size: 26,
-            color: isScore ? AppColors.gold : palette.accent,
-          ),
+          Icon(icon, size: 26, color: iconColor),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
