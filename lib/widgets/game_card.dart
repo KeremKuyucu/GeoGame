@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/theme/app_theme.dart';
+import 'package:geogame/widgets/game_cover.dart';
 
 /// Lobideki oyun kartı. [heroLabel] verilirse büyük, öne çıkan kart çizilir.
 class GameCard extends StatelessWidget {
@@ -46,26 +47,33 @@ class GameCard extends StatelessWidget {
         borderRadius: radius,
         clipBehavior: Clip.antiAlias,
         color: metadata.color,
-        child: Ink.image(
-          image: AssetImage(metadata.img),
-          fit: BoxFit.cover,
-          child: InkWell(
-            onTap: onTap,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.transparent,
-                    Colors.black.withValues(alpha: 0.86),
-                  ],
-                  stops: const [0.38, 1.0],
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            GameCover(metadata: metadata),
+            // Dokunma dalgası kapağın üstünde görünsün diye ayrı bir Material.
+            Material(
+              type: MaterialType.transparency,
+              child: InkWell(
+                onTap: onTap,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.transparent,
+                        Colors.black.withValues(alpha: 0.86),
+                      ],
+                      stops: const [0.38, 1.0],
+                    ),
+                  ),
+                  child:
+                      _isHero ? _hero(l10n, success) : _compact(l10n, success),
                 ),
               ),
-              child: _isHero ? _hero(l10n, success) : _compact(l10n, success),
             ),
-          ),
+          ],
         ),
       ),
     );

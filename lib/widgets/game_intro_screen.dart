@@ -6,6 +6,7 @@ import 'package:geogame/screens/settings/settings_controller.dart';
 import 'package:geogame/services/game_service.dart';
 import 'package:geogame/theme/app_theme.dart';
 import 'package:geogame/theme/game_palette.dart';
+import 'package:geogame/widgets/game_cover.dart';
 
 /// Oyuna girmeden önce kuralları gösteren tanıtım ekranı.
 class GameIntroScreen extends StatefulWidget {
@@ -220,7 +221,7 @@ class _IntroHeader extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Image.asset(metadata.img, fit: BoxFit.cover),
+            GameCover(metadata: metadata),
             DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
