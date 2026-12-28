@@ -705,6 +705,8 @@ class GameKeyboardModeUI extends StatelessWidget {
               child: TextField(
                 controller: fieldController,
                 focusNode: focusNode,
+                // Boş kalırsa ekran yeniden çizilince yazılanlar silinir.
+                onChanged: (text) => controller.text = text,
                 style: TextStyle(
                     color: textColor,
                     fontSize: AppFont.lg,
@@ -879,6 +881,10 @@ class GameScaffold extends StatelessWidget {
       type,
       isDark: Theme.of(context).brightness == Brightness.dark,
     );
+    // Yatay telefonda klavye açılınca yer yalnız soruya ve yazı alanına yeter.
+    final double keyboard = MediaQuery.viewInsetsOf(context).bottom;
+    final bool isCramped =
+        keyboard > 0 && MediaQuery.sizeOf(context).height - keyboard < 240;
 
     return PopScope(
       canPop: false,
@@ -888,10 +894,12 @@ class GameScaffold extends StatelessWidget {
       },
       child: Scaffold(
         extendBodyBehindAppBar: true,
-        appBar: GameAppBar(
-          title: GameMetadata.of(type).title(context.l10n),
-          showBonus: showBonus,
-        ),
+        appBar: isCramped
+            ? null
+            : GameAppBar(
+                title: GameMetadata.of(type).title(context.l10n),
+                showBonus: showBonus,
+              ),
         body: DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(
@@ -903,14 +911,22 @@ class GameScaffold extends StatelessWidget {
           child: SafeArea(
             child: Column(
               children: [
-                header ??
-                    GameScoreBar(
-                      palette: palette,
-                      // Mesafe oyununda ilk tahminde bilmek şans işi.
-                      showStreak: type != GameType.distance,
-                    ),
+                Visibility(
+                  visible: !isCramped,
+                  child: header ??
+                      GameScoreBar(
+                        palette: palette,
+                        // Mesafe oyununda ilk tahminde bilmek şans işi.
+                        showStreak: type != GameType.distance,
+                      ),
+                ),
                 Expanded(child: body),
-                const AdBannerWidget(),
+                // Klavye kapanınca reklam yeniden yüklenmesin.
+                Visibility(
+                  visible: !isCramped,
+                  maintainState: true,
+                  child: const AdBannerWidget(),
+                ),
               ],
             ),
           ),

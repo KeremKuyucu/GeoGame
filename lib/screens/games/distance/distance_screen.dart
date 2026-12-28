@@ -17,6 +17,10 @@ class DistanceGame extends StatefulWidget {
 class _DistanceGameState extends State<DistanceGame> {
   final DistanceGameController _controller = DistanceGameController();
 
+  /// Klavye açılınca düzen değişir; anahtar sayesinde yazı alanı odağını ve
+  /// metnini kaybetmeden yeni yerine taşınır.
+  final GlobalKey _inputKey = GlobalKey();
+
   @override
   void initState() {
     super.initState();
@@ -65,38 +69,68 @@ class _DistanceGameState extends State<DistanceGame> {
 
     return GameScaffold(
       type: GameType.distance,
-      body: Column(
-        children: [
-          DistanceInputDashboard(
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final input = DistanceInputDashboard(
+            key: _inputKey,
             controller: _controller,
             onAnswerSubmit: _checkAnswer,
             onPass: _handlePass,
             onClearGuesses: () => setState(() => _controller.clearGuesses()),
-          ),
-          if (closest == null)
-            Expanded(child: DistanceEmptyState(palette: palette))
-          else ...[
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
-              child: DistanceGuessCard(
-                guess: closest,
-                palette: palette,
-                isClosest: true,
+          );
+          final closestCard = closest == null
+              ? null
+              : Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+                  child: DistanceGuessCard(
+                    guess: closest,
+                    palette: palette,
+                    isClosest: true,
+                  ),
+                );
+
+          // Tahmin alanı ve en yakın tahmin sığmıyorsa hepsi birlikte kayar.
+          final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+          final needed =
+              closest == null ? 130 + 20 * textScale : 150 + 120 * textScale;
+          if (constraints.maxHeight < needed) {
+            return SingleChildScrollView(
+              child: Column(
+                children: [
+                  input,
+                  closestCard ?? DistanceEmptyState(palette: palette),
+                  for (final guess in others)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: DistanceGuessCard(guess: guess, palette: palette),
+                    ),
+                ],
               ),
-            ),
-            Expanded(
-              child: ListView.builder(
-                controller: _controller.scrollController,
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
-                itemCount: others.length,
-                itemBuilder: (context, index) => DistanceGuessCard(
-                  guess: others[index],
-                  palette: palette,
+            );
+          }
+
+          return Column(
+            children: [
+              input,
+              if (closestCard == null)
+                Expanded(child: DistanceEmptyState(palette: palette))
+              else ...[
+                closestCard,
+                Expanded(
+                  child: ListView.builder(
+                    controller: _controller.scrollController,
+                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+                    itemCount: others.length,
+                    itemBuilder: (context, index) => DistanceGuessCard(
+                      guess: others[index],
+                      palette: palette,
+                    ),
+                  ),
                 ),
-              ),
-            ),
-          ],
-        ],
+              ],
+            ],
+          );
+        },
       ),
     );
   }
