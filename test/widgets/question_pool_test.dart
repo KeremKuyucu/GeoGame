@@ -72,6 +72,7 @@ void main() {
       await GameService.initializeGame(GameType.distance);
       Country.targetCountry = byIso('TUR');
       await GameService.processDistanceGuess('Türkiye');
+      await t.pump();
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getStringList('question_logs')!.single,
           contains('"options":["TUR"]'));

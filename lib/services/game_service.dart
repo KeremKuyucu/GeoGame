@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:collection/collection.dart';
@@ -345,22 +346,15 @@ class GameService {
         showCorrectSnackBar(Country.targetCountry
             .getLocalizedName(SettingsController.settings.language));
       }
-      final shownUntil = Future<void>.delayed(
-          isButtonMode ? revealDuration : Duration.zero);
 
-      final result = GameSession.current.submitCorrect();
-      try {
-        await GameLogService.logQuestion(
-          gameType: type.key,
-          correctAnswer: Country.targetCountry.iso3,
-          options: _buttons.map((b) => b.country.iso3).toList(),
-          result: result,
-        );
-      } catch (e) {
-        // Kayıt hatası oyunu yeşil şıkta kilitli bırakmasın.
-        debugPrint('❌ Question log error: $e');
+      final saving = _saveCorrect(
+        type.key,
+        _buttons.map((b) => b.country.iso3).toList(),
+      );
+      // Yazarak oynarken kayıt beklenmez; o sırada basılan Pas soru atlatırdı.
+      if (isButtonMode) {
+        await Future.wait([saving, Future<void>.delayed(revealDuration)]);
       }
-      await shownUntil;
 
       // Beklerken oyundan çıkıldıysa başka oyunun sorusunu değiştirme.
       if (GameSession.current.sessionId != sessionId) return false;
@@ -381,6 +375,22 @@ class GameService {
         );
       }
       return false;
+    }
+  }
+
+  /// Puanı hemen verir; dönen iş yalnızca kaydın yazılmasıdır. Kayıt hatası
+  /// oyunu bitmiş soruda kilitli bırakmaz.
+  static Future<void> _saveCorrect(String gameType, List<String> options) async {
+    final result = GameSession.current.submitCorrect();
+    try {
+      await GameLogService.logQuestion(
+        gameType: gameType,
+        correctAnswer: Country.targetCountry.iso3,
+        options: options,
+        result: result,
+      );
+    } catch (e) {
+      debugPrint('❌ Question log error: $e');
     }
   }
 
@@ -446,16 +456,8 @@ class GameService {
           target.getLocalizedName(SettingsController.settings.language);
       showCorrectSnackBar(countryName);
 
-      final options = List<String>.from(_distanceGuesses);
+      unawaited(_saveCorrect('distance', List.of(_distanceGuesses)));
       _distanceGuesses.clear();
-
-      final result = GameSession.current.submitCorrect();
-      await GameLogService.logQuestion(
-        gameType: 'distance',
-        correctAnswer: target.iso3,
-        options: options,
-        result: result,
-      );
       await startNewRound();
     } else {
       HapticService.wrong();
