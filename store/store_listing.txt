@@ -1,12 +1,12 @@
 ﻿Language: English (United States)
 App Name: GeoGame: World Geography Quiz
-Short Description: Master flags, capitals, coats of arms, borders & world maps in 7 game modes!
+Short Description: Master flags, capitals, coats of arms, borders & world maps in 9 game modes!
 Full Description:
 Ready to explore the world and put your geography knowledge to the test?
 
-GeoGame combines visual trivia, interactive vector maps, and route strategy into 7 distinct geography game modes covering 250 countries and territories. Whether you are sharpening your world knowledge, preparing for quizzes, or competing for the top spot on the global leaderboard, every round feels fresh and rewarding.
+GeoGame combines visual trivia, interactive vector maps, and route strategy into 9 distinct geography game modes covering 250 countries and territories. Whether you are sharpening your world knowledge, preparing for quizzes, or competing for the top spot on the global leaderboard, every round feels fresh and rewarding.
 
-🎮 7 UNIQUE GEOGRAPHY GAME MODES
+🎮 9 UNIQUE GEOGRAPHY GAME MODES
 
 🚩 1. FLAG HUNT
 Identify countries from their national flags across 250 nations and territories. Can you tell look-alike flags apart—like Romania vs. Chad or Monaco vs. Indonesia?
@@ -29,6 +29,12 @@ Travel from a starting country to a target destination by stepping only across s
 🔍 7. FIND ON MAP (Interactive World Map)
 Pan and pinch-to-zoom across an interactive vector world map to tap the requested country directly. Includes dedicated clickable markers for small nations and islands, plus an optional visual hint whenever you get stuck.
 
+⚖️ 8. HIGHER OR LOWER?
+Which of two countries has more people or more land? Keep your streak alive for bigger scores!
+
+🚧 9. NOT A NEIGHBOR
+Three of the four options share a land border with the country shown. Spot the odd one out!
+
 ✨ BUILT FOR DEEP LEARNING & REAL COMPETITION
 
 🎯 Two Ways to Play:
@@ -39,10 +45,10 @@ Pan and pinch-to-zoom across an interactive vector world map to tap the requeste
 Play the whole globe or tailor your pool across all 7 continents (Europe, Asia, Africa, North America, South America, Oceania, Antarctica), and choose whether to include non-UN territories alongside UN member states.
 
 📊 Detailed Profile & Country Mastery Analytics:
-Go beyond a simple score! Track overall accuracy, per-mode performance across all 7 games, total discovered countries, Top Mastered Countries, and a "Needs Practice" breakdown—complete with searchable, sortable stats for every country you encounter.
+Go beyond a simple score! Track overall accuracy, per-mode performance across all 9 games, total discovered countries, Top Mastered Countries, and a "Needs Practice" breakdown—complete with searchable, sortable stats for every country you encounter.
 
 🏆 Global Live Leaderboard:
-Earn points across all 7 modes, climb onto the Top-3 Champions Podium, and tap other players to inspect their game-mode stats.
+Earn points across all 9 modes, climb onto the Top-3 Champions Podium, and tap other players to inspect their game-mode stats.
 
 🧳 Play Instantly or Sync to the Cloud:
 Jump straight into the game as a Traveler with no sign-up required. Sign in with Google anytime in one tap to transfer your locally earned points, sync progress to the cloud, and join the global leaderboard.
@@ -59,13 +65,13 @@ Download GeoGame today and see how well you truly know the world! 🌍
 
 Language: Turkish
 App Name: GeoGame: Coğrafya ve Bayrak
-Short Description: 7 farklı oyun modunda bayrakları, başkentleri, sınırları ve haritayı fethet!
+Short Description: 9 farklı oyun modunda bayrakları, başkentleri, sınırları ve haritayı fethet!
 Full Description:
 Dünyayı keşfetmeye ve coğrafya bilgini sınamaya hazır mısın?
 
-GeoGame; görsel bilgi yarışmalarını, interaktif vektör haritaları ve strateji bulmacalarını 250 ülke ve bölgeyi kapsayan 7 benzersiz coğrafya oyununda bir araya getirir. Genel kültürünü geliştir, dünya haritasında ustalaş ve küresel liderlik tablosunda zirveye tırman!
+GeoGame; görsel bilgi yarışmalarını, interaktif vektör haritaları ve strateji bulmacalarını 250 ülke ve bölgeyi kapsayan 9 benzersiz coğrafya oyununda bir araya getirir. Genel kültürünü geliştir, dünya haritasında ustalaş ve küresel liderlik tablosunda zirveye tırman!
 
-🎮 7 FARKLI COĞRAFYA OYUN MODU
+🎮 9 FARKLI COĞRAFYA OYUN MODU
 
 🚩 1. BAYRAK AVI
 250 ülke ve bölgenin bayraklarıyla hafızanı test et! Romanya ile Çad'ı ya da Monako ile Endonezya'yı ilk bakışta ayırt edebilecek misin?
@@ -88,6 +94,12 @@ Coğrafya ve strateji bir arada! Başlangıç ülkesinden hedef ülkeye yalnızc
 🔍 7. HARİTADA BUL (İnteraktif Dünya Haritası)
 Yakınlaştırılabilir interaktif vektör dünya haritasında sorulan ülkeyi doğrudan dokunarak bul! Küçük ülkeler ve adalar için özel tıklanabilir işaretçiler ile zorlandığında açabileceğin görsel ipucu desteği seni bekliyor.
 
+⚖️ 8. BÜYÜK MÜ KÜÇÜK MÜ?
+İki ülkeden hangisinin nüfusu ya da yüzölçümü daha büyük? Doğru bildikçe serin uzar, kazandığın puan artar!
+
+🚧 9. HANGİSİ KOMŞU DEĞİLDİR?
+Dört seçenekten üçü sorulan ülkenin kara komşusu, biri değil. Komşu olmayanı bulabilecek misin?
+
 ✨ ÖNE ÇIKAN ÖZELLİKLER
 
 🎯 Çift Yanıtlama Modu:
@@ -98,7 +110,7 @@ Yakınlaştırılabilir interaktif vektör dünya haritasında sorulan ülkeyi d
 Tüm dünyayla oyna ya da 7 kıta (Avrupa, Asya, Afrika, Kuzey Amerika, Güney Amerika, Okyanusya, Antarktika) arasından istediğini seç. Dilersen BM üyesi olmayan ülkeleri ve bölgeleri de soru havuzuna ekle.
 
 📊 Detaylı Profil ve Ülke Analizi:
-Sadece puanını değil gelişimini de takip et! 7 oyun modunun her biri için başarı oranlarını, keşfettiğin ülke sayısını, En Başarılı Ülkelerini ve "Geliştirilmesi Gerekenler" listeni gör; karşılaştığın her ülkeyi arayıp sırala.
+Sadece puanını değil gelişimini de takip et! 9 oyun modunun her biri için başarı oranlarını, keşfettiğin ülke sayısını, En Başarılı Ülkelerini ve "Geliştirilmesi Gerekenler" listeni gör; karşılaştığın her ülkeyi arayıp sırala.
 
 🏆 Canlı Küresel Sıralama (Leaderboard):
 Tüm modlarda puan topla, İlk 3 Şampiyonluk Podyumuna çık ve sıralamadaki diğer oyuncuların oyun modu istatistiklerini incele.
@@ -118,13 +130,13 @@ GeoGame'i hemen indir ve dünyayı ne kadar iyi tanıdığını göster! 🌍
 
 Language: German
 App Name: GeoGame: Geografie & Flaggen
-Short Description: Flaggen, Hauptstädte, Wappen, Grenzen & Weltkarte in 7 Spielmodi meistern!
+Short Description: Flaggen, Hauptstädte, Wappen, Grenzen & Weltkarte in 9 Spielmodi meistern!
 Full Description:
 Bereit, die Welt zu erkunden und dein Geografiewissen auf die Probe zu stellen?
 
-GeoGame vereint visuelles Quizzen, interaktive Vektorkarten und strategische Routenrätsel in 7 abwechslungsreichen Spielmodi mit 250 Ländern und Gebieten. Ob du dein Weltwissen vertiefen, für Quizrunden trainieren oder in der globalen Bestenliste aufsteigen möchtest – jede Runde bleibt spannend.
+GeoGame vereint visuelles Quizzen, interaktive Vektorkarten und strategische Routenrätsel in 9 abwechslungsreichen Spielmodi mit 250 Ländern und Gebieten. Ob du dein Weltwissen vertiefen, für Quizrunden trainieren oder in der globalen Bestenliste aufsteigen möchtest – jede Runde bleibt spannend.
 
-🎮 7 EINZIGARTIGE GEOGRAFIE-SPIELMODI
+🎮 9 EINZIGARTIGE GEOGRAFIE-SPIELMODI
 
 🚩 1. FLAGGEN-JAGD
 Erkenne Länder aus aller Welt anhand ihrer Nationalflaggen. Kannst du verwechselbare Flaggen wie Rumänien vs. Tschad oder Monaco vs. Indonesien auseinanderhalten?
@@ -147,6 +159,12 @@ Reise vom Start- zum Zielland, indem du ausschließlich über gemeinsame Landgre
 🔍 7. AUF DER KARTE FINDEN (Interaktive Weltkarte)
 Verschiebe und zoome die interaktive Vektor-Weltkarte und tippe direkt auf das gesuchte Land. Mit eigenen Markierungen für kleine Länder und Inseln sowie einer optionalen Hinweis-Funktion.
 
+⚖️ 8. GRÖSSER ODER KLEINER?
+Welches von zwei Ländern hat mehr Einwohner oder die größere Fläche? Je länger deine Serie, desto mehr Punkte gibt es!
+
+🚧 9. KEIN NACHBAR
+Drei der vier Länder haben eine Landgrenze mit dem gezeigten Land, eines nicht. Findest du es?
+
 ✨ STARKE FEATURES FÜR LERNEN & WETTBEWERB
 
 🎯 Zwei Eingabemodi:
@@ -157,10 +175,10 @@ Verschiebe und zoome die interaktive Vektor-Weltkarte und tippe direkt auf das g
 Spiele weltweit oder filtere gezielt nach allen 7 Kontinenten (Europa, Asien, Afrika, Nordamerika, Südamerika, Ozeanien, Antarktis) und entscheide selbst, ob Länder ohne UN-Mitgliedschaft einbezogen werden.
 
 📊 Detailliertes Profil & Länderstatistik:
-Behalte mehr als nur deinen Punktestand im Blick: Trefferquote, Statistiken für alle 7 Spielmodi, entdeckte Länder, deine stärksten Länder sowie „Übungsbedarf“ – inklusive durchsuchbarer und sortierbarer Einzelauswertung pro Land.
+Behalte mehr als nur deinen Punktestand im Blick: Trefferquote, Statistiken für alle 9 Spielmodi, entdeckte Länder, deine stärksten Länder sowie „Übungsbedarf“ – inklusive durchsuchbarer und sortierbarer Einzelauswertung pro Land.
 
 🏆 Globale Live-Bestenliste:
-Sammle Punkte in allen 7 Modi, sichere dir einen Platz auf dem Top-3-Podium und tippe auf andere Spieler, um ihre Spielmodus-Statistiken anzusehen.
+Sammle Punkte in allen 9 Modi, sichere dir einen Platz auf dem Top-3-Podium und tippe auf andere Spieler, um ihre Spielmodus-Statistiken anzusehen.
 
 🧳 Sofort als Reisender spielen & Cloud-Sync:
 Starte direkt ohne Konto als Reisender. Melde dich jederzeit mit einem Tipp über Google an, um lokal gesammelte Punkte in die Cloud zu übertragen und in der Bestenliste anzutreten.
@@ -177,13 +195,13 @@ Lade GeoGame jetzt herunter und finde heraus, wie gut du die Welt wirklich kenns
 
 Language: French
 App Name: GeoGame: Quiz de Géographie
-Short Description: Drapeaux, capitales, armoiries, frontières et cartes : 7 modes de jeu !
+Short Description: Drapeaux, capitales, armoiries, frontières et cartes : 9 modes de jeu !
 Full Description:
 Prêt à explorer la planète et à tester vos connaissances en géographie ?
 
-GeoGame associe quiz visuels, cartes vectorielles interactives et stratégie d'itinéraire dans 7 modes de jeu distincts couvrant 250 pays et territoires. Perfectionnez votre culture générale, explorez le monde et grimpez dans le classement mondial !
+GeoGame associe quiz visuels, cartes vectorielles interactives et stratégie d'itinéraire dans 9 modes de jeu distincts couvrant 250 pays et territoires. Perfectionnez votre culture générale, explorez le monde et grimpez dans le classement mondial !
 
-🎮 7 MODES DE JEU GÉOGRAPHIQUES UNIQUES
+🎮 9 MODES DE JEU GÉOGRAPHIQUES UNIQUES
 
 🚩 1. CHASSE AUX DRAPEAUX
 Identifiez les pays du monde entier à partir de leurs drapeaux nationaux. Saurez-vous différencier les drapeaux presque identiques comme la Roumanie et le Tchad, ou Monaco et l'Indonésie ?
@@ -206,6 +224,12 @@ Reliez le pays de départ au pays cible en passant uniquement par des pays parta
 🔍 7. TROUVER SUR LA CARTE (Carte Interactive)
 Zoomez et déplacez une carte du monde vectorielle interactive pour toucher directement le pays demandé. Inclut des marqueurs dédiés pour les petits pays et les îles, ainsi qu'un indice visuel en option.
 
+⚖️ 8. PLUS GRAND OU PLUS PETIT ?
+Lequel des deux pays est le plus peuplé ou le plus étendu ? Prolongez votre série pour gagner plus de points !
+
+🚧 9. PAS UN VOISIN
+Trois des quatre pays proposés partagent une frontière terrestre avec le pays affiché. Trouvez l'intrus !
+
 ✨ DES FONCTIONNALITÉS CONÇUES POUR PROGRESSER
 
 🎯 Deux modes de réponse :
@@ -216,10 +240,10 @@ Zoomez et déplacez une carte du monde vectorielle interactive pour toucher dire
 Jouez avec la planète entière ou sélectionnez parmi les 7 continents (Europe, Asie, Afrique, Amérique du Nord, Amérique du Sud, Océanie, Antarctique), et choisissez d'inclure ou non les territoires non membres de l'ONU.
 
 📊 Profil détaillé et Maîtrise des pays :
-Suivez votre précision globale, vos scores sur les 7 modes, le nombre de pays découverts, vos pays les mieux maîtrisés et ceux « À travailler », avec recherche et tri détaillés pour chaque pays rencontré.
+Suivez votre précision globale, vos scores sur les 9 modes, le nombre de pays découverts, vos pays les mieux maîtrisés et ceux « À travailler », avec recherche et tri détaillés pour chaque pays rencontré.
 
 🏆 Classement mondial en direct :
-Cumulez des points dans les 7 modes, montez sur le podium du Top 3 et touchez le profil des autres joueurs pour consulter leurs statistiques par mode.
+Cumulez des points dans les 9 modes, montez sur le podium du Top 3 et touchez le profil des autres joueurs pour consulter leurs statistiques par mode.
 
 🧳 Mode Voyageur et Synchronisation Cloud :
 Jouez immédiatement en tant que Voyageur sans inscription. Connectez-vous en un geste avec Google pour transférer vos points locaux dans le cloud et apparaître dans le classement.
@@ -236,13 +260,13 @@ Téléchargez GeoGame dès maintenant et testez votre maîtrise du monde ! 🌍
 
 Language: Spanish (Spain)
 App Name: GeoGame: Quiz de Geografía
-Short Description: Domina banderas, capitales, escudos, fronteras y mapas en 7 modos de juego.
+Short Description: Domina banderas, capitales, escudos, fronteras y mapas en 9 modos de juego.
 Full Description:
 ¿Listo para explorar el planeta y poner a prueba tus conocimientos de geografía?
 
-GeoGame combina trivia visual, mapas vectoriales interactivos y estrategia de rutas en 7 modos de juego únicos que abarcan 250 países y territorios. Amplía tu cultura general, domina el mapa mundial y compite por lo más alto de la clasificación global.
+GeoGame combina trivia visual, mapas vectoriales interactivos y estrategia de rutas en 9 modos de juego únicos que abarcan 250 países y territorios. Amplía tu cultura general, domina el mapa mundial y compite por lo más alto de la clasificación global.
 
-🎮 7 MODOS DE JUEGO DE GEOGRAFÍA
+🎮 9 MODOS DE JUEGO DE GEOGRAFÍA
 
 🚩 1. CAZA DE BANDERAS
 Identifica países de todo el mundo por su bandera nacional. ¿Sabrás distinguir banderas casi idénticas como Rumania y Chad, o Mónaco e Indonesia?
@@ -265,6 +289,12 @@ Viaja desde el país de origen hasta el destino cruzando únicamente países con
 🔍 7. BUSCAR EN EL MAPA (Mapa Mundial Interactivo)
 Desplázate y haz zoom en un mapa vectorial interactivo para tocar directamente el país solicitado. Incluye marcadores especiales para países pequeños e islas, además de una pista visual opcional.
 
+⚖️ 8. ¿MAYOR O MENOR?
+¿Cuál de los dos países tiene más población o más superficie? ¡Alarga tu racha para ganar más puntos!
+
+🚧 9. ¿CUÁL NO ES VECINO?
+Tres de las cuatro opciones comparten frontera terrestre con el país mostrado. ¡Encuentra la que no!
+
 ✨ FUNCIONES DISEÑADAS PARA APRENDER Y COMPETIR
 
 🎯 Dos formas de jugar:
@@ -275,10 +305,10 @@ Desplázate y haz zoom en un mapa vectorial interactivo para tocar directamente 
 Juega con todo el mundo o personaliza tu selección entre los 7 continentes (Europa, Asia, África, América del Norte, América del Sur, Oceanía y Antártida), y elige si incluir territorios no miembros de la ONU.
 
 📊 Perfil detallado y Dominio de países:
-Consulta tu precisión global, el rendimiento en cada uno de los 7 modos, los países descubiertos, tus países mejor dominados y los que necesitan práctica, con buscador y filtros para cada país.
+Consulta tu precisión global, el rendimiento en cada uno de los 9 modos, los países descubiertos, tus países mejor dominados y los que necesitan práctica, con buscador y filtros para cada país.
 
 🏆 Clasificación global en vivo:
-Suma puntos en los 7 modos, sube al podio del Top 3 y toca a otros jugadores para consultar sus estadísticas por modo de juego.
+Suma puntos en los 9 modos, sube al podio del Top 3 y toca a otros jugadores para consultar sus estadísticas por modo de juego.
 
 🧳 Modo Viajero y sincronización en la nube:
 Empieza a jugar al instante como Viajero sin crear cuenta. Inicia sesión con Google en un toque cuando quieras para guardar tus puntos locales en la nube y entrar en la clasificación.
@@ -295,13 +325,13 @@ Temas Sistema, Oscuro y Claro con sutil respuesta háptica. Totalmente disponibl
 
 Language: Portuguese (Brazil)
 App Name: GeoGame: Quiz de Geografia
-Short Description: Domine bandeiras, capitais, brasões, fronteiras e mapas em 7 modos de jogo!
+Short Description: Domine bandeiras, capitais, brasões, fronteiras e mapas em 9 modos de jogo!
 Full Description:
 Pronto para explorar o planeta e testar seus conhecimentos de geografia?
 
-O GeoGame reúne quizzes visuais, mapas vetoriais interativos e quebra-cabeças de rota em 7 modos de jogo únicos com 250 países e territórios. Aprimore seus conhecimentos, domine o mapa-múndi e dispute posições no ranking global!
+O GeoGame reúne quizzes visuais, mapas vetoriais interativos e quebra-cabeças de rota em 9 modos de jogo únicos com 250 países e territórios. Aprimore seus conhecimentos, domine o mapa-múndi e dispute posições no ranking global!
 
-🎮 7 MODOS DE JOGO DE GEOGRAFIA
+🎮 9 MODOS DE JOGO DE GEOGRAFIA
 
 🚩 1. CAÇA ÀS BANDEIRAS
 Identifique países de todo o mundo pelas bandeiras nacionais. Você consegue diferenciar bandeiras quase idênticas como Romênia e Chade, ou Mônaco e Indonésia?
@@ -324,6 +354,12 @@ Viaje do país inicial ao país de destino passando apenas por nações que faze
 🔍 7. ENCONTRAR NO MAPA (Mapa-Múndi Interativo)
 Arraste e dê zoom em um mapa vetorial interativo para tocar diretamente no país pedido. Conta com marcadores dedicados para países pequenos e ilhas, além de dica visual opcional.
 
+⚖️ 8. MAIOR OU MENOR?
+Qual dos dois países tem mais população ou maior área? Aumente sua sequência de acertos para ganhar mais pontos!
+
+🚧 9. QUAL NÃO É VIZINHO?
+Três das quatro opções fazem fronteira terrestre com o país mostrado. Descubra qual não faz!
+
 ✨ RECURSOS FEITOS PARA EVOLUIR E COMPETIR
 
 🎯 Dois modos de resposta:
@@ -334,10 +370,10 @@ Arraste e dê zoom em um mapa vetorial interativo para tocar diretamente no paí
 Jogue com o mundo todo ou escolha entre os 7 continentes (Europa, Ásia, África, América do Norte, América do Sul, Oceania e Antártida), além de decidir se quer incluir territórios fora da ONU.
 
 📊 Perfil detalhado e Domínio de países:
-Acompanhe sua taxa de acerto, o desempenho em cada um dos 7 modos, países descobertos, seus países com melhor desempenho e os que precisam de prática — com busca e ordenação por país.
+Acompanhe sua taxa de acerto, o desempenho em cada um dos 9 modos, países descobertos, seus países com melhor desempenho e os que precisam de prática — com busca e ordenação por país.
 
 🏆 Classificação global ao vivo:
-Acumule pontos nos 7 modos, alcance o pódio do Top 3 e toque em outros jogadores para ver as estatísticas deles por modo de jogo.
+Acumule pontos nos 9 modos, alcance o pódio do Top 3 e toque em outros jogadores para ver as estatísticas deles por modo de jogo.
 
 🧳 Modo Viajante e sincronização na nuvem:
 Comece a jogar imediatamente como Viajante sem precisar de cadastro. Entre com o Google em um toque quando quiser para transferir seus pontos locais para a nuvem e entrar no ranking.
@@ -354,13 +390,13 @@ Baixe o GeoGame agora e descubra o quanto você conhece o mundo! 🌍
 
 Language: Russian
 App Name: GeoGame: География и Флаги
-Short Description: Флаги, столицы, гербы, границы и карта мира в 7 игровых режимах!
+Short Description: Флаги, столицы, гербы, границы и карта мира в 9 игровых режимах!
 Full Description:
 Готовы исследовать планету и проверить свои знания по географии?
 
-GeoGame объединяет визуальные викторины, интерактивные векторные карты и стратегические маршруты в 7 уникальных игровых режимах, охватывающих 250 стран и территорий. Расширяйте кругозор, изучайте карту мира и соревнуйтесь в глобальной таблице лидеров!
+GeoGame объединяет визуальные викторины, интерактивные векторные карты и стратегические маршруты в 9 уникальных игровых режимах, охватывающих 250 стран и территорий. Расширяйте кругозор, изучайте карту мира и соревнуйтесь в глобальной таблице лидеров!
 
-🎮 7 УНИКАЛЬНЫХ ГЕОГРАФИЧЕСКИХ РЕЖИМОВ
+🎮 9 УНИКАЛЬНЫХ ГЕОГРАФИЧЕСКИХ РЕЖИМОВ
 
 🚩 1. ОХОТА ЗА ФЛАГАМИ
 Угадывайте страны со всего мира по их национальным флагам. Сможете отличить похожие флаги — например, Румынию от Чада или Монако от Индонезии?
@@ -383,6 +419,12 @@ GeoGame объединяет визуальные викторины, интер
 🔍 7. НАЙТИ НА КАРТЕ (Интерактивная карта мира)
 Перемещайте и масштабируйте интерактивную векторную карту мира, нажимая прямо на нужную страну. Для небольших государств и островов предусмотрены удобные маркеры, а при затруднении доступна визуальная подсказка.
 
+⚖️ 8. БОЛЬШЕ ИЛИ МЕНЬШЕ?
+У какой из двух стран больше население или площадь? Чем длиннее серия верных ответов, тем больше очков!
+
+🚧 9. КТО НЕ СОСЕД?
+Три из четырёх стран граничат по суше с показанной страной, а одна — нет. Найдите лишнюю!
+
 ✨ ВОЗМОЖНОСТИ ДЛЯ ОБУЧЕНИЯ И СОРЕВНОВАНИЯ
 
 🎯 Два режима ввода:
@@ -393,10 +435,10 @@ GeoGame объединяет визуальные викторины, интер
 Играйте со всем миром или выбирайте любые из 7 континентов (Европа, Азия, Африка, Северная Америка, Южная Америка, Океания, Антарктида), а также включайте или отключайте территории без членства в ООН.
 
 📊 Подробный профиль и анализ стран:
-Отслеживайте общую точность, статистику по всем 7 режимам, количество открытых стран, лучшие результаты и список стран для тренировки — с поиском и сортировкой по каждой стране.
+Отслеживайте общую точность, статистику по всем 9 режимам, количество открытых стран, лучшие результаты и список стран для тренировки — с поиском и сортировкой по каждой стране.
 
 🏆 Глобальная таблица лидеров:
-Набирайте очки во всех 7 режимах, поднимайтесь на пьедестал топ-3 и открывайте профили других игроков, чтобы посмотреть их результаты по режимам.
+Набирайте очки во всех 9 режимах, поднимайтесь на пьедестал топ-3 и открывайте профили других игроков, чтобы посмотреть их результаты по режимам.
 
 🧳 Режим путешественника и облачная синхронизация:
 Начинайте играть сразу без регистрации. В любой момент войдите через Google в одно касание, чтобы перенести локальные очки в облако и попасть в таблицу лидеров.
