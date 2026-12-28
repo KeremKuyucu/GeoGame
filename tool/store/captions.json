@@ -1,7 +1,7 @@
 {
   "tr": {
     "hero": "Dünyayı ne kadar tanıyorsun?",
-    "hero_sub": "7 oyun, 250 ülke ve bölge",
+    "hero_sub": "9 oyun, 250 ülke ve bölge",
     "flag": "Bayrağı gör, ülkeyi bil",
     "findmap": "Haritada yerini bul",
     "distance": "Her tahminde biraz daha yaklaş",
@@ -13,7 +13,7 @@
   },
   "en": {
     "hero": "How well do you know the world?",
-    "hero_sub": "7 games, 250 countries and territories",
+    "hero_sub": "9 games, 250 countries and territories",
     "flag": "See the flag, name the country",
     "findmap": "Find it on the map",
     "distance": "Get closer with every guess",
@@ -25,7 +25,7 @@
   },
   "de": {
     "hero": "Wie gut kennst du die Welt?",
-    "hero_sub": "7 Spiele, 250 Länder und Gebiete",
+    "hero_sub": "9 Spiele, 250 Länder und Gebiete",
     "flag": "Flagge sehen, Land erkennen",
     "findmap": "Finde es auf der Karte",
     "distance": "Mit jedem Tipp näher dran",
@@ -37,7 +37,7 @@
   },
   "es": {
     "hero": "¿Cuánto sabes del mundo?",
-    "hero_sub": "7 juegos, 250 países y territorios",
+    "hero_sub": "9 juegos, 250 países y territorios",
     "flag": "Mira la bandera y adivina el país",
     "findmap": "Encuéntralo en el mapa",
     "distance": "Más cerca con cada intento",
@@ -49,7 +49,7 @@
   },
   "fr": {
     "hero": "Tu connais bien le monde ?",
-    "hero_sub": "7 jeux, 250 pays et territoires",
+    "hero_sub": "9 jeux, 250 pays et territoires",
     "flag": "Un drapeau, un pays à trouver",
     "findmap": "Trouve-le sur la carte",
     "distance": "Plus près à chaque essai",
@@ -61,7 +61,7 @@
   },
   "pt": {
     "hero": "Quanto você conhece o mundo?",
-    "hero_sub": "7 jogos, 250 países e territórios",
+    "hero_sub": "9 jogos, 250 países e territórios",
     "flag": "Veja a bandeira, diga o país",
     "findmap": "Encontre no mapa",
     "distance": "Mais perto a cada palpite",
@@ -73,7 +73,7 @@
   },
   "ru": {
     "hero": "Хорошо ли ты знаешь мир?",
-    "hero_sub": "7 игр, 250 стран и территорий",
+    "hero_sub": "9 игр, 250 стран и территорий",
     "flag": "Узнай страну по флагу",
     "findmap": "Найди страну на карте",
     "distance": "Ближе с каждой попыткой",
