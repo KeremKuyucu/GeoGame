@@ -42,13 +42,14 @@ abstract final class QuestionFactory {
   static bool _sameContinent(Country a, Country b) =>
       a.continents.any(b.continents.contains);
 
-  /// İki ülke ve bir ölçüt. [avoid] içindeki ülkeler mümkünse kullanılmaz.
-  /// Uygun çift yoksa null döner.
+  /// İki ülke ve bir ölçüt. [avoid] içindeki ülkeler mümkünse kullanılmaz,
+  /// [previous] ikilisi hiç sorulmaz. Uygun çift yoksa null döner.
   static QuizQuestion? compare(
     List<Country> pool,
     NextInt nextInt, {
     CompareMetric? metric,
     Set<String> avoid = const {},
+    Set<String> previous = const {},
   }) {
     final asked = metric ??
         CompareMetric.values[nextInt(CompareMetric.values.length)];
@@ -62,6 +63,9 @@ abstract final class QuestionFactory {
     ]) {
       for (final first in candidates.shuffledWith(nextInt)) {
         final rivals = candidates.where((c) {
+          if (previous.contains(first.iso3) && previous.contains(c.iso3)) {
+            return false;
+          }
           final ratio = _ratio(asked.valueOf(first), asked.valueOf(c));
           return ratio >= minCompareRatio && ratio <= maxRatio;
         }).toList();

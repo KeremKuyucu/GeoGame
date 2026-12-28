@@ -11,6 +11,7 @@ import 'package:geogame/services/game_log_service.dart';
 import 'package:geogame/services/game_service.dart';
 import 'package:geogame/services/haptic_service.dart';
 import 'package:geogame/services/question_factory.dart';
+import 'package:geogame/services/seeded_random.dart';
 
 class HigherLowerController {
   static const String _bestStreakKey = 'higherlower_best_streak';
@@ -40,18 +41,26 @@ class HigherLowerController {
   }
 
   void nextQuestion() {
-    final avoid = _recent.toSet();
-    question =
-        QuestionFactory.compare(Country.activePool, _random.nextInt,
-                avoid: avoid) ??
-            QuestionFactory.compare(Country.all, _random.nextInt,
-                avoid: avoid);
+    final previous = {...?question?.options.map((c) => c.iso3)};
+    question = _ask(Country.activePool, previous) ??
+        _ask(Country.activePool) ??
+        _ask(Country.all);
     selected = null;
     if (question == null) return;
 
     _recent.addAll(question!.options.map((c) => c.iso3));
     if (_recent.length > 16) _recent.removeRange(0, _recent.length - 16);
     GameLogService.startNewQuestion();
+  }
+
+  /// Bir ölçütte uygun ikili kalmadıysa diğerine bakar.
+  QuizQuestion? _ask(List<Country> pool, [Set<String> previous = const {}]) {
+    for (final metric in CompareMetric.values.shuffledWith(_random.nextInt)) {
+      final question = QuestionFactory.compare(pool, _random.nextInt,
+          metric: metric, avoid: _recent.toSet(), previous: previous);
+      if (question != null) return question;
+    }
+    return null;
   }
 
   /// Durum hemen değişir; dönen iş yalnızca kaydın yazılmasını bekler.
