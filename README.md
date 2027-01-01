@@ -52,18 +52,18 @@
 ## 🖼️ Screenshots
 
 ### 🎮 Gameplay Modes
-| Coat of Arms | Flag Quiz | Capital Quiz | Distance Game |
+| GeoGame | Flag Quiz | Find on Map | Distance Game |
 | :---: | :---: | :---: | :---: |
-| <img src="store/screenshots/coatofarms_game.png" width="180"/> | <img src="store/screenshots/flag_game.png" width="180"/> | <img src="store/screenshots/capital_game.png" width="180"/> | <img src="store/screenshots/distance_game.png" width="180"/> |
+| <img src="store/images/en/1.png" alt="GeoGame" width="180"/> | <img src="store/images/en/2.png" alt="Flag Quiz" width="180"/> | <img src="store/images/en/3.png" alt="Find on Map" width="180"/> | <img src="store/images/en/4.png" alt="Distance Game" width="180"/> |
 
-| Border Path | Borderline | Find on Map | Settings & Themes |
+| Border Path | Coat of Arms | Borderline | Capital Quiz & Themes |
 | :---: | :---: | :---: | :---: |
-| <img src="store/screenshots/borderpath_game.png" width="180"/> | <img src="store/screenshots/borderline_game.png" width="180"/> | <img src="store/screenshots/findmap_game.png" width="180"/> | <img src="store/screenshots/settings.png" width="180"/> |
+| <img src="store/images/en/5.png" alt="Border Path" width="180"/> | <img src="store/images/en/6.png" alt="Coat of Arms" width="180"/> | <img src="store/images/en/7.png" alt="Borderline" width="180"/> | <img src="store/images/en/8.png" alt="Capital Quiz & Themes" width="180"/> |
 
 ### 🏆 Menu & Community
-| Main Lobby | Global Leaderboard | Profile & Stats |
-| :---: | :---: | :---: |
-| <img src="store/screenshots/mainlobi.png" width="220"/> | <img src="store/screenshots/leaderboard.png" width="220"/> | <img src="store/screenshots/profile.png" width="220"/> |
+| Main Lobby | Global Leaderboard | Profile & Stats | Settings & Themes |
+| :---: | :---: | :---: | :---: |
+| <img src="store/screenshots/mainlobi.png" alt="Main Lobby" width="180"/> | <img src="store/screenshots/leaderboard.png" alt="Global Leaderboard" width="180"/> | <img src="store/screenshots/profile.png" alt="Profile & Stats" width="180"/> | <img src="store/screenshots/settings.png" alt="Settings & Themes" width="180"/> |
 
 ---
 
