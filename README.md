@@ -60,11 +60,6 @@
 | :---: | :---: | :---: | :---: |
 | <img src="store/images/en/5.png" alt="Border Path" width="180"/> | <img src="store/images/en/6.png" alt="Coat of Arms" width="180"/> | <img src="store/images/en/7.png" alt="Borderline" width="180"/> | <img src="store/images/en/8.png" alt="Capital Quiz & Themes" width="180"/> |
 
-### 🏆 Menu & Community
-| Main Lobby | Global Leaderboard | Profile & Stats | Settings & Themes |
-| :---: | :---: | :---: | :---: |
-| <img src="store/screenshots/mainlobi.png" alt="Main Lobby" width="180"/> | <img src="store/screenshots/leaderboard.png" alt="Global Leaderboard" width="180"/> | <img src="store/screenshots/profile.png" alt="Profile & Stats" width="180"/> | <img src="store/screenshots/settings.png" alt="Settings & Themes" width="180"/> |
-
 ---
 
 ## 🛠️ Local Setup & Development
@@ -92,8 +87,7 @@ To build and run the project locally:
    ```
 
 4. **Useful Scripts & Docs:**
-   * `python tool/store/build_images.py screenshots`: Re-renders the images in `store/screenshots/` from the app's own code; no device needed (requires Python with Pillow).
-   * `python tool/store/build_images.py --langs tr,en`: Builds the Google Play screenshots and feature graphic into `store/images/` (also requires Chrome or Edge).
+   * `python tool/store/build_images.py --langs tr,en`: Builds the Google Play screenshots and feature graphic into `store/images/` (requires Python with Pillow, and Chrome or Edge).
    * `.github/scripts/upload_play_store.py`: Resumable AAB upload tool for Google Play Console.
    * [docs/SUPABASE.md](docs/SUPABASE.md): Supabase database schema, triggers, views, and RLS setup for self-hosting.
 
