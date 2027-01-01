@@ -5,8 +5,6 @@
     python tool/store/build_images.py --no-capture        # ekranları yeniden çekme
     python tool/store/build_images.py clean a.png b.png   # telefon ekran
                                                           # görüntüsünü temizle
-    python tool/store/build_images.py screenshots         # store/screenshots'ı
-                                                          # yenile (README)
     python tool/store/build_images.py site                # web sitesi için
                                                           # 1920x1080 tanıtım resmi
 
@@ -90,22 +88,6 @@ def capture(langs, groups=("lobby", "quiz", "geo")):
                 print(r.stdout[-3000:], r.stderr[-1000:])
                 sys.exit(f"Ekranlar çekilemedi: {scenes}")
             print("çekildi:", scenes)
-
-
-# README ve play_store_mockups.html bu dosya adlarını kullanır.
-SCREENSHOTS = {
-    "lobby": "mainlobi", "leaderboard": "leaderboard", "profile": "profile", "settings": "settings",
-    **{g: g + "_game" for g in ("flag", "capital", "coatofarms", "borderline", "borderpath",
-                                "distance", "findmap")},
-}
-
-
-def screenshots(lang):
-    """store/screenshots içindeki düz ekran görüntülerini yeniler."""
-    capture([lang], ("lobby,profile", "quiz", "geo"))
-    for shot, name in SCREENSHOTS.items():
-        save(Image.open(SHOTS / lang / f"{shot}.png"), ROOT / f"store/screenshots/{name}.png")
-        print("yenilendi:", name)
 
 
 # ---------------------------------------------------------------- HTML yardımcıları
@@ -391,8 +373,6 @@ def main():
         a.add_argument("--bottom", type=int, help="alttan kesilecek piksel")
         o = a.parse_args(sys.argv[2:])
         return clean(o.files, o.top, o.bottom)
-    if sys.argv[1:2] == ["screenshots"]:
-        return screenshots(sys.argv[2] if len(sys.argv) > 2 else "en")
     if sys.argv[1:2] == ["site"]:
         a = argparse.ArgumentParser(prog="build_images.py site")
         a.add_argument("--no-capture", action="store_true")
