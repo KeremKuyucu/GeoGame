@@ -215,14 +215,40 @@ class CompareQuestion extends StatelessWidget {
     required this.onSelected,
   });
 
-  bool get _isPopulation => question.metric == CompareMetric.population;
+  IconData get _metricIcon => switch (question.metric!) {
+        CompareMetric.population => Icons.groups_rounded,
+        CompareMetric.area => Icons.square_foot_rounded,
+        CompareMetric.neighbors => Icons.hub_rounded,
+        CompareMetric.density => Icons.apartment_rounded,
+        CompareMetric.north => Icons.north_rounded,
+      };
 
-  IconData get _metricIcon =>
-      _isPopulation ? Icons.groups_rounded : Icons.square_foot_rounded;
+  String _ask(AppLocalizations l10n) => switch (question.metric!) {
+        CompareMetric.population => l10n.gameHigherlowerAskPopulation,
+        CompareMetric.area => l10n.gameHigherlowerAskArea,
+        CompareMetric.neighbors => l10n.gameHigherlowerAskNeighbors,
+        CompareMetric.density => l10n.gameHigherlowerAskDensity,
+        CompareMetric.north => l10n.gameHigherlowerAskNorth,
+      };
 
   String _value(BuildContext context, Country country) {
-    final number = formatNumber(context, question.metric!.valueOf(country));
-    return _isPopulation ? number : '$number km²';
+    final l10n = context.l10n;
+    final value = question.metric!.valueOf(country);
+    String number(num n) => formatNumber(context, n);
+    return switch (question.metric!) {
+      CompareMetric.population => number(value),
+      CompareMetric.area => '${number(value)} km²',
+      CompareMetric.neighbors =>
+        l10n.gameHigherlowerValueNeighbors(value.toInt()),
+      // Seyrek yerlerde tam sayıya yuvarlamak iki değeri aynı gösterirdi.
+      CompareMetric.density => l10n.gameHigherlowerValueDensity(number(
+          value >= 10
+              ? value.round()
+              : double.parse(value.toStringAsFixed(value >= 1 ? 1 : 2)))),
+      CompareMetric.north => value >= 0
+          ? l10n.gameHigherlowerValueNorth(number(value.round()))
+          : l10n.gameHigherlowerValueSouth(number(-value.round())),
+    };
   }
 
   AnswerState _stateOf(int index) {
@@ -240,9 +266,7 @@ class CompareQuestion extends StatelessWidget {
         Icon(_metricIcon, size: 40, color: palette.accent),
         const SizedBox(height: 6),
         Text(
-          _isPopulation
-              ? l10n.gameHigherlowerAskPopulation
-              : l10n.gameHigherlowerAskArea,
+          _ask(l10n),
           textAlign: TextAlign.center,
           style: TextStyle(
             fontFamily: AppFont.heading,

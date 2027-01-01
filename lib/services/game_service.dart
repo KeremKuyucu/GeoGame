@@ -158,6 +158,7 @@ class GameService {
     bool canAsk(Country c) => switch (_currentGameType) {
           GameType.coatofarms => c.coatOfArmsUrl.isNotEmpty,
           GameType.capital => c.capital.isNotEmpty,
+          GameType.flag => QuestionFactory.hasOwnFlag(c),
           _ => true,
         };
     final pool = Country.activePool.where(canAsk).toList();
@@ -202,8 +203,10 @@ class GameService {
       _recentTargetIso3s.removeAt(0);
     }
 
-    // Çeldiricileri optimize edilmiş algoritma ile seç
-    final distractors = _getDistractors(available, target);
+    // Bir önceki sorunun şıkları mümkünse tekrar gelmez.
+    final distractors = QuestionFactory.distractors(
+        _currentGameType, target, available, _random.nextInt,
+        avoid: _lastRoundOptionIso3s.toSet());
 
     // Seçenekleri oluştur ve karıştır
     final options = [target, ...distractors]..shuffle(_random);
@@ -256,71 +259,6 @@ class GameService {
     _buttons = GameButton.createButtons(question.options);
     buttonsRevision.value++;
     GameLogService.startNewQuestion();
-  }
-
-  /// Optimize edilmiş, tekrar önleyici çeldirici algoritması
-  static List<Country> _getDistractors(
-      List<Country> available, Country target) {
-    // 1. Aynı kıtadan adayları filtrele
-    final sameContinentCandidates = available
-        .where((c) =>
-            c.iso3 != target.iso3 &&
-            c.continents.any((cont) => target.continents.contains(cont)))
-        .toList();
-
-    final distractors = <Country>[];
-
-    // Bir önceki soruda şık olarak çıkmamış "taze" aynı kıta ülkelerini önceliklendir
-    if (sameContinentCandidates.isNotEmpty) {
-      final freshSameContinent = sameContinentCandidates
-          .where((c) => !_lastRoundOptionIso3s.contains(c.iso3))
-          .toList();
-
-      if (freshSameContinent.length >= 3) {
-        distractors.addAll(freshSameContinent.pickRandomCount(3, _random));
-      } else {
-        distractors.addAll(freshSameContinent);
-        final remainingSameContinent = sameContinentCandidates
-            .where((c) => !distractors.any((d) => d.iso3 == c.iso3))
-            .toList();
-        final neededFromSame = math.min(3 - distractors.length, remainingSameContinent.length);
-        if (neededFromSame > 0) {
-          distractors.addAll(
-              remainingSameContinent.pickRandomCount(neededFromSame, _random));
-        }
-      }
-    }
-
-    // 2. Eğer aynı kıtadan 3 tane çıkmadıysa, kalan havuzdan tamamla
-    if (distractors.length < 3) {
-      final needed = 3 - distractors.length;
-      final otherCandidates = available
-          .where((c) =>
-              c.iso3 != target.iso3 &&
-              !distractors.any((d) => d.iso3 == c.iso3))
-          .toList();
-
-      // Havuzdan da öncelikle önceki soruda şıklarda yer almamış ülkeleri seç
-      final freshOther = otherCandidates
-          .where((c) => !_lastRoundOptionIso3s.contains(c.iso3))
-          .toList();
-
-      if (freshOther.length >= needed) {
-        distractors.addAll(freshOther.pickRandomCount(needed, _random));
-      } else {
-        distractors.addAll(freshOther);
-        final stillNeeded = 3 - distractors.length;
-        final restCandidates = otherCandidates
-            .where((c) => !distractors.any((d) => d.iso3 == c.iso3))
-            .toList();
-        if (stillNeeded > 0 && restCandidates.isNotEmpty) {
-          distractors.addAll(restCandidates.pickRandomCount(
-              math.min(stillNeeded, restCandidates.length), _random));
-        }
-      }
-    }
-
-    return distractors;
   }
 
   // --------------------------------------------------------------------------

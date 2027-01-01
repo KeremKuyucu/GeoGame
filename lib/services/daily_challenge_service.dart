@@ -51,7 +51,7 @@ abstract final class DailyChallengeService {
   /// Buradaki ya da [QuestionFactory] içindeki bir seçim adımı değişirse o
   /// günün soruları sürümler arasında farklılaşır; tohumdaki sürüm artırılmalı.
   static List<QuizQuestion> questionsFor(String day) {
-    final random = SeededRandom('geogame-daily-1-$day');
+    final random = SeededRandom('geogame-daily-2-$day');
     final pool = Country.all.where((c) => c.isUNMember).toList()
       ..sort((a, b) => a.iso3.compareTo(b.iso3));
     final used = <String>{};

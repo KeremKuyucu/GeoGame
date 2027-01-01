@@ -49,11 +49,21 @@ void main() {
       for (var i = 0; i < 1500; i++) {
         final q = QuestionFactory.compare(all, random.nextInt)!;
         final [a, b] = [for (final c in q.options) q.metric!.valueOf(c)];
-        expect(math.min(a, b), greaterThan(0));
-        expect(math.max(a, b) / math.min(a, b),
-            inInclusiveRange(1.2, QuestionFactory.maxCompareRatio));
+        expect(q.options.every(q.metric!.canAsk), isTrue);
+        expect(q.metric!.isFairPair(a, b), isTrue, reason: q.metric!.name);
         expect(q.metric!.valueOf(q.answer), math.max(a, b));
       }
+    });
+
+    test('yeni ölçütlerin kuralları', () {
+      expect(CompareMetric.neighbors.isFairPair(3, 4), isFalse);
+      expect(CompareMetric.neighbors.isFairPair(3, 5), isTrue);
+      expect(CompareMetric.neighbors.canAsk(byIso('JPN')), isFalse);
+      expect(CompareMetric.north.canAsk(byIso('ARG')), isTrue);
+      expect(CompareMetric.north.isFairPair(-5, 5), isTrue);
+      expect(CompareMetric.north.isFairPair(39, 46), isFalse);
+      expect(CompareMetric.density.valueOf(byIso('BGD')),
+          greaterThan(CompareMetric.density.valueOf(byIso('MNG'))));
     });
 
     test('nüfusu 0 olan ve kaçınılan ülke sorulmaz', () {
@@ -121,6 +131,67 @@ void main() {
       expect(
           QuestionFactory.notNeighbor(oceania, un, math.Random(5).nextInt),
           isNull);
+    });
+  });
+
+  group('çeldiriciler', () {
+    final random = math.Random(7);
+    List<String> pick(GameType type, String iso3) => [
+          for (final c in QuestionFactory.distractors(
+              type, byIso(iso3), all, random.nextInt))
+            c.iso3,
+        ];
+
+    test('cevaba yakın ülkelerden seçilir', () {
+      for (var i = 0; i < 100; i++) {
+        for (final iso3 in pick(GameType.capital, 'TUR')) {
+          final c = byIso(iso3);
+          expect(
+              GameService.distanceKm(byIso('TUR').latitude,
+                  byIso('TUR').longitude, c.latitude, c.longitude),
+              lessThan(2500),
+              reason: iso3);
+        }
+      }
+    });
+
+    test('bayrakta benzeyenler gelir, birebir aynıları gelmez', () {
+      for (var i = 0; i < 100; i++) {
+        final australia = pick(GameType.flag, 'AUS');
+        expect(australia, isNot(contains('HMD')));
+        expect(australia.toSet().length, 3);
+        expect(pick(GameType.flag, 'IDN'), isNot(contains('MCO')));
+        expect(pick(GameType.flag, 'ROU'), isNot(contains('TCD')));
+        expect(pick(GameType.flag, 'ROU'),
+            anyOf(contains('MDA'), contains('AND')));
+        final norway = pick(GameType.flag, 'NOR');
+        expect(norway, isNot(anyOf(contains('SJM'), contains('BVT'))));
+      }
+    });
+
+    test('armada benzeyenler gelir', () {
+      for (var i = 0; i < 100; i++) {
+        final egypt = pick(GameType.coatofarms, 'EGY');
+        expect(
+            egypt.where(
+                {'IRQ', 'YEM', 'PSE', 'SYR', 'SDN', 'SSD', 'ARE'}.contains),
+            hasLength(greaterThanOrEqualTo(2)));
+        expect(pick(GameType.coatofarms, 'GGY'), isNot(contains('JEY')));
+      }
+    });
+
+    test('kendi bayrağı olmayan bölge sorulmaz ve şık olmaz', () {
+      const borrowed = {'SJM', 'BVT', 'MAF', 'HMD', 'UMI'};
+      for (final target in all.where(QuestionFactory.hasOwnFlag)) {
+        final chosen = pick(GameType.flag, target.iso3);
+        expect(chosen.length, 3, reason: target.iso3);
+        expect(chosen.where(borrowed.contains), isEmpty, reason: target.iso3);
+      }
+      for (var i = 0; i < 300; i++) {
+        final q =
+            QuestionFactory.identify(GameType.flag, all, random.nextInt)!;
+        expect(borrowed, isNot(contains(q.subject.iso3)));
+      }
     });
   });
 

@@ -34,16 +34,16 @@ void main() {
       expect(
         DailyChallengeService.questionsFor('2027-01-01').map(_describe),
         [
-          'coatofarms AFG AFG,IRQ,MYS,MNG 0',
-          'flag FIN FIN,HRV,DNK,CZE 0',
-          'notneighbor MEX GTM,USA,CUB,BLZ 2',
-          'flag ZMB SOM,ZMB,SDN,TCD 1',
-          'capital NLD HUN,NLD,MDA,GBR 1',
-          'notneighbor BRA SUR,CHL,GUY,ARG 1',
-          'coatofarms IRN IRN,SYR,NPL,OMN 0',
-          'higherlower SDN SDN,LBN 0 population',
-          'higherlower ITA LKA,ITA 1 area',
-          'capital NPL SAU,VNM,NPL,JPN 2',
+          'coatofarms HTI BHS,ATG,JAM,HTI 3',
+          'coatofarms MDA SVK,MDA,ROU,MEX 1',
+          'higherlower THA LTU,THA 1 density',
+          'capital PRK PRK,RUS,VNM,JPN 0',
+          'higherlower MNE MNE,GBR 0 neighbors',
+          'notneighbor IRN KWT,IRQ,AFG,PAK 0',
+          'notneighbor KEN MWI,ETH,TZA,SSD 0',
+          'flag PAK NPL,TKM,AFG,PAK 3',
+          'flag JOR SDN,ARE,JOR,ARM 2',
+          'capital KIR VUT,SLB,TUV,KIR 3',
         ],
       );
     });
@@ -72,7 +72,7 @@ void main() {
               .where((q) => q.type == GameType.higherlower)
               .map((q) => q.metric)
               .toSet(),
-          CompareMetric.values.toSet(),
+          hasLength(2),
         );
         expect(seen.add(questions.map(_describe).join()), isTrue);
       }
