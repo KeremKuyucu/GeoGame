@@ -203,7 +203,7 @@ abstract final class GameLogService {
           debugPrint('❌ Question log rejected ($type): $e');
           TelemetryService.sendError(
             event: 'question_log_sync_error',
-            message: e.message,
+            error: e,
             metadata: {'code': e.code, 'game_type': type},
           );
         } catch (e) {
@@ -293,14 +293,14 @@ abstract final class GameLogService {
       debugPrint('❌ Question log sync PostgrestException: $e');
       TelemetryService.sendError(
         event: 'question_log_sync_error',
-        message: e.message,
+        error: e,
         metadata: {'code': e.code},
       );
     } catch (e, stack) {
       debugPrint('❌ Question log sync genel hata: $e');
       TelemetryService.sendError(
         event: 'question_log_sync_error',
-        message: e.toString(),
+        error: e,
         stackTrace: stack,
       );
     }

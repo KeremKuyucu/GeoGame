@@ -96,7 +96,7 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
     } catch (e, stack) {
       TelemetryService.sendError(
         event: 'feedback_send_failed',
-        message: e.toString(),
+        error: e,
         stackTrace: stack,
         metadata: {
           'sebep': subject,

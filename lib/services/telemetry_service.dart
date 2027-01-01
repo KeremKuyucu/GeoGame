@@ -1,198 +1,239 @@
+import 'dart:async';
 import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
-import 'package:http/http.dart' as http;
-import 'package:geogame/screens/settings/settings_controller.dart';
-import 'package:geogame/services/auth_service.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 
+/// Açılış ve hata kayıtlarını kuyucu.dev'e gönderir.
+///
+/// Bu dosya GeoGame, Okey Defteri, DiscordStorage ve Kese'de birebir aynıdır:
+/// değiştirince diğerlerine de kopyala. Uygulamaya özel her şey [configure]
+/// ile verilir.
+///
+/// Sıra: [configure], [captureErrors], ayarlar okununca [start], oturum
+/// bilgisi hazır olunca [appOpened].
 class TelemetryService {
+  TelemetryService._();
+
   static const String _uidKey = 'app_unique_id';
   static const String _logApiUrl = 'https://kuyucu.dev/api/logs';
   static const String _errorLogApiUrl = 'https://kuyucu.dev/api/error-logs';
   static const Duration _requestTimeout = Duration(seconds: 5);
-  static final http.Client _client = http.Client();
 
-  static Future<String> getAppVersion() async {
-    try {
-      final info = await PackageInfo.fromPlatform();
-      final version = info.version;
-      final buildNumber = info.buildNumber;
-      return buildNumber.isNotEmpty ? '$version+$buildNumber' : version;
-    } catch (e) {
-      debugPrint('TelemetryService package_info_plus hatası: $e');
-      return 'Version Error';
-    }
+  /// Bir açılışta gönderilen farklı hata sayısının sınırı.
+  static const int _maxErrors = 20;
+
+  static http.Client _client = http.Client();
+  static String? _app;
+  static bool Function() _isEnabled = () => false;
+  static String? Function()? _userId;
+  static bool _sendErrorText = true;
+
+  static bool _started = false;
+  static bool _openedSent = false;
+  static String? _temporaryUid;
+  static final Set<String> _seenErrors = {};
+  static final List<Future<void> Function()> _earlyErrors = [];
+
+  /// [isEnabled] kullanıcının gönderim ayarını, [userId] oturum kimliğini
+  /// okur; kimlik yoksa cihazda üretilen rastgele kimlik kullanılır.
+  ///
+  /// Hata mesajında kişisel bilgi çıkabilecek uygulamalar [sendErrorText]'i
+  /// kapatır: mesajın yerine yalnızca hatanın türü gönderilir.
+  static void configure({
+    required String app,
+    required bool Function() isEnabled,
+    String? Function()? userId,
+    bool sendErrorText = true,
+    http.Client? client,
+  }) {
+    _app = app;
+    _isEnabled = isEnabled;
+    _userId = userId;
+    _sendErrorText = sendErrorText;
+    if (client != null) _client = client;
+    _started = false;
+    _openedSent = false;
+    _temporaryUid = null;
+    _seenErrors.clear();
+    _earlyErrors.clear();
   }
 
-  static Future<String> getEffectiveUid() async {
-    try {
-      final supabaseUid = AuthService.currentUserId;
-      if (supabaseUid != null && supabaseUid.isNotEmpty) {
-        return supabaseUid;
-      }
-    } catch (e) {
-      debugPrint('TelemetryService Supabase UID alınamadı: $e');
-    }
-
-    final prefs = await SharedPreferences.getInstance();
-    String? localUid = prefs.getString(_uidKey);
-    if (localUid == null) {
-      localUid = const Uuid().v4();
-      await prefs.setString(_uidKey, localUid);
-    }
-    return localUid;
-  }
-
-  static String? _sanitize(dynamic val, {int maxLength = 2000}) {
-    if (val == null) return null;
-    final str = val.toString();
-    if (str.length <= maxLength) return str;
-    return '${str.substring(0, maxLength)}\n...[truncated]';
-  }
-
-  static String get platformName {
-    if (kIsWeb) return 'web';
-    switch (defaultTargetPlatform) {
-      case TargetPlatform.android:
-        return 'android';
-      case TargetPlatform.iOS:
-        return 'ios';
-      case TargetPlatform.windows:
-        return 'windows';
-      case TargetPlatform.macOS:
-        return 'macos';
-      case TargetPlatform.linux:
-        return 'linux';
-      case TargetPlatform.fuchsia:
-        return 'fuchsia';
-    }
-  }
-
-  /// Global Flutter ve Platform hata yakalayıcılarını kurar
-  static void setupErrorHandling() {
-    // Global hata yakalama (Flutter UI & Framework hataları)
+  /// Yakalanmayan Flutter ve platform hatalarını dinler.
+  static void captureErrors() {
     FlutterError.onError = (details) {
       FlutterError.presentError(details);
+      // Yüklenemeyen resim gibi, Flutter'ın önemsiz saydığı hatalar.
+      if (details.silent) return;
       sendError(
         event: 'flutter_uncaught_error',
-        message: details.exceptionAsString(),
+        error: details.exception,
         stackTrace: details.stack,
         metadata: {
           'library': details.library,
-          if (details.context != null) 'context': details.context.toString(),
+          if (_sendErrorText && details.context != null)
+            'context': details.context.toString(),
         },
       );
     };
 
-    // Asenkron ve platform seviyesi yakalanmamış hatalar
     PlatformDispatcher.instance.onError = (error, stack) {
+      debugPrint('$error\n$stack');
       sendError(
         event: 'platform_uncaught_error',
-        message: error.toString(),
+        error: error,
         stackTrace: stack,
       );
-      return false;
+      return true;
     };
   }
 
-  /// Uygulama açılışında arka planda çağrılacak telemetri metodu (her açılışta gönderilir)
-  static Future<void> init() async {
-    try {
-      await getAppVersion();
-
-      if (!SettingsController.settings.telemetryEnabled) return;
-
-      await sendEvent('app_opened');
-    } catch (e) {
-      debugPrint('TelemetryService init hatası: $e');
+  /// Ayarlar okununca çağrılır. Daha önce oluşan hatalar bekletilir ve
+  /// gönderim açıksa şimdi gönderilir; kapalıysa silinir.
+  static void start() {
+    _started = true;
+    final early = [..._earlyErrors];
+    _earlyErrors.clear();
+    for (final send in early) {
+      unawaited(send());
     }
   }
 
-  /// Genel telemetri olayı gönderme metodu (Genişletilebilir event mimarisi)
+  /// Uygulamanın açıldığını bir açılışta bir kez bildirir. Açılışı
+  /// bekletmemek için `await` edilmez.
+  static Future<void> appOpened() async {
+    if (_openedSent || !_canSend) return;
+    _openedSent = true;
+    await sendEvent('app_opened');
+  }
+
   static Future<void> sendEvent(
-    String eventName, {
-    Map<String, dynamic>? additionalData,
-  }) async {
-    try {
-      if (!SettingsController.settings.telemetryEnabled) return;
-
-      final effectiveUid = await getEffectiveUid();
-      final effectiveAppVersion = await getAppVersion();
-
-      final bodyData = {
-        'uid': effectiveUid,
-        'app': 'geogame',
-        'app_version': effectiveAppVersion,
-        'is_debug': kDebugMode,
-        'event': eventName,
-        'platform': platformName,
-        if (additionalData != null) ...additionalData,
-      };
-
-      final response = await _client
-          .post(
-            Uri.parse(_logApiUrl),
-            headers: {'Content-Type': 'application/json'},
-            body: jsonEncode(bodyData),
-          )
-          .timeout(_requestTimeout);
-
-      if (response.statusCode == 200 || response.statusCode == 201) {
-        debugPrint(
-            '✅ Telemetri başarıyla gönderildi: $eventName ($effectiveUid)');
-      } else {
-        debugPrint(
-            '⚠️ Telemetri gönderilemedi. Status: ${response.statusCode}');
-      }
-    } catch (e) {
-      debugPrint('Telemetri gönderim hatası: $e');
-    }
-  }
-
-  /// Hata kayıtlarını 'https://kuyucu.dev/api/error-logs' uç noktasına gönderir.
-  static Future<void> sendError({
-    required String event,
-    required String message,
-    dynamic stackTrace,
+    String event, {
     Map<String, dynamic>? metadata,
   }) async {
-    try {
-      if (!SettingsController.settings.telemetryEnabled) return;
+    if (!_canSend) return;
+    await _post(_logApiUrl, event, {'metadata': metadata ?? {}});
+  }
 
-      final effectiveUid = await getEffectiveUid();
-      final effectiveAppVersion = await getAppVersion();
-
-      final bodyData = {
-        'uid': effectiveUid,
-        'app': 'geogame',
-        'app_version': effectiveAppVersion,
-        'is_debug': kDebugMode,
-        'event': event,
-        'platform': platformName,
-        'message': _sanitize(message, maxLength: 3000) ?? message,
-        if (stackTrace != null)
-          'stackTrace': _sanitize(stackTrace, maxLength: 5000),
-        if (metadata != null) 'metadata': metadata,
-      };
-
-      final response = await _client
-          .post(
-            Uri.parse(_errorLogApiUrl),
-            headers: {'Content-Type': 'application/json'},
-            body: jsonEncode(bodyData),
-          )
-          .timeout(_requestTimeout);
-
-      if (response.statusCode == 200 || response.statusCode == 201) {
-        debugPrint('✅ Hata kaydı başarıyla iletildi: $event ($effectiveUid)');
-      } else {
-        debugPrint('⚠️ Hata kaydı iletilemedi. Status: ${response.statusCode}');
+  /// Aynı hatayı bir açılışta yalnızca bir kez gönderir. [metadata] olduğu
+  /// gibi gider; içine kişisel bilgi konmamalıdır.
+  static Future<void> sendError({
+    required String event,
+    required Object error,
+    StackTrace? stackTrace,
+    Map<String, dynamic>? metadata,
+  }) async {
+    if (_app == null) return;
+    if (!_started) {
+      if (_earlyErrors.length < _maxErrors) {
+        _earlyErrors.add(
+          () => sendError(
+            event: event,
+            error: error,
+            stackTrace: stackTrace,
+            metadata: metadata,
+          ),
+        );
       }
+      return;
+    }
+    if (!_canSend || _seenErrors.length >= _maxErrors) return;
+
+    final type = error.runtimeType.toString();
+    final text = _sendErrorText ? error.toString().trim() : '';
+    if (!_seenErrors.add('$event|$type|${stackTrace ?? text}')) return;
+
+    await _post(_errorLogApiUrl, event, {
+      'message': text.isEmpty ? type : _truncate(text, 3000),
+      if (stackTrace != null)
+        'stackTrace': _truncate(stackTrace.toString(), 5000),
+      'metadata': {...?metadata, 'error_type': type},
+    });
+  }
+
+  static Future<String> getEffectiveUid() async {
+    try {
+      final userId = _userId?.call()?.trim();
+      if (userId != null && userId.isNotEmpty) return userId;
     } catch (e) {
-      // Hata gönderimi sırasında oluşan hatalar sessizce geçilir (asla recursive çağrı yapılmaz)
-      debugPrint('Hata kaydı gönderme hatası: $e');
+      debugPrint('Telemetri: oturum kimliği okunamadı: $e');
+    }
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final saved = prefs.getString(_uidKey);
+      if (saved != null && saved.isNotEmpty) return saved;
+      final created = const Uuid().v4();
+      await prefs.setString(_uidKey, created);
+      return created;
+    } catch (e) {
+      debugPrint('Telemetri: cihaz kimliği okunamadı: $e');
+      return _temporaryUid ??= const Uuid().v4();
     }
   }
+
+  /// Okunamazsa boş döner.
+  static Future<String> getAppVersion() async {
+    try {
+      final info = await PackageInfo.fromPlatform();
+      return info.buildNumber.isNotEmpty
+          ? '${info.version}+${info.buildNumber}'
+          : info.version;
+    } catch (e) {
+      debugPrint('Telemetri: sürüm okunamadı: $e');
+      return '';
+    }
+  }
+
+  static String get platformName {
+    if (kIsWeb) return 'web';
+    return switch (defaultTargetPlatform) {
+      TargetPlatform.android => 'android',
+      TargetPlatform.iOS => 'ios',
+      TargetPlatform.windows => 'windows',
+      TargetPlatform.macOS => 'macos',
+      TargetPlatform.linux => 'linux',
+      TargetPlatform.fuchsia => 'fuchsia',
+    };
+  }
+
+  static bool get _canSend => _app != null && _started && _isEnabled();
+
+  /// Gönderilemeyen kayıt atılır; buradan hiçbir zaman hata çıkmaz.
+  static Future<void> _post(
+    String url,
+    String event,
+    Map<String, dynamic> body,
+  ) async {
+    try {
+      final response = await _client
+          .post(
+            Uri.parse(url),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({
+              'uid': await getEffectiveUid(),
+              'app': _app,
+              'app_version': await getAppVersion(),
+              'is_debug': kDebugMode,
+              'event': event,
+              'platform': platformName,
+              ...body,
+            }),
+          )
+          .timeout(_requestTimeout);
+      if (response.statusCode != 200 && response.statusCode != 201) {
+        debugPrint('Telemetri gönderilemedi ($event): ${response.statusCode}');
+      }
+    } catch (e) {
+      debugPrint('Telemetri gönderilemedi ($event): $e');
+    }
+  }
+
+  static String _truncate(String text, int maxLength) =>
+      text.length <= maxLength
+      ? text
+      : '${text.substring(0, maxLength)}\n...[truncated]';
 }

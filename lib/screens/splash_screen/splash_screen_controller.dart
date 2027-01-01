@@ -17,7 +17,7 @@ class SplashScreenController {
       await LastGameService.load();
       await DailyChallengeService.load();
       AdService.initialize();
-      TelemetryService.init();
+      TelemetryService.appOpened();
       AuthService.initAuthStateListener();
       AuthService.restoreSessionSync();
       await BonusService.loadBonus();
