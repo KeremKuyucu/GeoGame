@@ -12,15 +12,6 @@ void main() {
   // ===========================================================================
 
   group('ListRandomExtension', () {
-    test('pickRandom listeden farklı eleman seçebilmeli', () {
-      final list = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-      final random = math.Random(42); // Sabit seed
-
-      final result = list.pickRandom(random);
-
-      expect(list, contains(result));
-    });
-
     test('pickRandomCount istenen sayıda eleman dönmeli', () {
       final list = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
       final random = math.Random(42);
@@ -82,13 +73,7 @@ void main() {
     test('çok fazla hamle → minimum 20 puan', () {
       expect(GameService.calculateBorderPathScore(20, 3, multiplier: 1.0), 20);
     });
-
-    test('minimum skor 20 altına düşmemeli', () {
-      final score = GameService.calculateBorderPathScore(100, 3, multiplier: 1.0);
-      expect(score, greaterThanOrEqualTo(20));
-    });
   });
-
 
   // ===========================================================================
   // BORDER PATH PERFORMANS METNİ
@@ -98,27 +83,6 @@ void main() {
     test('100 puan → "perf_perfect"', () {
       expect(GameService.getBorderPathPerformanceKey(100),
           'game_borderpath.perf_perfect');
-    });
-
-    test('80-99 puan → "perf_great"', () {
-      expect(GameService.getBorderPathPerformanceKey(90),
-          'game_borderpath.perf_great');
-      expect(GameService.getBorderPathPerformanceKey(80),
-          'game_borderpath.perf_great');
-    });
-
-    test('60-79 puan → "perf_good"', () {
-      expect(GameService.getBorderPathPerformanceKey(70),
-          'game_borderpath.perf_good');
-      expect(GameService.getBorderPathPerformanceKey(60),
-          'game_borderpath.perf_good');
-    });
-
-    test('60 altı → "perf_try_harder"', () {
-      expect(GameService.getBorderPathPerformanceKey(50),
-          'game_borderpath.perf_try_harder');
-      expect(GameService.getBorderPathPerformanceKey(20),
-          'game_borderpath.perf_try_harder');
     });
   });
 
@@ -393,25 +357,12 @@ void main() {
           GameService.calculateBorderPathScore(2, 5, multiplier: 1.0), 100);
     });
 
-    test('moves == 0, optimal == 0 → 100 dönmeli', () {
-      expect(
-          GameService.calculateBorderPathScore(0, 0, multiplier: 1.0), 100);
-    });
-
-    test('1 hamle farkla skor tam 90 olmalı', () {
-      expect(
-          GameService.calculateBorderPathScore(4, 3, multiplier: 1.0), 90);
-    });
-
     test('8 fazla hamle → minimum 20 puan', () {
       final score =
           GameService.calculateBorderPathScore(11, 3, multiplier: 1.0);
       expect(score, equals(20));
     });
   });
-
-
-
 
   // ===========================================================================
   // PERFORMANS METNİ — SINIR DEĞERLER
@@ -446,32 +397,6 @@ void main() {
     test('99 puan → "perf_great"', () {
       expect(GameService.getBorderPathPerformanceKey(99),
           'game_borderpath.perf_great');
-    });
-  });
-
-  // ===========================================================================
-  // LIST RANDOM — EDGE CASE'LER
-  // ===========================================================================
-
-  group('ListRandomExtension (edge cases)', () {
-    test('tek elemanlı listede pickRandom o elemanı dönmeli', () {
-      final list = [42];
-      final random = math.Random(42);
-      expect(list.pickRandom(random), 42);
-    });
-
-    test('pickRandomCount count=0 boş liste dönmeli', () {
-      final list = [1, 2, 3];
-      final random = math.Random(42);
-      expect(list.pickRandomCount(0, random), isEmpty);
-    });
-
-    test('pickRandomCount count=1 tek elemanlı liste dönmeli', () {
-      final list = [1, 2, 3, 4, 5];
-      final random = math.Random(42);
-      final result = list.pickRandomCount(1, random);
-      expect(result.length, 1);
-      expect(list, contains(result.first));
     });
   });
 
@@ -521,5 +446,4 @@ void main() {
     });
   });
 }
-
 

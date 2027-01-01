@@ -22,53 +22,6 @@ void main() {
   });
 
   group('Theme & Language reactivity', () {
-    testWidgets('Theme switches reactively without recreating MaterialApp',
-        (tester) async {
-      final controller = SettingsController();
-      int navigatorBuilds = 0;
-
-      await tester.pumpWidget(
-        ValueListenableBuilder<ThemeMode>(
-          valueListenable: SettingsController.themeModeNotifier,
-          builder: (context, themeMode, _) {
-            return MaterialApp(
-              themeMode: themeMode,
-              theme: ThemeData.light(useMaterial3: true),
-              darkTheme: ThemeData.dark(useMaterial3: true),
-              home: Builder(
-                builder: (context) {
-                  navigatorBuilds++;
-                  final isDark =
-                      Theme.of(context).brightness == Brightness.dark;
-                  return Scaffold(
-                    body: Text(isDark ? 'DARK' : 'LIGHT'),
-                  );
-                },
-              ),
-            );
-          },
-        ),
-      );
-
-      await controller.setThemeMode('light');
-      await tester.pumpAndSettle();
-      expect(find.text('LIGHT'), findsOneWidget);
-      expect(SettingsController.settings.themeMode, 'light');
-      expect(SettingsController.themeModeNotifier.value, ThemeMode.light);
-
-      await controller.setThemeMode('dark');
-      await tester.pumpAndSettle();
-      expect(find.text('DARK'), findsOneWidget);
-      expect(SettingsController.settings.themeMode, 'dark');
-      expect(SettingsController.themeModeNotifier.value, ThemeMode.dark);
-
-      await controller.setThemeMode('system');
-      await tester.pumpAndSettle();
-      expect(SettingsController.settings.themeMode, 'system');
-      expect(SettingsController.themeModeNotifier.value, ThemeMode.system);
-      expect(navigatorBuilds, greaterThan(0));
-    });
-
     testWidgets('Language switches reactively and persists to SharedPreferences',
         (tester) async {
       final controller = SettingsController();

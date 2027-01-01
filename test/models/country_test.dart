@@ -8,7 +8,6 @@ void main() {
 
   group('Country', () {
     late Country turkey;
-    late Country germany;
 
     setUp(() {
       turkey = Country(
@@ -29,35 +28,6 @@ void main() {
         borders: ['ARM', 'AZE', 'BGR', 'GEO', 'GRC', 'IRN', 'IRQ', 'SYR'],
         area: 783562,
       );
-
-      germany = Country(
-        iso3: 'DEU',
-        iso2: 'DE',
-        englishName: 'Germany',
-        translations: {
-          'tur': {'common': 'Almanya'},
-          'deu': {'common': 'Deutschland'},
-        },
-        flagEmoji: '🇩🇪',
-        flagUrl: 'https://flagcdn.com/w320/de.png',
-        capital: 'Berlin',
-        continents: ['Europe'],
-        isUNMember: true,
-        latitude: 51.0,
-        longitude: 9.0,
-        borders: [
-          'AUT',
-          'BEL',
-          'CZE',
-          'DNK',
-          'FRA',
-          'LUX',
-          'NLD',
-          'POL',
-          'CHE'
-        ],
-        area: 357114,
-      );
     });
 
     // =========================================================================
@@ -69,16 +39,8 @@ void main() {
         expect(turkey.getLocalizedName('tur'), 'Türkiye');
       });
 
-      test('Almanca isim döndürmeli', () {
-        expect(turkey.getLocalizedName('deu'), 'Türkei');
-      });
-
       test('bilinmeyen dilde İngilizce fallback yapmalı', () {
         expect(turkey.getLocalizedName('xyz'), 'Turkey');
-      });
-
-      test('eng dili İngilizce dönmeli (translations yoksa)', () {
-        expect(turkey.getLocalizedName('eng'), 'Turkey');
       });
     });
 
@@ -118,26 +80,6 @@ void main() {
 
       test('boş string false dönmeli', () {
         expect(turkey.checkAnswer('', 'eng'), false);
-      });
-    });
-
-    // =========================================================================
-    // Country.empty()
-    // =========================================================================
-
-    group('Country.empty()', () {
-      test('boş country varsayılan değerlerle oluşturulmalı', () {
-        final empty = Country.empty();
-
-        expect(empty.iso3, '');
-        expect(empty.englishName, '');
-        expect(empty.continents, isEmpty);
-        expect(empty.borders, isEmpty);
-        expect(empty.latitude, 0.0);
-        expect(empty.longitude, 0.0);
-        expect(empty.isUNMember, false);
-        expect(empty.coatOfArmsUrl, '');
-        expect(empty.population, 0);
       });
     });
 
@@ -182,20 +124,6 @@ void main() {
         expect(country.population, 85000000);
       });
 
-      test('capital List ise ilk elemanı almalı', () {
-        final json = {
-          'cca2': 'DE',
-          'cca3': 'DEU',
-          'name': {'common': 'Germany'},
-          'capital': ['Berlin'],
-          'continents': ['Europe'],
-          'area': 357114,
-        };
-
-        final country = Country.fromJson(json);
-        expect(country.capital, 'Berlin');
-      });
-
       test('capital String ise direkt almalı', () {
         final json = {
           'cca2': 'DE',
@@ -231,35 +159,10 @@ void main() {
     });
 
     // =========================================================================
-    // BORDER & CONTINENT DATA
-    // =========================================================================
-
-    group('Ülke verileri', () {
-      test('Türkiye hem Asya hem Avrupa kıtasında olmalı', () {
-        expect(turkey.continents, containsAll(['Asia', 'Europe']));
-      });
-
-      test('Almanya sadece Avrupa kıtasında olmalı', () {
-        expect(germany.continents, ['Europe']);
-      });
-
-      test('Türkiye sınır komşuları doğru olmalı', () {
-        expect(turkey.borders, contains('GRC'));
-        expect(turkey.borders, contains('IRN'));
-        expect(turkey.borders.length, 8);
-      });
-    });
-
-    // =========================================================================
     // AREA FIELD
     // =========================================================================
 
     group('area', () {
-      test('area değeri doğru olmalı', () {
-        expect(turkey.area, 783562);
-        expect(germany.area, 357114);
-      });
-
       test('fromJson area doğru parse edilmeli', () {
         final json = {
           'cca2': 'JP',

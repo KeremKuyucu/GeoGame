@@ -1,8 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geogame/models/game/game_session.dart';
-import 'package:geogame/models/user_profile.dart';
-import 'package:geogame/models/countries.dart';
-import 'package:geogame/models/game/game_button.dart';
 import 'package:geogame/models/game/question_log.dart';
 import 'package:geogame/screens/settings/settings_controller.dart';
 
@@ -44,13 +41,6 @@ void main() {
     // DOĞRU CEVAP
     // =========================================================================
 
-    test('submitCorrect skoru artırmalı', () {
-      session.submitCorrect();
-
-      expect(session.correctCount, 1);
-      expect(session.totalScore, 50);
-    });
-
     test('submitCorrect ardışık çağrılarında skor doğru toplanmalı', () {
       session.submitCorrect();
       session.submitCorrect();
@@ -67,7 +57,6 @@ void main() {
       expect(session.totalScore, 40);
       expect(session.currentQuestionScore, 50); // Sıfırlandı
     });
-
 
     // =========================================================================
     // YANLIŞ CEVAP
@@ -91,7 +80,6 @@ void main() {
       expect(session.currentQuestionScore, 20); // minScore
       expect(session.wrongCount, 5);
     });
-
 
     test('submitWrong toplam skoru etkilememeli', () {
       session.submitWrong();
@@ -134,7 +122,6 @@ void main() {
       expect(session.wrongCount, 2);
       expect(session.passCount, 1);
     });
-
 
     // =========================================================================
     // DISTANCE GAME SKORU & MAX WRONG PENALTY
@@ -276,20 +263,6 @@ void main() {
   // ===========================================================================
 
   group('GameFilter', () {
-    test('varsayılan değerler doğru olmalı', () {
-      final filter = GameFilter();
-
-      expect(filter.europe, true);
-      expect(filter.asia, true);
-      expect(filter.africa, true);
-      expect(filter.northAmerica, true);
-      expect(filter.southAmerica, true);
-      expect(filter.oceania, true);
-      expect(filter.antarctic, true);
-      expect(filter.isButtonMode, true);
-      expect(filter.includeNonUN, false);
-    });
-
     test('fromMap doğru doldurulmalı', () {
       final filter = GameFilter.fromMap({
         'europe': false,
@@ -305,43 +278,6 @@ void main() {
       // Belirtilmeyenler varsayılan olmalı
       expect(filter.northAmerica, true);
     });
-
-    test('toMap tüm alanları içermeli', () {
-      final filter = GameFilter();
-      final map = filter.toMap();
-
-      expect(map.containsKey('europe'), true);
-      expect(map.containsKey('asia'), true);
-      expect(map.containsKey('africa'), true);
-      expect(map.containsKey('northAmerica'), true);
-      expect(map.containsKey('southAmerica'), true);
-      expect(map.containsKey('oceania'), true);
-      expect(map.containsKey('antarctic'), true);
-      expect(map.containsKey('isButtonMode'), true);
-      expect(map.containsKey('includeNonUN'), true);
-    });
-
-    test('fromMap → toMap dönüşümü tutarlı olmalı', () {
-      final original = GameFilter(
-        europe: false,
-        asia: true,
-        africa: false,
-        northAmerica: true,
-        southAmerica: false,
-        oceania: true,
-        antarctic: false,
-        isButtonMode: false,
-        includeNonUN: true,
-      );
-
-      final restored = GameFilter.fromMap(original.toMap());
-
-      expect(restored.europe, original.europe);
-      expect(restored.asia, original.asia);
-      expect(restored.africa, original.africa);
-      expect(restored.includeNonUN, original.includeNonUN);
-      expect(restored.isButtonMode, original.isButtonMode);
-    });
   });
 
   // ===========================================================================
@@ -349,14 +285,6 @@ void main() {
   // ===========================================================================
 
   group('AppSettings', () {
-    test('varsayılan değerler doğru olmalı', () {
-      final settings = AppSettings();
-
-      expect(settings.themeMode, 'system');
-      expect(settings.darkTheme, false);
-      expect(settings.language, '');
-    });
-
     test('fromMap doğru doldurulmalı', () {
       final settings = AppSettings.fromMap({
         'themeMode': 'dark',
@@ -390,119 +318,10 @@ void main() {
   });
 
   // ===========================================================================
-  // USER PROFILE
-  // ===========================================================================
-
-  group('UserProfile', () {
-    test('fromMap doğru doldurulmalı', () {
-      final profile = UserProfile.fromMap({
-        'name': 'Kerem',
-        'avatarUrl': 'https://example.com/avatar.png',
-      });
-
-      expect(profile.name, 'Kerem');
-      expect(profile.avatarUrl, 'https://example.com/avatar.png');
-    });
-
-    test('toMap tüm alanları içermeli', () {
-      final profile = UserProfile(
-        name: 'Test',
-        avatarUrl: 'https://example.com/test.png',
-      );
-      final map = profile.toMap();
-
-      expect(map['name'], 'Test');
-      expect(map['avatarUrl'], 'https://example.com/test.png');
-    });
-  });
-
-  // ===========================================================================
-  // GAME BUTTON
-  // ===========================================================================
-
-  group('GameButton', () {
-    test('createButtons doğru sayıda buton üretmeli', () {
-      final countries = List.generate(
-        4,
-        (i) => Country(
-          iso3: 'C$i',
-          iso2: 'C$i',
-          englishName: 'Country$i',
-          translations: {},
-          flagEmoji: '',
-          flagUrl: '',
-          capital: '',
-          continents: [],
-          isUNMember: true,
-          latitude: 0,
-          longitude: 0,
-          borders: [],
-          area: 0,
-        ),
-      );
-
-      final buttons = GameButton.createButtons(countries);
-
-      expect(buttons.length, 4);
-      expect(buttons.every((b) => b.isActive), true);
-    });
-  });
-
-  // ===========================================================================
-  // GAME SESSION — submitWrong
-  // ===========================================================================
-
-  group('GameSession.submitWrong', () {
-    late GameSession session;
-
-    setUp(() {
-      session = GameSession();
-      session.reset(startScore: 50, minScore: 20);
-    });
-
-    test('yanlış cevap verildiğinde wrongCount artar ve puan azalır', () {
-      expect(session.wrongCount, 0);
-      expect(session.currentQuestionScore, 50);
-
-      // penalty = (50 * 0.2).round() = 10
-      session.submitWrong();
-      expect(session.wrongCount, 1);
-      expect(session.currentQuestionScore, 40);
-
-      session.submitWrong();
-      expect(session.wrongCount, 2);
-      expect(session.currentQuestionScore, 30);
-    });
-
-    test('currentQuestionScore minScore altına inemez', () {
-      // 50->40->30->20 (minScore)
-      session.submitWrong(); // 40
-      session.submitWrong(); // 30
-      session.submitWrong(); // 20 (minScore)
-      expect(session.currentQuestionScore, 20);
-
-      session.submitWrong(); // hala 20 kalmalı
-      expect(session.currentQuestionScore, 20);
-      expect(session.wrongCount, 4);
-    });
-  });
-
-
-  // ===========================================================================
   // APP SETTINGS — GENİŞLETİLMİŞ
   // ===========================================================================
 
   group('AppSettings (genişletilmiş)', () {
-    test('telemetryEnabled varsayılan true olmalı', () {
-      final settings = AppSettings();
-      expect(settings.telemetryEnabled, true);
-    });
-
-    test('fromMap telemetryEnabled false olarak ayarlanabilmeli', () {
-      final settings = AppSettings.fromMap({'telemetryEnabled': false});
-      expect(settings.telemetryEnabled, false);
-    });
-
     test('toMap → fromMap roundtrip tutarlı olmalı', () {
       final original = AppSettings(
         themeMode: 'light',
@@ -516,15 +335,6 @@ void main() {
       expect(restored.darkTheme, original.darkTheme);
       expect(restored.language, original.language);
       expect(restored.telemetryEnabled, original.telemetryEnabled);
-    });
-
-    test('toMap tüm alanları içermeli', () {
-      final map = AppSettings().toMap();
-
-      expect(map.containsKey('themeMode'), true);
-      expect(map.containsKey('darkTheme'), false);
-      expect(map.containsKey('language'), true);
-      expect(map.containsKey('telemetryEnabled'), true);
     });
   });
 

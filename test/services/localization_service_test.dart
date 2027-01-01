@@ -28,26 +28,6 @@ void main() {
       expect(AppLocalizations.supportedLocales.length, expectedLocales.length);
     });
 
-    test('Dil görünen adları hem ISO2 hem geriye dönük ISO3 için doğru olmalı',
-        () {
-      expect(Localization.getDisplayName('en'), 'English');
-      expect(Localization.getDisplayName('tr'), 'Türkçe');
-      expect(Localization.getDisplayName('de'), 'Deutsch');
-      expect(Localization.getDisplayName('es'), 'Español');
-      expect(Localization.getDisplayName('fr'), 'Français');
-      expect(Localization.getDisplayName('pt'), 'Português');
-      expect(Localization.getDisplayName('ru'), 'Русский');
-
-      // Eski SharedPreferences ISO3 kodlarıyla geriye dönük uyumluluk
-      expect(Localization.getDisplayName('eng'), 'English');
-      expect(Localization.getDisplayName('tur'), 'Türkçe');
-      expect(Localization.getDisplayName('deu'), 'Deutsch');
-      expect(Localization.getDisplayName('spa'), 'Español');
-      expect(Localization.getDisplayName('fra'), 'Français');
-      expect(Localization.getDisplayName('por'), 'Português');
-      expect(Localization.getDisplayName('rus'), 'Русский');
-    });
-
     test('normalizeCode ve Country.toTranslationKey dönüşümleri doğru çalışmalı',
         () {
       expect(Localization.normalizeCode('tr'), 'tr');

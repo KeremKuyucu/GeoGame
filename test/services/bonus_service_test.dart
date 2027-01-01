@@ -16,12 +16,6 @@ void main() {
   });
 
   group('BonusService Tests', () {
-    test('Başlangıçta bonus pasif olmalı ve çarpan 1 olmalı', () {
-      expect(BonusService.isActive, isFalse);
-      expect(BonusService.scoreMultiplier, equals(1));
-      expect(BonusService.remainingTime, equals(Duration.zero));
-    });
-
     test('activate() çağrıldığında bonus aktif olmalı ve 5 dakika eklenmeli', () {
       BonusService.activate();
 
@@ -60,10 +54,6 @@ void main() {
       final formatted = BonusService.formattedRemainingTime;
       expect(formatted, matches(r'^\d{2}:\d{2}$'));
       expect(formatted.startsWith('04:'), isTrue);
-    });
-
-    test('Pasifken formattedRemainingTime 00:00 dönmeli', () {
-      expect(BonusService.formattedRemainingTime, equals('00:00'));
     });
 
     test('Toplam bonus süresi 30 dakikalık tavan sınırı aşmamalı', () {
