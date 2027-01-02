@@ -21,13 +21,17 @@ class DailyCard extends StatefulWidget {
 }
 
 class _DailyCardState extends State<DailyCard> {
-  /// Uygulama gece arka planda kaldıysa kart dünün sonucunda kalmasın.
+  /// Uygulama arka plandayken gün değişmiş ya da yarış başka cihazda oynanmış
+  /// olabilir; öne gelince kart yenilenir.
   late final AppLifecycleListener _lifecycle;
 
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(onResume: () => setState(() {}));
+    _lifecycle = AppLifecycleListener(onResume: () {
+      setState(() {});
+      DailyChallengeService.sync();
+    });
   }
 
   @override

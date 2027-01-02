@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/foundation.dart';
 
 import 'package:geogame/models/game/game_button.dart';
@@ -35,7 +37,8 @@ class DailyController {
     _open(answers.length);
   }
 
-  void next() => _open(index + 1);
+  /// Yarış sürerken başka cihazın cevapları geldiyse onların ardından sürer.
+  void next() => _open(max(index + 1, answers.length));
 
   void _open(int newIndex) {
     index = newIndex;
@@ -64,6 +67,7 @@ class DailyController {
     if (!await DailyChallengeService.recordAnswer(day, index, isCorrect)) {
       return;
     }
+    if (DailyChallengeService.isFinished(day)) DailyChallengeService.sync();
     if (!isCorrect) {
       GameSession.current.submitWrong();
       return;

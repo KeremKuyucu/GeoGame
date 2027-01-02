@@ -21,6 +21,7 @@ flowchart LR
     App -->|"SELECT (Top 100)"| LB
     App -->|"SELECT (Own UID)"| UPD
     App -->|"INSERT"| FB[("feedbacks")]
+    App <-->|"SELECT + UPSERT (Own UID)"| DP[("geogame_daily_progress")]
 ```
 
 ### How Data Flows
@@ -30,7 +31,8 @@ flowchart LR
 4. **Views (`security_invoker = 'on'`):**
    * `leaderboard_v2` — Powers the Global Leaderboard (`LeaderboardController`, top 100 by rank).
    * `user_profile_detail` — Powers the Player Profile & Country Mastery stats (`ProfilesController`).
-5. **Feedback (`FeedbackDialog`):** Authenticated users can insert bug reports and suggestions into `public.feedbacks`. The type is prefixed to `sebep` (`[Hata]` / `[Öneri]`), and app version, platform and language are appended to `message`.
+5. **Daily Challenge (`DailyChallengeService`):** Answers and the day streak live on the device and work offline. When signed in, the device row is merged with the player's row in `public.geogame_daily_progress` (on app start, sign-in, resume, and when the daily game is finished or left) and the result is written back.
+6. **Feedback (`FeedbackDialog`):** Authenticated users can insert bug reports and suggestions into `public.feedbacks`. The type is prefixed to `sebep` (`[Hata]` / `[Öneri]`), and app version, platform and language are appended to `message`.
 
 ---
 
@@ -44,6 +46,7 @@ flowchart LR
 | `geogame_players` | Table | Per-player total score, correct & wrong counts | Public `SELECT` (writes via `SECURITY DEFINER` trigger) |
 | `geogame_mode_stats` | Table | Per-player, per-mode stats (`flag`, `capital`, `distance`, etc.) | Public `SELECT` (writes via `SECURITY DEFINER` trigger) |
 | `geogame_country_stats` | Table | Per-player, per-country (`cca3`) stats | Authenticated `SELECT` (own rows) |
+| `geogame_daily_progress` | Table | Per-player Daily Challenge answers (last 60 days) and day streak | Authenticated `SELECT`, `INSERT`, `UPDATE` (own row) |
 | `feedbacks` | Table | In-app bug reports and suggestions | Authenticated `INSERT` (own `user_id`) |
 | `leaderboard_v2` | View | Global ranked leaderboard with per-mode JSONB stats | Public `SELECT` (`security_invoker`) |
 | `user_profile_detail` | View | Full player profile including `modes` & `country_stats` JSONB | Own profile `SELECT` (`security_invoker`) |
@@ -112,6 +115,16 @@ CREATE TABLE IF NOT EXISTS public.geogame_country_stats (
     score integer DEFAULT 0 NOT NULL,
     updated_at timestamp with time zone DEFAULT now() NOT NULL,
     PRIMARY KEY (user_id, cca3)
+);
+
+-- Daily Challenge answers and day streak (merged on the client)
+CREATE TABLE IF NOT EXISTS public.geogame_daily_progress (
+    user_id uuid NOT NULL PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+    days jsonb DEFAULT '{}'::jsonb NOT NULL CHECK (jsonb_typeof(days) = 'object' AND length(days::text) <= 8192),
+    streak integer DEFAULT 0 NOT NULL CHECK (streak >= 0),
+    streak_day date,
+    best_streak integer DEFAULT 0 NOT NULL CHECK (best_streak >= streak),
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
 );
 
 -- In-app feedback submissions
@@ -345,6 +358,7 @@ ALTER TABLE public.question_logs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.geogame_players ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.geogame_mode_stats ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.geogame_country_stats ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.geogame_daily_progress ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.feedbacks ENABLE ROW LEVEL SECURITY;
 
 -- Profiles & Leaderboard (public read)
@@ -373,6 +387,23 @@ CREATE POLICY "Users can insert their own question logs"
 
 CREATE POLICY "Users can update their own question logs"
     ON public.question_logs FOR UPDATE TO authenticated
+    USING ((SELECT auth.uid()) = user_id)
+    WITH CHECK ((SELECT auth.uid()) = user_id);
+
+-- Daily Challenge progress (private to each user)
+REVOKE ALL ON public.geogame_daily_progress FROM anon, authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.geogame_daily_progress TO authenticated;
+
+CREATE POLICY "Users can view their own daily progress"
+    ON public.geogame_daily_progress FOR SELECT TO authenticated
+    USING ((SELECT auth.uid()) = user_id);
+
+CREATE POLICY "Users can insert their own daily progress"
+    ON public.geogame_daily_progress FOR INSERT TO authenticated
+    WITH CHECK ((SELECT auth.uid()) = user_id);
+
+CREATE POLICY "Users can update their own daily progress"
+    ON public.geogame_daily_progress FOR UPDATE TO authenticated
     USING ((SELECT auth.uid()) = user_id)
     WITH CHECK ((SELECT auth.uid()) = user_id);
 

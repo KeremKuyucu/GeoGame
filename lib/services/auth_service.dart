@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:geogame/models/user_profile.dart';
+import 'package:geogame/services/daily_challenge_service.dart';
 import 'package:geogame/services/game_log_service.dart';
 import 'package:geogame/services/localization_service.dart';
 
@@ -71,6 +72,7 @@ class AuthService {
         if (session?.user != null) {
           syncUserData(session!.user);
           GameLogService.syncPendingLogs();
+          DailyChallengeService.sync();
         }
       } else if (event == AuthChangeEvent.signedOut) {
         user = UserProfile.anonymous();

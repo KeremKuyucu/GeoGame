@@ -45,7 +45,7 @@
 | 🔍 **Find on Map (Haritada Bul)** | Locate and tap the requested country directly on the interactive world map. |
 | ⚖️ **Higher or Lower (Büyük mü Küçük mü?)** | Pick the country with the larger population or area and keep your streak going. |
 | 🚧 **Not a Neighbor (Hangisi Komşu Değildir?)** | Three of the four options share a land border with the country; find the one that does not. |
-| 📅 **Daily Challenge (Günlük Yarış)** | 10 mixed questions generated from the date: one try each, playable once a day, no server needed. |
+| 📅 **Daily Challenge (Günlük Yarış)** | 10 mixed questions generated from the date: one try each, playable once a day. Works offline; the day streak follows your account when signed in. |
 
 ---
 
