@@ -323,6 +323,8 @@ void main() {
     expect(t.takeException(), isNull);
     await open(t, const SettingsPage(), textScale: 1.5);
     expect(t.takeException(), isNull);
-    expect(find.text('Kıta Seçenekleri', skipOffstage: false), findsOneWidget);
+    await t.scrollUntilVisible(find.text('Kıta Seçenekleri'), 200,
+        scrollable: find.byType(Scrollable).first);
+    expect(t.takeException(), isNull);
   });
 }

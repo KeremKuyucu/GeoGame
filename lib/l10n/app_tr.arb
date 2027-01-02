@@ -164,6 +164,8 @@
   "settingsScoreFull": "Bütün ülkeler açık, sorular tam puan veriyor.",
   "gameIntroScorePercent": "Ayarlarda bazı ülkeler kapalı olduğu için bu oyunda tam puanın %{percent} kadarını alırsınız. Tam puan için Ayarlar'daki Kıta Seçenekleri'nden hepsini açın.",
   "settingsUseAnonymousData": "Kullanım ve Teşhis Verilerini Paylaş",
+  "settingsDailyReminder": "Seri Hatırlatıcısı",
+  "settingsDailyReminderDesc": "Günün yarışı bitmediyse akşam bildirim gelir.",
   "settingsTelemetryDialogTitle": "Kullanım Verilerini Kapat",
   "settingsTelemetryDialogMessage": "Bu ayarı kapattığınızda, hata teşhisleri ve geliştirme istatistikleri geliştiriciye iletilmez. Yine de kapatmak istiyor musunuz?",
   "settingsTelemetryDisable": "Kapat",
@@ -270,6 +272,7 @@
   "gameDailyInProgress": "Devam et: {done}/{total}",
   "gameDailyDone": "Bugün: {correct}/{total} doğru",
   "gameDailyDayStreak": "Gün serisi: {count}",
+  "dailyReminderTitle": "{count} günlük seriniz bu gece bitiyor",
   "gameDailyCompleted": "Bugünün yarışı bitti!",
   "gameDailyComeBack": "Yeni sorular yarın gelecek."
 }

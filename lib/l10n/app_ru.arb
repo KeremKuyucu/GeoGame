@@ -164,6 +164,8 @@
   "settingsScoreFull": "Все страны включены, вопросы дают полный счёт.",
   "gameIntroScorePercent": "В настройках включены не все страны, поэтому эта игра даёт {percent} % от полного счёта. Чтобы получать полный счёт, включите все в разделе «Параметры континентов».",
   "settingsUseAnonymousData": "Отправлять данные об использовании и диагностике",
+  "settingsDailyReminder": "Напоминание о серии",
+  "settingsDailyReminderDesc": "Вечернее уведомление, если сегодняшний вызов ещё не пройден.",
   "settingsTelemetryDialogTitle": "Отключить данные об использовании",
   "settingsTelemetryDialogMessage": "При отключении этого параметра диагностические отчеты и статистика использования не будут отправляться разработчику. Вы уверены, что хотите отключить?",
   "settingsTelemetryDisable": "Отключить",
@@ -270,6 +272,7 @@
   "gameDailyInProgress": "Продолжить: {done}/{total}",
   "gameDailyDone": "Сегодня верно: {correct}/{total}",
   "gameDailyDayStreak": "Серия дней: {count}",
+  "dailyReminderTitle": "Серия дней ({count}) прервётся сегодня ночью",
   "gameDailyCompleted": "Вызов на сегодня завершён!",
   "gameDailyComeBack": "Новые вопросы появятся завтра."
 }

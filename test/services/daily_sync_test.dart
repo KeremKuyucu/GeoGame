@@ -184,6 +184,18 @@ void main() {
     expect(writes, 1);
   });
 
+  test('hatırlatma anahtarı hesaptan gelir, başka hesaba taşınmaz', () async {
+    rows['me'] = {'user_id': 'me', 'days': {}, 'streak': 0, 'best_streak': 0, 'check_key': 'k1'};
+    await DailyChallengeService.sync();
+    expect(DailyChallengeService.checkKey, 'k1');
+    await DailyChallengeService.load();
+    expect(DailyChallengeService.checkKey, 'k1');
+
+    await signIn('other');
+    await DailyChallengeService.sync();
+    expect(DailyChallengeService.checkKey, isNull);
+  });
+
   test('gönderim sürerken verilen cevap da gider', () async {
     await finish('2027-01-01');
     duringWrite = () => finish('2027-01-02');

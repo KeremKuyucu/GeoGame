@@ -164,6 +164,8 @@
   "settingsScoreFull": "Alle Länder sind aktiviert, Fragen geben die volle Punktzahl.",
   "gameIntroScorePercent": "In den Einstellungen sind einige Länder deaktiviert, daher gibt dieses Spiel {percent} % der vollen Punktzahl. Für volle Punkte aktiviere alle unter Kontinent-Optionen.",
   "settingsUseAnonymousData": "Nutzungs- und Diagnosedaten teilen",
+  "settingsDailyReminder": "Serien-Erinnerung",
+  "settingsDailyReminderDesc": "Abends eine Benachrichtigung, wenn die heutige Challenge noch offen ist.",
   "settingsTelemetryDialogTitle": "Nutzungsdaten deaktivieren",
   "settingsTelemetryDialogMessage": "Wenn diese Einstellung deaktiviert ist, werden keine Diagnoseberichte und Nutzungsstatistiken an den Entwickler gesendet. Möchtest du sie wirklich deaktivieren?",
   "settingsTelemetryDisable": "Deaktivieren",
@@ -270,6 +272,7 @@
   "gameDailyInProgress": "Weiterspielen: {done}/{total}",
   "gameDailyDone": "Heute: {correct}/{total} richtig",
   "gameDailyDayStreak": "Tagesserie: {count}",
+  "dailyReminderTitle": "Tagesserie ({count}) endet heute Nacht",
   "gameDailyCompleted": "Challenge für heute geschafft!",
   "gameDailyComeBack": "Morgen gibt es neue Fragen."
 }

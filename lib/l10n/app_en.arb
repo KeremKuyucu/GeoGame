@@ -220,6 +220,8 @@
     }
   },
   "settingsUseAnonymousData": "Share Usage & Diagnostic Data",
+  "settingsDailyReminder": "Streak Reminder",
+  "settingsDailyReminderDesc": "An evening notification if you haven't finished today's challenge.",
   "settingsTelemetryDialogTitle": "Disable Usage Data",
   "settingsTelemetryDialogMessage": "When this setting is disabled, diagnostic reports and usage statistics will not be sent to the developer. Are you sure you want to disable it?",
   "settingsTelemetryDisable": "Disable",
@@ -417,6 +419,14 @@
   },
   "gameDailyDayStreak": "Day streak: {count}",
   "@gameDailyDayStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyReminderTitle": "Your {count}-day streak ends tonight",
+  "@dailyReminderTitle": {
     "placeholders": {
       "count": {
         "type": "int"

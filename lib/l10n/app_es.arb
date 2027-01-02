@@ -164,6 +164,8 @@
   "settingsScoreFull": "Todos los países están activados: las preguntas dan la puntuación completa.",
   "gameIntroScorePercent": "Hay países desactivados en Ajustes, así que este juego da el {percent} % de la puntuación completa. Para obtenerla entera, actívalos todos en Opciones de continentes.",
   "settingsUseAnonymousData": "Compartir datos de uso y diagnóstico",
+  "settingsDailyReminder": "Recordatorio de racha",
+  "settingsDailyReminderDesc": "Una notificación por la noche si el desafío de hoy sigue pendiente.",
   "settingsTelemetryDialogTitle": "Desactivar datos de uso",
   "settingsTelemetryDialogMessage": "Al desactivar este ajuste, no se enviarán informes de diagnóstico ni estadísticas de uso al desarrollador. ¿Seguro que deseas desactivarlo?",
   "settingsTelemetryDisable": "Desactivar",
@@ -270,6 +272,7 @@
   "gameDailyInProgress": "Continuar: {done}/{total}",
   "gameDailyDone": "Hoy: {correct}/{total} aciertos",
   "gameDailyDayStreak": "Racha de días: {count}",
+  "dailyReminderTitle": "La racha de {count, plural, =1{1 día} other{{count} días}} termina esta noche",
   "gameDailyCompleted": "¡Desafío de hoy completado!",
   "gameDailyComeBack": "Mañana habrá preguntas nuevas."
 }

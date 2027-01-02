@@ -4,6 +4,7 @@ import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/models/game_metadata.dart';
 import 'package:geogame/screens/games/daily/daily_controller.dart';
 import 'package:geogame/services/daily_challenge_service.dart';
+import 'package:geogame/services/daily_reminder_service.dart';
 import 'package:geogame/theme/game_palette.dart';
 import 'package:geogame/widgets/daily_widgets.dart';
 import 'package:geogame/widgets/game_widgets.dart';
@@ -43,7 +44,10 @@ class _DailyGameState extends State<DailyGame> {
     setState(() {});
   }
 
-  void _next() => setState(_controller.next);
+  void _next() {
+    setState(_controller.next);
+    if (_controller.showResult) DailyReminderService.askOnce();
+  }
 
   @override
   Widget build(BuildContext context) {

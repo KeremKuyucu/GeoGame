@@ -32,7 +32,8 @@ flowchart LR
    * `leaderboard_v2` — Powers the Global Leaderboard (`LeaderboardController`, top 100 by rank).
    * `user_profile_detail` — Powers the Player Profile & Country Mastery stats (`ProfilesController`).
 5. **Daily Challenge (`DailyChallengeService`):** Answers and the day streak live on the device and work offline. When signed in, the device row is merged with the player's row in `public.geogame_daily_progress` (on app start, sign-in, resume, and when the daily game is finished or left) and the result is written back.
-6. **Feedback (`FeedbackDialog`):** Authenticated users can insert bug reports and suggestions into `public.feedbacks`. The type is prefixed to `sebep` (`[Hata]` / `[Öneri]`), and app version, platform and language are appended to `message`.
+6. **Streak reminder (`DailyReminderService`, Android):** When a streak is running, one notification is set for 20:00. Before showing it, `DailyReminderWorker` calls `geogame_daily_finished` with the player's `check_key` and stays silent if the day was finished on another device. Guests and offline phones rely on the local record.
+7. **Feedback (`FeedbackDialog`):** Authenticated users can insert bug reports and suggestions into `public.feedbacks`. The type is prefixed to `sebep` (`[Hata]` / `[Öneri]`), and app version, platform and language are appended to `message`.
 
 ---
 
@@ -124,7 +125,8 @@ CREATE TABLE IF NOT EXISTS public.geogame_daily_progress (
     streak integer DEFAULT 0 NOT NULL CHECK (streak >= 0),
     streak_day date,
     best_streak integer DEFAULT 0 NOT NULL CHECK (best_streak >= streak),
-    updated_at timestamp with time zone DEFAULT now() NOT NULL
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    check_key uuid DEFAULT gen_random_uuid() NOT NULL UNIQUE -- lets the evening reminder ask without a session
 );
 
 -- In-app feedback submissions
@@ -406,6 +408,20 @@ CREATE POLICY "Users can update their own daily progress"
     ON public.geogame_daily_progress FOR UPDATE TO authenticated
     USING ((SELECT auth.uid()) = user_id)
     WITH CHECK ((SELECT auth.uid()) = user_id);
+
+-- Evening streak reminder: the phone asks "is this day finished?" in the
+-- background, where refreshing the user's session could sign them out.
+-- The secret check_key only answers that one question.
+CREATE OR REPLACE FUNCTION public.geogame_daily_finished(p_key uuid, p_day text)
+RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
+    SELECT COALESCE((
+        SELECT length(days ->> p_day) >= 10
+        FROM public.geogame_daily_progress
+        WHERE check_key = p_key
+    ), false);
+$$;
+REVOKE ALL ON FUNCTION public.geogame_daily_finished(uuid, text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.geogame_daily_finished(uuid, text) TO anon, authenticated;
 
 -- Feedback (authenticated users can submit their own feedback)
 CREATE POLICY "Users can insert feedback"

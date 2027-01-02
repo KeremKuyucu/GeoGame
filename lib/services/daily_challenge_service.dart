@@ -46,7 +46,6 @@ abstract final class DailyChallengeService {
       '${date.day.toString().padLeft(2, '0')}';
 
   /// Testler günü ileri alabilsin diye değiştirilebilir.
-  @visibleForTesting
   static DateTime Function() clock = DateTime.now;
 
   static String get today => dayKey(clock());
@@ -102,6 +101,10 @@ abstract final class DailyChallengeService {
   /// çıkış yapılınca kayıt aynı hesapta kalır.
   static String? _owner;
 
+  /// Hatırlatma, oturum açmadan yalnızca "gün bitti mi" diye bununla sorar.
+  static String? _checkKey;
+  static String? get checkKey => _checkKey;
+
   static Future<void>? _activeSync;
 
   /// Sonuç değişince artar; lobi kartı bunu dinler.
@@ -110,6 +113,7 @@ abstract final class DailyChallengeService {
   static Future<void> load() async {
     _progress = _Progress();
     _owner = null;
+    _checkKey = null;
     try {
       final prefs = await SharedPreferences.getInstance();
       final raw = prefs.getString(_key);
@@ -117,6 +121,7 @@ abstract final class DailyChallengeService {
         final data = jsonDecode(raw) as Map<String, dynamic>;
         _progress = _Progress.fromJson(data);
         _owner = data['owner_id'] as String?;
+        _checkKey = data['check_key'] as String?;
       }
     } catch (e) {
       debugPrint('❌ Daily challenge load error: $e');
@@ -126,7 +131,11 @@ abstract final class DailyChallengeService {
 
   static Future<void> _save() async {
     try {
-      final data = jsonEncode({..._progress.toJson(), 'owner_id': _owner});
+      final data = jsonEncode({
+        ..._progress.toJson(),
+        'owner_id': _owner,
+        'check_key': _checkKey,
+      });
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_key, data);
     } catch (e) {
@@ -231,6 +240,21 @@ abstract final class DailyChallengeService {
       }).timeout(const Duration(seconds: 10));
       onServer = sent;
     }
+    if (_checkKey == null) await _loadCheckKey(uid);
+  }
+
+  static Future<void> _loadCheckKey(String uid) async {
+    final row = await Supabase.instance.client
+        .from(_table)
+        .select('check_key')
+        .eq('user_id', uid)
+        .maybeSingle()
+        .timeout(const Duration(seconds: 10));
+    final key = row?['check_key'] as String?;
+    if (key == null || _currentUserId != uid) return;
+    _checkKey = key;
+    revision.value++;
+    await _save();
   }
 
   /// Başka hesaba geçilirse öncekinin kaydı ona karışmaz; henüz gönderilmemiş
@@ -248,6 +272,7 @@ abstract final class DailyChallengeService {
       revision.value++;
     }
     _owner = uid;
+    _checkKey = null;
     await _save();
   }
 }

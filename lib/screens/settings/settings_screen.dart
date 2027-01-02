@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:geogame/services/auth_service.dart';
 import 'package:geogame/services/ad_service.dart';
+import 'package:geogame/services/daily_reminder_service.dart';
 import 'package:geogame/services/game_service.dart';
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/widgets/settings_widgets.dart';
@@ -18,11 +19,14 @@ class SettingsPage extends StatefulWidget {
 
 class _SettingsPageState extends State<SettingsPage> {
   final SettingsController _controller = SettingsController();
+  late final AppLifecycleListener _lifecycle;
 
   @override
   void initState() {
     super.initState();
     AuthService.userNotifier.addListener(_onUserChanged);
+    // Bildirim izni telefonun ayarlarından değiştirilip dönülmüş olabilir.
+    _lifecycle = AppLifecycleListener(onResume: _loadReminder);
     _initSettingsData();
   }
 
@@ -30,6 +34,7 @@ class _SettingsPageState extends State<SettingsPage> {
     await Future.wait([
       _controller.loadAppVersion(),
       _controller.checkPrivacyOptionsRequired(),
+      _controller.loadReminder(),
     ]);
     if (mounted) setState(() {});
   }
@@ -37,10 +42,21 @@ class _SettingsPageState extends State<SettingsPage> {
   @override
   void dispose() {
     AuthService.userNotifier.removeListener(_onUserChanged);
+    _lifecycle.dispose();
     super.dispose();
   }
 
   void _onUserChanged() {
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _loadReminder() async {
+    await _controller.loadReminder();
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _changeReminder(bool enabled) async {
+    await _controller.setReminder(enabled);
     if (mounted) setState(() {});
   }
 
@@ -136,6 +152,19 @@ class _SettingsPageState extends State<SettingsPage> {
                 onSwitchChanged: _changeTelemetry,
                 onTap: () => _changeTelemetry(!_controller.isTelemetryEnabled),
               ),
+              if (DailyReminderService.isSupported) ...[
+                SettingsDivider(isDark: isDark),
+                SettingsTile(
+                  title: context.l10n.settingsDailyReminder,
+                  subtitle: context.l10n.settingsDailyReminderDesc,
+                  icon: Icons.notifications_rounded,
+                  isDark: isDark,
+                  isSwitch: true,
+                  switchValue: _controller.isReminderOn,
+                  onSwitchChanged: _changeReminder,
+                  onTap: () => _changeReminder(!_controller.isReminderOn),
+                ),
+              ],
               SettingsDivider(isDark: isDark),
               SettingsLanguageTile(
                 controller: _controller,

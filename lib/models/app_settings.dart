@@ -6,6 +6,7 @@ class AppSettings {
   String themeMode; // 'system', 'light', 'dark'
   String language;
   bool telemetryEnabled;
+  bool dailyReminder;
 
   /// MaterialApp'in doğrudan kullanacağı ThemeMode karşılığı
   ThemeMode get flutterThemeMode {
@@ -36,6 +37,7 @@ class AppSettings {
     bool? darkTheme,
     this.language = '',
     this.telemetryEnabled = true,
+    this.dailyReminder = true,
   }) : themeMode = normalizeThemeMode(
           darkTheme != null ? (darkTheme ? 'dark' : 'light') : themeMode,
         );
@@ -67,6 +69,8 @@ class AppSettings {
       telemetryEnabled: map['telemetryEnabled'] is bool
           ? map['telemetryEnabled'] as bool
           : true,
+      dailyReminder:
+          map['dailyReminder'] is bool ? map['dailyReminder'] as bool : true,
     );
   }
 
@@ -74,5 +78,6 @@ class AppSettings {
         'themeMode': themeMode,
         'language': language,
         'telemetryEnabled': telemetryEnabled,
+        'dailyReminder': dailyReminder,
       };
 }

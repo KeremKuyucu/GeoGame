@@ -6,6 +6,7 @@ import 'package:geogame/models/countries.dart';
 import 'package:geogame/screens/main_scaffold/main_scaffold_controller.dart';
 import 'package:geogame/services/ad_service.dart';
 import 'package:geogame/services/auth_service.dart';
+import 'package:geogame/services/daily_reminder_service.dart';
 import 'package:geogame/l10n/l10n.dart';
 import 'package:geogame/services/localization_service.dart';
 import 'package:geogame/services/preferences_service.dart';
@@ -145,6 +146,20 @@ class SettingsController {
 
   void showAdPreferences(BuildContext context) {
     AdService.showPrivacyOptionsForm(context);
+  }
+
+  // --- Seri Hatırlatıcısı ---
+  /// Ayar açık olsa da izin yoksa bildirim gelmez; düğme kapalı görünür.
+  bool isReminderOn = false;
+
+  Future<void> loadReminder() async => isReminderOn =
+      settings.dailyReminder && await DailyReminderService.hasPermission();
+
+  Future<void> setReminder(bool value) async {
+    _save(() => settings.dailyReminder = value);
+    if (value) await DailyReminderService.requestPermission();
+    await DailyReminderService.refresh();
+    await loadReminder();
   }
 
   // --- Oturum Yönetimi ---
