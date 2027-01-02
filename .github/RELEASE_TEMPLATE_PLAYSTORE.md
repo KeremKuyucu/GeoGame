@@ -2,7 +2,7 @@
 
 Bu dosya, Google Play Console'a girilecek **What's new / Sürüm notları** metnini hazırlamak için kullanılır.
 
-Dosya adı: `RELEASE_PLAY_STORE_X.X.X.md`
+Dosya adı: `.github/release-notes/RELEASE_PLAY_STORE_X.X.X.md`
 
 Her dil, Google Play'in locale etiketiyle `<locale>` ve `</locale>` etiketleri arasında yazılmalıdır.
 

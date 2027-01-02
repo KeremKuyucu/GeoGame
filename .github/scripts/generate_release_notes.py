@@ -2,7 +2,7 @@
 """
 GeoGame Release Notes Generator (CI/CD Workflow)
 Generates RELEASE_<version>.md (GitHub) and RELEASE_PLAY_STORE_<version>.md (Play Store)
-using Google Gemini API.
+in .github/release-notes/ using Google Gemini API.
 """
 
 import argparse
@@ -17,6 +17,7 @@ import urllib.request
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+NOTES_DIR = PROJECT_ROOT / ".github" / "release-notes"
 
 
 def get_current_version() -> str:
@@ -322,8 +323,9 @@ def main():
         play_template=play_template
     )
 
-    gh_file = PROJECT_ROOT / f"RELEASE_{version}.md"
-    play_file = PROJECT_ROOT / f"RELEASE_PLAY_STORE_{version}.md"
+    NOTES_DIR.mkdir(parents=True, exist_ok=True)
+    gh_file = NOTES_DIR / f"RELEASE_{version}.md"
+    play_file = NOTES_DIR / f"RELEASE_PLAY_STORE_{version}.md"
 
     gh_file.write_text(gh_notes, encoding="utf-8")
     play_file.write_text(play_notes, encoding="utf-8")

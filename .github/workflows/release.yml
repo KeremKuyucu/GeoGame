@@ -18,7 +18,7 @@
 # If Gemini cannot write the notes, nothing is published and the run waits:
 #   - "Re-run failed jobs" asks Gemini again without rebuilding the app
 #   - to write them yourself, commit RELEASE_<version>.md and RELEASE_PLAY_STORE_<version>.md
-#     to main first; the re-run uses them
+#     in .github/release-notes/ to main first; the re-run uses them
 # ============================================================
 
 name: GeoGame Release
@@ -373,14 +373,15 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           VERSION="${{ needs.android.outputs.version }}"
-          NOTES_FILE="RELEASE_${VERSION}.md"
-          PLAY_NOTES="RELEASE_PLAY_STORE_${VERSION}.md"
+          NOTES_FILE=".github/release-notes/RELEASE_${VERSION}.md"
+          PLAY_NOTES=".github/release-notes/RELEASE_PLAY_STORE_${VERSION}.md"
 
           # Notes written by hand may reach main after the tag
           if [ ! -s "$NOTES_FILE" ] || [ ! -s "$PLAY_NOTES" ]; then
             git fetch --quiet origin main
             if git cat-file -e "FETCH_HEAD:$NOTES_FILE" 2>/dev/null &&
                git cat-file -e "FETCH_HEAD:$PLAY_NOTES" 2>/dev/null; then
+              mkdir -p .github/release-notes
               git show "FETCH_HEAD:$NOTES_FILE" > "$NOTES_FILE"
               git show "FETCH_HEAD:$PLAY_NOTES" > "$PLAY_NOTES"
             fi
@@ -393,7 +394,7 @@ jobs:
 
           python .github/scripts/generate_release_notes.py --engine gemini --version "$VERSION" || true
           if [ ! -s "$NOTES_FILE" ] || [ ! -s "$PLAY_NOTES" ]; then
-            echo "::error title=Waiting for you::Release notes for v$VERSION could not be written, so nothing was published. Use 'Re-run failed jobs' to try again, or commit $NOTES_FILE and $PLAY_NOTES to main first (git add -f)."
+            echo "::error title=Waiting for you::Release notes for v$VERSION could not be written, so nothing was published. Use 'Re-run failed jobs' to try again, or commit $NOTES_FILE and $PLAY_NOTES to main first."
             exit 1
           fi
 
@@ -404,7 +405,7 @@ jobs:
           VERSION="${{ needs.android.outputs.version }}"
           TAG="v${VERSION}"
           TITLE="GeoGame v${VERSION}"
-          NOTES_FILE="RELEASE_${VERSION}.md"
+          NOTES_FILE=".github/release-notes/RELEASE_${VERSION}.md"
 
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
@@ -505,7 +506,7 @@ jobs:
         run: |
           VERSION="${{ needs.android.outputs.version }}"
           TRACK="${{ github.event.inputs.play_track || 'internal' }}"
-          NOTES_FILE="RELEASE_PLAY_STORE_${VERSION}.md"
+          NOTES_FILE=".github/release-notes/RELEASE_PLAY_STORE_${VERSION}.md"
           NOTES_ARG=""
           if [ -f "$NOTES_FILE" ]; then
             NOTES_ARG="--release-notes $NOTES_FILE"

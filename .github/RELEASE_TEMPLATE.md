@@ -2,7 +2,7 @@
 
 Use this file as a template when writing release notes for GeoGame.
 Copy the template below and fill in the placeholders.
-File name: `RELEASE_X.X.X.md`
+File name: `.github/release-notes/RELEASE_X.X.X.md`
 
 ---
 
