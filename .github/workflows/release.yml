@@ -14,6 +14,11 @@
 #   web      – Flutter web build + Vercel preview deploy (ubuntu-latest, requires android)
 #   release  – GitHub pre-release + Play Store upload
 #              runs after all platform jobs succeed
+#
+# If Gemini cannot write the notes, nothing is published and the run waits:
+#   - "Re-run failed jobs" asks Gemini again without rebuilding the app
+#   - to write them yourself, commit RELEASE_<version>.md and RELEASE_PLAY_STORE_<version>.md
+#     to main first; the re-run uses them
 # ============================================================
 
 name: GeoGame Release
@@ -362,8 +367,8 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r .github/scripts/requirements.txt
 
-      # ── Generate release notes via Gemini API if missing ───
-      - name: Generate release notes (Gemini API)
+      # ── Release notes: repository first, otherwise Gemini ──
+      - name: Prepare release notes
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
@@ -371,20 +376,25 @@ jobs:
           NOTES_FILE="RELEASE_${VERSION}.md"
           PLAY_NOTES="RELEASE_PLAY_STORE_${VERSION}.md"
 
-          if [ -f "$NOTES_FILE" ] && [ -f "$PLAY_NOTES" ]; then
-            echo "Release notes already exist in repository: $NOTES_FILE and $PLAY_NOTES"
-          elif [ -n "$GEMINI_API_KEY" ]; then
-            echo "Release notes missing or incomplete. Generating automatically with Gemini API for v${VERSION}..."
-            python .github/scripts/generate_release_notes.py --engine gemini --version "$VERSION" \
-              || echo "::warning::Release notes could not be generated; continuing with standard release info."
-          else
-            echo "GEMINI_API_KEY not configured and release notes not present; using standard release info."
+          # Notes written by hand may reach main after the tag
+          if [ ! -s "$NOTES_FILE" ] || [ ! -s "$PLAY_NOTES" ]; then
+            git fetch --quiet origin main
+            if git cat-file -e "FETCH_HEAD:$NOTES_FILE" 2>/dev/null &&
+               git cat-file -e "FETCH_HEAD:$PLAY_NOTES" 2>/dev/null; then
+              git show "FETCH_HEAD:$NOTES_FILE" > "$NOTES_FILE"
+              git show "FETCH_HEAD:$PLAY_NOTES" > "$PLAY_NOTES"
+            fi
           fi
 
-          # Play Store'a hiç not gitmemesi yerine sabit metin kullanılır
-          if [ ! -f "$PLAY_NOTES" ]; then
-            cp .github/RELEASE_FALLBACK_PLAYSTORE.md "$PLAY_NOTES"
-            echo "Using the fixed Play Store release notes."
+          if [ -s "$NOTES_FILE" ] && [ -s "$PLAY_NOTES" ]; then
+            echo "Using the release notes in the repository."
+            exit 0
+          fi
+
+          python .github/scripts/generate_release_notes.py --engine gemini --version "$VERSION" || true
+          if [ ! -s "$NOTES_FILE" ] || [ ! -s "$PLAY_NOTES" ]; then
+            echo "::error title=Waiting for you::Release notes for v$VERSION could not be written, so nothing was published. Use 'Re-run failed jobs' to try again, or commit $NOTES_FILE and $PLAY_NOTES to main first (git add -f)."
+            exit 1
           fi
 
       # ── Determine version & tag ───────────────────────────

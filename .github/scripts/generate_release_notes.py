@@ -217,9 +217,11 @@ Respond ONLY with a valid JSON object with exactly two keys:
 }}
 """
     models = [
-        "models/gemini-3.8-flash",
-        "models/gemini-3.6-flash",
-        "models/gemini-3.5-flash-lite"
+        "gemini-helium",
+        "gemini-4-hydrogen",
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite",
+        "gemma-4-31b-it",
     ]
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
@@ -229,32 +231,31 @@ Respond ONLY with a valid JSON object with exactly two keys:
     }
 
     last_error = None
-    for model in models:
-        url = f"https://generativelanguage.googleapis.com/v1beta/{model}:generateContent?key={api_key}"
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"}
-        )
-        for attempt in range(2):
+    # Servis yoğunken bütün modeller birlikte düşebiliyor; ara verip yeniden denenir
+    for wait_seconds in (0, 30, 90):
+        if wait_seconds:
+            print(f"[*] All models failed; retrying in {wait_seconds}s...", flush=True)
+            time.sleep(wait_seconds)
+        for model in models:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"}
+            )
             try:
-                with urllib.request.urlopen(req, timeout=90) as resp:
+                with urllib.request.urlopen(req, timeout=120) as resp:
                     resp_json = json.loads(resp.read().decode("utf-8"))
-                    text_content = resp_json["candidates"][0]["content"]["parts"][0]["text"]
-                    data = json.loads(text_content)
-                    return data["github_notes"].strip(), data["play_store_notes"].strip()
-            except urllib.error.HTTPError as e:
-                last_error = e
-                print(f"[!] Model {model} (attempt {attempt + 1}) failed: {e}")
-                if e.code in (429, 500, 503) and attempt == 0:
-                    print("[*] Temporary server/rate limit error. Waiting 10 seconds before retry...")
-                    time.sleep(10)
-                    continue
-                break
+                parts = resp_json["candidates"][0]["content"]["parts"]
+                text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+                # Gemma may wrap the JSON in a code fence
+                data = json.loads(text[text.index("{"):text.rindex("}") + 1])
+                notes = data["github_notes"].strip(), data["play_store_notes"].strip()
+                print(f"[*] Release notes written by {model}")
+                return notes
             except Exception as e:
                 last_error = e
-                print(f"[!] Model {model} (attempt {attempt + 1}) failed: {e}. Trying fallback if available...")
-                break
+                print(f"[!] Model {model} failed: {e}", flush=True)
 
     raise RuntimeError(f"Gemini API request failed on all models: {last_error}")
 
