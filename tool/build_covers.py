@@ -66,20 +66,6 @@ def map_view(lon, lat, span, at):
     return project
 
 
-def fit_shape(code, box, min_part):
-    """Ülkeyi [box] (sol, üst, genişlik, yükseklik) içine sığdırır; küçük adaları atar."""
-    parts = [[mercator(*q) for q in r] for r in rings(code)]
-    size = lambda r: max(p[0] for p in r) - min(p[0] for p in r)
-    main = max(parts, key=size)
-    parts = [r for r in parts if size(r) > min_part * size(main)]
-    xs, ys = [p[0] for r in parts for p in r], [p[1] for r in parts for p in r]
-    left, top, w, h = (v * K for v in box)
-    s = min(w / (max(xs) - min(xs)), h / (max(ys) - min(ys)))
-    ox = left + (w - (max(xs) - min(xs)) * s) / 2 - min(xs) * s
-    oy = top + (h - (max(ys) - min(ys)) * s) / 2 + max(ys) * s
-    return [[(ox + x * s, oy - y * s) for x, y in r] for r in parts]
-
-
 # --- Çizim araçları (maske: 0-255 arası tek kanallı resim) ---
 
 def canvas(color):
@@ -287,14 +273,17 @@ def distance():
 
 def borderline():
     bg, fill = "#283593", "#4A5BD0"
-    im, _ = canvas(bg)
-    soft = blur(smooth(mask_of(fit_shape("tur", (303, 105, 770, 390), 0.03)), 2), 7.5)
-    outer, inner = cut(soft, 35), cut(soft, 218)
+    project = map_view(35.3, 39, 36, (0.5, 0.37))
+    im, _ = world(bg, project, {})
+    # Çizgi ince: kalınlaşınca Marmara kapanıyor, Hatay halkaya dönüyor.
+    shape = mask_of([[project(*q) for q in r] for r in rings("tur")])
+    soft = blur(smooth(shape, 1), 4)
+    outer, inner = cut(soft, 50), cut(soft, 205)
     shadow(im, outer, bg, 6, 18, 13, 0.6)
-    thicken(im, outer, dark(YELLOW, 0.28), 10)
+    thicken(im, outer, dark(YELLOW, 0.28), 9)
     im.paste(YELLOW, (0, 0), outer)
     im.paste(dark(fill, 0.22), (0, 0), inner)
-    im.paste(fill, (0, 0), ImageChops.multiply(inner, moved(inner, 0, 8)))
+    im.paste(fill, (0, 0), ImageChops.multiply(inner, moved(inner, 0, 6)))
     return im
 
 
