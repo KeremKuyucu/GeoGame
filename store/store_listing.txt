@@ -4,7 +4,7 @@ Short Description: Master flags, capitals, coats of arms, borders & world maps i
 Full Description:
 Ready to explore the world and put your geography knowledge to the test?
 
-GeoGame combines visual trivia, interactive vector maps, and route strategy into 9 distinct geography game modes covering 250 countries and territories. Whether you are sharpening your world knowledge, preparing for quizzes, or competing for the top spot on the global leaderboard, every round feels fresh and rewarding.
+GeoGame combines visual trivia, interactive vector maps, and route strategy into 9 distinct geography game modes covering 250 countries and territories. Sharpen your world knowledge, prepare for quizzes, or compete for the top spot on the global leaderboard.
 
 🎮 9 UNIQUE GEOGRAPHY GAME MODES
 
@@ -35,6 +35,9 @@ Which of two countries has more people or more land? Keep your streak alive for 
 🚧 9. NOT A NEIGHBOR
 Three of the four options share a land border with the country shown. Spot the odd one out!
 
+📅 DAILY CHALLENGE
+Ten new questions every day, mixed from different modes. Finish them to grow your day streak, with an evening reminder on Android.
+
 ✨ BUILT FOR DEEP LEARNING & REAL COMPETITION
 
 🎯 Two Ways to Play:
@@ -51,10 +54,10 @@ Go beyond a simple score! Track overall accuracy, per-mode performance across al
 Earn points across all 9 modes, climb onto the Top-3 Champions Podium, and tap other players to inspect their game-mode stats.
 
 🧳 Play Instantly or Sync to the Cloud:
-Jump straight into the game as a Traveler with no sign-up required. Sign in with Google anytime in one tap to transfer your locally earned points, sync progress to the cloud, and join the global leaderboard.
+Jump in as a Traveler, no sign-up required. Sign in with Google anytime in one tap to transfer your locally earned points, sync progress to the cloud, and join the global leaderboard.
 
 📴 Offline Play & Automatic Sync:
-Play core modes—including flags, capitals, distance, silhouettes, border paths, and the interactive world map—even without an internet connection. Your scores are safely saved on your device and sync automatically once you reconnect.
+Play core modes—including flags, capitals, distance, silhouettes, border paths, and the interactive world map—even without an internet connection. Your scores are saved on your device and sync once you reconnect.
 
 🎨 Clean Design & 7 Native Languages:
 Switch between System, Dark, and Light themes with subtle tactile haptic feedback. Fully localized in English, Turkish, German, French, Spanish, Portuguese, and Russian.
@@ -99,6 +102,9 @@ Yakınlaştırılabilir interaktif vektör dünya haritasında sorulan ülkeyi d
 
 🚧 9. HANGİSİ KOMŞU DEĞİLDİR?
 Dört seçenekten üçü sorulan ülkenin kara komşusu, biri değil. Komşu olmayanı bulabilecek misin?
+
+📅 GÜNLÜK YARIŞ
+Her gün farklı modlardan 10 yeni soru. Bitirdikçe gün serin uzar; Android'de akşam gelen hatırlatma serini korumana yardım eder.
 
 ✨ ÖNE ÇIKAN ÖZELLİKLER
 
@@ -165,6 +171,9 @@ Welches von zwei Ländern hat mehr Einwohner oder die größere Fläche? Je län
 🚧 9. KEIN NACHBAR
 Drei der vier Länder haben eine Landgrenze mit dem gezeigten Land, eines nicht. Findest du es?
 
+📅 TÄGLICHE CHALLENGE
+Jeden Tag 10 neue Fragen aus verschiedenen Modi. Halte deine Tagesserie – unter Android mit Erinnerung am Abend.
+
 ✨ STARKE FEATURES FÜR LERNEN & WETTBEWERB
 
 🎯 Zwei Eingabemodi:
@@ -229,6 +238,9 @@ Lequel des deux pays est le plus peuplé ou le plus étendu ? Prolongez votre s�
 
 🚧 9. PAS UN VOISIN
 Trois des quatre pays proposés partagent une frontière terrestre avec le pays affiché. Trouvez l'intrus !
+
+📅 DÉFI DU JOUR
+Chaque jour, 10 nouvelles questions issues de différents modes. Prolongez votre série, avec un rappel le soir sur Android.
 
 ✨ DES FONCTIONNALITÉS CONÇUES POUR PROGRESSER
 
@@ -295,6 +307,9 @@ Desplázate y haz zoom en un mapa vectorial interactivo para tocar directamente 
 🚧 9. ¿CUÁL NO ES VECINO?
 Tres de las cuatro opciones comparten frontera terrestre con el país mostrado. ¡Encuentra la que no!
 
+📅 DESAFÍO DIARIO
+Cada día, 10 preguntas nuevas de distintos modos. Complétalas para alargar tu racha; en Android, un aviso por la noche te ayuda a no perderla.
+
 ✨ FUNCIONES DISEÑADAS PARA APRENDER Y COMPETIR
 
 🎯 Dos formas de jugar:
@@ -360,6 +375,9 @@ Qual dos dois países tem mais população ou maior área? Aumente sua sequênci
 🚧 9. QUAL NÃO É VIZINHO?
 Três das quatro opções fazem fronteira terrestre com o país mostrado. Descubra qual não faz!
 
+📅 DESAFIO DIÁRIO
+Todo dia, 10 perguntas novas de modos diferentes. Conclua para aumentar sua sequência; no Android, um lembrete à noite ajuda você a mantê-la.
+
 ✨ RECURSOS FEITOS PARA EVOLUIR E COMPETIR
 
 🎯 Dois modos de resposta:
@@ -424,6 +442,9 @@ GeoGame объединяет визуальные викторины, интер
 
 🚧 9. КТО НЕ СОСЕД?
 Три из четырёх стран граничат по суше с показанной страной, а одна — нет. Найдите лишнюю!
+
+📅 ЕЖЕДНЕВНЫЙ ВЫЗОВ
+Каждый день — 10 новых вопросов из разных режимов. Проходите их, чтобы продлить серию дней; на Android вечернее напоминание поможет её сохранить.
 
 ✨ ВОЗМОЖНОСТИ ДЛЯ ОБУЧЕНИЯ И СОРЕВНОВАНИЯ
 
