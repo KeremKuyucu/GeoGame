@@ -190,6 +190,9 @@ class SyncTest(unittest.TestCase):
 
 
 class RepositoryFilesTest(unittest.TestCase):
+    def test_emoji_counts_twice_like_on_play(self):
+        self.assertEqual(store.play_length("a🌍"), 3)
+
     def test_store_files_are_valid(self):
         listings = store.parse_listing(store.STORE / "store_listing.txt")
         images = store.find_images(store.STORE / "images")

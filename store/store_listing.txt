@@ -54,7 +54,7 @@ Go beyond a simple score! Track overall accuracy, per-mode performance across al
 Earn points across all 9 modes, climb onto the Top-3 Champions Podium, and tap other players to inspect their game-mode stats.
 
 🧳 Play Instantly or Sync to the Cloud:
-Jump in as a Traveler, no sign-up required. Sign in with Google anytime in one tap to transfer your locally earned points, sync progress to the cloud, and join the global leaderboard.
+Jump in as a Traveler, no sign-up required. Sign in with Google in one tap to transfer your points, sync progress to the cloud, and join the global leaderboard.
 
 📴 Offline Play & Automatic Sync:
 Play core modes—including flags, capitals, distance, silhouettes, border paths, and the interactive world map—even without an internet connection. Your scores are saved on your device and sync once you reconnect.
@@ -261,7 +261,7 @@ Cumulez des points dans les 9 modes, montez sur le podium du Top 3 et touchez le
 Jouez immédiatement en tant que Voyageur sans inscription. Connectez-vous en un geste avec Google pour transférer vos points locaux dans le cloud et apparaître dans le classement.
 
 📴 Jeu hors ligne et synchronisation automatique :
-Jouez aux modes essentiels (drapeaux, capitales, distance, silhouettes, chemin frontalier et carte interactive) même sans connexion Internet. Vos scores sont enregistrés localement puis synchronisés automatiquement dès votre retour en ligne.
+Jouez aux modes essentiels (drapeaux, capitales, distance, silhouettes, chemin frontalier et carte interactive) même sans connexion Internet. Vos scores sont enregistrés puis synchronisés dès votre retour en ligne.
 
 🎨 Thèmes adaptatifs et 7 langues :
 Thèmes Système, Sombre et Clair avec retour haptique discret. Entièrement traduit en français, anglais, turc, allemand, espagnol, portugais et russe.

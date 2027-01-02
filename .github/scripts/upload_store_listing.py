@@ -51,6 +51,11 @@ def normalize(text: str) -> str:
     return "\n".join(line.rstrip() for line in (text or "").replace("\r\n", "\n").split("\n")).strip()
 
 
+def play_length(text: str) -> int:
+    """Play gibi sayar: emojiler iki karakterdir."""
+    return len(text.encode("utf-16-le")) // 2
+
+
 def parse_listing(path: Path) -> Dict[str, Dict[str, str]]:
     """Metin dosyasını Play dil koduna göre ayırır; hatada ValueError atar."""
     text = path.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
@@ -72,8 +77,9 @@ def parse_listing(path: Path) -> Dict[str, Dict[str, str]]:
             "fullDescription": normalize(re.sub(r"\n-{10,}\s*$", "", m[4].rstrip())),
         }
         for key, limit in LIMITS.items():
-            if not 0 < len(fields[key]) <= limit:
-                raise ValueError(f"{name}: {FIELD_NAMES[key]} {len(fields[key])} karakter (en çok {limit}).")
+            length = play_length(fields[key])
+            if not 0 < length <= limit:
+                raise ValueError(f"{name}: {FIELD_NAMES[key]} {length} karakter (en çok {limit}).")
         listings[LANGUAGES[name][1]] = fields
     if not listings:
         raise ValueError(f"{path} içinde metin yok.")
